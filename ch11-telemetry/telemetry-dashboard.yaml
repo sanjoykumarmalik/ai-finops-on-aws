@@ -1,0 +1,95 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  AI FinOps on AWS, Chapter 11, Lab 11.2. GenAI telemetry dashboard and saved
+  Logs Insights queries for tenant token usage. Status [TESTED-OFFLINE] with
+  cfn-lint, deployment UNTESTED. Three custom dashboards per month are free.
+
+Parameters:
+  AppLogGroupName:
+    Type: String
+    Default: /companyasaasprod/ai-gateway
+    Description: Log group that receives the gateway EMF records
+  InvocationLogGroupName:
+    Type: String
+    Default: /companyasaasprod/bedrock/invocations
+    Description: Bedrock model invocation log group from Lab 4.1
+  HaikuModelId:
+    Type: String
+    Default: us.anthropic.claude-haiku-4-5-20251001-v1:0
+  NovaLiteModelId:
+    Type: String
+    Default: us.amazon.nova-lite-v1:0
+
+Resources:
+  GenAiDashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: companyasaasprod-genai-cost-telemetry
+      DashboardBody: !Sub |
+        {
+          "widgets": [
+            {"type": "metric", "x": 0, "y": 0, "width": 12, "height": 6,
+             "properties": {"title": "Bedrock tokens by model (AWS/Bedrock)", "region": "${AWS::Region}",
+               "stat": "Sum", "period": 3600, "view": "timeSeries",
+               "metrics": [
+                 ["AWS/Bedrock", "InputTokenCount", "ModelId", "${HaikuModelId}"],
+                 [".", "OutputTokenCount", ".", "."],
+                 [".", "InputTokenCount", ".", "${NovaLiteModelId}"],
+                 [".", "OutputTokenCount", ".", "."]]}},
+            {"type": "metric", "x": 12, "y": 0, "width": 12, "height": 6,
+             "properties": {"title": "Throttles and quota use (retries cost money)", "region": "${AWS::Region}",
+               "stat": "Sum", "period": 300, "view": "timeSeries",
+               "metrics": [
+                 ["AWS/Bedrock", "InvocationThrottles", "ModelId", "${HaikuModelId}"],
+                 [".", "EstimatedTPMQuotaUsage", ".", ".", {"stat": "Maximum"}]]}},
+            {"type": "metric", "x": 0, "y": 6, "width": 12, "height": 6,
+             "properties": {"title": "Gateway tokens by feature and plan (CompanyASaaSProd/GenAI)", "region": "${AWS::Region}",
+               "stat": "Sum", "period": 3600, "view": "timeSeries",
+               "metrics": [
+                 [{"expression": "SEARCH('{CompanyASaaSProd/GenAI,Feature,Plan,Model} MetricName=\"InputTokens\"', 'Sum', 3600)", "id": "e1", "label": ""}]]}},
+            {"type": "log", "x": 12, "y": 6, "width": 12, "height": 6,
+             "properties": {"title": "Top tenants by input tokens (EMF properties, last 24 h)", "region": "${AWS::Region}",
+               "query": "SOURCE '${AppLogGroupName}' | filter ispresent(tenant_id) | stats sum(InputTokens) as input_tokens, sum(OutputTokens) as output_tokens, count(*) as calls by tenant_id, Feature | sort input_tokens desc | limit 20",
+               "view": "table"}}
+          ]
+        }
+
+  TokensByTenantQuery:
+    Type: AWS::Logs::QueryDefinition
+    Properties:
+      Name: companyasaasprod/finops/tokens-by-tenant
+      LogGroupNames:
+        - !Ref AppLogGroupName
+      QueryString: |
+        filter ispresent(tenant_id)
+        | stats sum(InputTokens) as input_tokens, sum(OutputTokens) as output_tokens,
+                sum(CacheReadInputTokens) as cache_read, count(*) as calls, sum(Errors) as errors
+          by tenant_id, Feature, Model
+        | sort input_tokens desc
+
+  InvocationLogsByTenantQuery:
+    Type: AWS::Logs::QueryDefinition
+    Properties:
+      Name: companyasaasprod/finops/invocation-logs-by-tenant
+      LogGroupNames:
+        - !Ref InvocationLogGroupName
+      QueryString: |
+        fields requestMetadata.tenant_id as tenant, requestMetadata.feature as feature, modelId,
+               input.inputTokenCount as tin, output.outputTokenCount as tout
+        | stats sum(tin) as input_tokens, sum(tout) as output_tokens, count(*) as calls by tenant, feature, modelId
+        | sort input_tokens desc
+
+  UnattributedCallsQuery:
+    Type: AWS::Logs::QueryDefinition
+    Properties:
+      Name: companyasaasprod/finops/unattributed-bedrock-calls
+      LogGroupNames:
+        - !Ref InvocationLogGroupName
+      QueryString: |
+        filter not ispresent(requestMetadata.tenant_id)
+        | stats count(*) as calls, sum(input.inputTokenCount) as input_tokens by identity.arn, modelId
+        | sort calls desc
+
+Outputs:
+  DashboardName:
+    Value: !Ref GenAiDashboard

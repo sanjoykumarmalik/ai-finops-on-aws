@@ -1,0 +1,33 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ScaleOnlyTheLabComponent",
+      "Effect": "Allow",
+      "Action": ["application-autoscaling:RegisterScalableTarget", "application-autoscaling:DeregisterScalableTarget",
+                 "application-autoscaling:PutScalingPolicy", "application-autoscaling:DeleteScalingPolicy",
+                 "application-autoscaling:DescribeScalableTargets", "application-autoscaling:DescribeScalingPolicies"],
+      "Resource": "*",
+      "Condition": {"StringEquals": {"application-autoscaling:service-namespace": "sagemaker"}}
+    },
+    {
+      "Sid": "AlarmForTheLabComponent",
+      "Effect": "Allow",
+      "Action": ["cloudwatch:PutMetricAlarm", "cloudwatch:DeleteAlarms", "cloudwatch:DescribeAlarms"],
+      "Resource": "arn:aws:cloudwatch:us-east-1:ACCOUNT_ID:alarm:companyasaasprod-*-no-capacity"
+    },
+    {
+      "Sid": "LetAutoScalingCallSageMaker",
+      "Effect": "Allow",
+      "Action": ["sagemaker:DescribeInferenceComponent", "sagemaker:UpdateInferenceComponentRuntimeConfig"],
+      "Resource": "arn:aws:sagemaker:us-east-1:ACCOUNT_ID:inference-component/companyasaasprod-*"
+    },
+    {
+      "Sid": "ServiceLinkedRoleForSageMakerScaling",
+      "Effect": "Allow",
+      "Action": "iam:CreateServiceLinkedRole",
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/aws-service-role/sagemaker.application-autoscaling.amazonaws.com/AWSServiceRoleForApplicationAutoScaling_SageMakerEndpoint",
+      "Condition": {"StringLike": {"iam:AWSServiceName": "sagemaker.application-autoscaling.amazonaws.com"}}
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "RunQueriesInFinOpsWorkgroup",
+      "Effect": "Allow",
+      "Action": ["athena:StartQueryExecution", "athena:GetQueryExecution", "athena:GetQueryResults",
+                 "athena:StopQueryExecution", "athena:GetWorkGroup"],
+      "Resource": "arn:aws:athena:us-east-1:ACCOUNT_ID:workgroup/WORKGROUP_NAME"
+    },
+    {
+      "Sid": "ReadCurAndManageLedgerCatalog",
+      "Effect": "Allow",
+      "Action": ["glue:GetDatabase", "glue:GetDatabases", "glue:CreateDatabase", "glue:GetTable", "glue:GetTables",
+                 "glue:CreateTable", "glue:UpdateTable", "glue:DeleteTable", "glue:GetPartitions", "glue:GetPartition"],
+      "Resource": [
+        "arn:aws:glue:us-east-1:ACCOUNT_ID:catalog",
+        "arn:aws:glue:us-east-1:ACCOUNT_ID:database/CUR_DATABASE",
+        "arn:aws:glue:us-east-1:ACCOUNT_ID:table/CUR_DATABASE/*",
+        "arn:aws:glue:us-east-1:ACCOUNT_ID:database/LEDGER_DATABASE",
+        "arn:aws:glue:us-east-1:ACCOUNT_ID:table/LEDGER_DATABASE/*"
+      ]
+    },
+    {
+      "Sid": "ReadCurAndInvocationLogObjects",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:ListBucket", "s3:GetBucketLocation"],
+      "Resource": [
+        "arn:aws:s3:::CUR_BUCKET", "arn:aws:s3:::CUR_BUCKET/CUR_PREFIX/*",
+        "arn:aws:s3:::LOG_BUCKET", "arn:aws:s3:::LOG_BUCKET/LOG_PREFIX/AWSLogs/ACCOUNT_ID/BedrockModelInvocationLogs/*"
+      ]
+    },
+    {
+      "Sid": "WriteQueryResults",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:GetObject", "s3:ListBucket", "s3:GetBucketLocation", "s3:AbortMultipartUpload"],
+      "Resource": ["arn:aws:s3:::RESULTS_BUCKET", "arn:aws:s3:::RESULTS_BUCKET/athena-results/*"]
+    },
+    {
+      "Sid": "DecryptLogsIfSseKms",
+      "Effect": "Allow",
+      "Action": ["kms:Decrypt"],
+      "Resource": "arn:aws:kms:us-east-1:ACCOUNT_ID:key/LOG_BUCKET_KMS_KEY_ID",
+      "Condition": {"StringEquals": {"kms:ViaService": "s3.us-east-1.amazonaws.com"}}
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "RunAndStopBatchJobs",
+      "Effect": "Allow",
+      "Action": ["bedrock:CreateModelInvocationJob", "bedrock:GetModelInvocationJob",
+                 "bedrock:StopModelInvocationJob", "bedrock:ListModelInvocationJobs", "bedrock:TagResource"],
+      "Resource": ["arn:aws:bedrock:us-east-1:ACCOUNT_ID:model-invocation-job/*",
+                   "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0"]
+    },
+    {
+      "Sid": "PassTheChapter16BatchServiceRole",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/companyasaasprod-bedrock-batch",
+      "Condition": {"StringEquals": {"iam:PassedToService": "bedrock.amazonaws.com"}}
+    },
+    {
+      "Sid": "StageInputReadOutput",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:GetObject"],
+      "Resource": ["arn:aws:s3:::BATCH_BUCKET/extraction-weekend/*"]
+    },
+    {
+      "Sid": "ReadQuotas",
+      "Effect": "Allow",
+      "Action": ["servicequotas:ListServiceQuotas"],
+      "Resource": "*"
+    }
+  ]
+}

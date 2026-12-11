@@ -1,0 +1,13 @@
+# CompanyASaaSProd tenant residency terms (Chapter 29). [ILLUSTRATIVE] contract terms for fictional tenants.
+# allowed_scopes: which Bedrock inference scopes the tenant's contract permits.
+#   geographic = us. inference profile (US Regions only)    global = global. profile (any commercial Region)
+tenants:
+  t-companyb:    {plan: enterprise, invoices: 600000, allowed_scopes: [geographic], basis: "MSA clause 9.2: US processing only"}
+  t-companyc:    {plan: growth,     invoices: 250000, allowed_scopes: [geographic], basis: "BAA and DPA: US processing only"}
+  t-companyd:    {plan: starter,    invoices: 50000,  allowed_scopes: [geographic], basis: "standard DPA v3: 'AWS US Regions'"}
+  t-longtail: {plan: starter,    invoices: 300000, allowed_scopes: [geographic], basis: "standard DPA v3: 'AWS US Regions'"}
+# The question Chapter 29 prices: what would a DPA v4 that permits global processing for starter
+# tenants be worth, and what could it cost?
+proposed:
+  t-companyd:    [geographic, global]
+  t-longtail: [geographic, global]

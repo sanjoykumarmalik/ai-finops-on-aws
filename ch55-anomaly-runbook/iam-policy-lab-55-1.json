@@ -1,0 +1,49 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ContainCredentials",
+      "Effect": "Allow",
+      "Action": [
+        "iam:UpdateAccessKey",
+        "iam:PutRolePolicy"
+      ],
+      "Resource": [
+        "arn:aws:iam::111122223333:user/*",
+        "arn:aws:iam::111122223333:role/companyasaasprod-*"
+      ]
+    },
+    {
+      "Sid": "StopBatchJobs",
+      "Effect": "Allow",
+      "Action": "bedrock:StopModelInvocationJob",
+      "Resource": "arn:aws:bedrock:us-east-1:111122223333:model-invocation-job/*"
+    },
+    {
+      "Sid": "ScaleInferenceComponents",
+      "Effect": "Allow",
+      "Action": "sagemaker:UpdateInferenceComponentRuntimeConfig",
+      "Resource": "arn:aws:sagemaker:us-east-1:111122223333:inference-component/*"
+    },
+    {
+      "Sid": "QueryInvocationLogs",
+      "Effect": "Allow",
+      "Action": "logs:StartQuery",
+      "Resource": [
+        "arn:aws:logs:us-east-1:111122223333:log-group:/companyasaasprod/bedrock/invocations",
+        "arn:aws:logs:us-east-1:111122223333:log-group:/companyasaasprod/bedrock/invocations:*"
+      ]
+    },
+    {
+      "Sid": "ReadQueryResultsScoped",
+      "Effect": "Allow",
+      "Action": [
+        "logs:GetQueryResults"
+      ],
+      "Resource": [
+        "arn:aws:logs:us-east-1:111122223333:log-group:/companyasaasprod/bedrock/invocations",
+        "arn:aws:logs:us-east-1:111122223333:log-group:/companyasaasprod/bedrock/invocations:*"
+      ]
+    }
+  ]
+}

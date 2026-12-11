@@ -1,0 +1,25 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CompanyASaaSProdAIBudgets",
+      "Effect": "Allow",
+      "Action": ["budgets:ModifyBudget", "budgets:ViewBudget", "budgets:DescribeBudgetActionsForBudget"],
+      "Resource": "arn:aws:budgets::999988887777:budget/companyasaasprod-ai-*"
+    },
+    {
+      "Sid": "BlockAction",
+      "Effect": "Allow",
+      "Action": ["budgets:CreateBudgetAction", "budgets:DescribeBudgetAction", "budgets:DeleteBudgetAction",
+                 "budgets:DescribeBudgetActionHistories"],
+      "Resource": "arn:aws:budgets::999988887777:budget/companyasaasprod-ai-*/action/*"
+    },
+    {
+      "Sid": "PassBudgetsActionRole",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::999988887777:role/aws-service-role/budgets.amazonaws.com/AWSServiceRoleForBudgetsActionExecution",
+      "Condition": {"StringEquals": {"iam:PassedToService": "budgets.amazonaws.com"}}
+    }
+  ]
+}

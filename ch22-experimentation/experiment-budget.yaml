@@ -1,0 +1,53 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Chapter 22. A cost budget for one experiment, filtered on the `experiment` cost-allocation tag,
+  with an alert at 80 percent of actual spend and at 100 percent of forecast spend.
+  Status [UNTESTED] in a live account; cfn-lint clean. Activate `experiment` as a cost-allocation
+  tag first (Chapter 9), or the filter matches nothing. Budgets data refreshes several times a day,
+  so this is a guard against overruns over days, not minutes; Chapter 47 covers request blocking.
+Parameters:
+  ExperimentId:
+    Type: String
+    AllowedPattern: "^exp-[a-z0-9-]{3,40}$"
+    Description: Value of the experiment tag, e.g. exp-22-ft-nova-lite-v3
+  LimitUSD:
+    Type: Number
+    MinValue: 1
+    Description: Formula 22.4 cap for this experiment
+  AlertEmail:
+    Type: String
+    Description: Address that receives budget alerts
+Resources:
+  ExperimentBudget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetName: !Sub "experiment-${ExperimentId}"
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: !Ref LimitUSD
+          Unit: USD
+        CostFilters:
+          TagKeyValue:
+            - !Sub "user:experiment$${ExperimentId}"
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 80
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref AlertEmail
+        - Notification:
+            NotificationType: FORECASTED
+            ComparisonOperator: GREATER_THAN
+            Threshold: 100
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref AlertEmail
+Outputs:
+  BudgetName:
+    Value: !Sub "experiment-${ExperimentId}"

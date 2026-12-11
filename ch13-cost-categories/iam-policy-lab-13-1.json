@@ -1,0 +1,42 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ManageCompanyASaaSProdCostCategories",
+      "Effect": "Allow",
+      "Action": [
+        "ce:CreateCostCategoryDefinition",
+        "ce:ListCostCategoryDefinitions",
+        "ce:GetCostAndUsage"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DeployStack",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateStack",
+        "cloudformation:UpdateStack",
+        "cloudformation:DeleteStack",
+        "cloudformation:DescribeStacks",
+        "cloudformation:DescribeStackEvents",
+        "cloudformation:CreateChangeSet",
+        "cloudformation:ExecuteChangeSet",
+        "cloudformation:DescribeChangeSet"
+      ],
+      "Resource": "arn:aws:cloudformation:us-east-1:MANAGEMENT_ACCOUNT_ID:stack/companyasaasprod-cost-categories/*"
+    },
+    {
+      "Sid": "ManageCompanyASaaSProdCostCategoriesScoped",
+      "Effect": "Allow",
+      "Action": [
+        "ce:UpdateCostCategoryDefinition",
+        "ce:DeleteCostCategoryDefinition",
+        "ce:DescribeCostCategoryDefinition",
+        "ce:TagResource",
+        "ce:ListTagsForResource"
+      ],
+      "Resource": "arn:aws:ce::MANAGEMENT_ACCOUNT_ID:costcategory/*"
+    }
+  ]
+}

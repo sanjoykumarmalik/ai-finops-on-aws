@@ -1,0 +1,82 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "StartTaggedCustomizationJobs",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:CreateModelCustomizationJob",
+        "bedrock:TagResource"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:ACCOUNT_ID:model-customization-job/*",
+        "arn:aws:bedrock:us-east-1:ACCOUNT_ID:custom-model/*",
+        "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-lite-v1:0:300k"
+      ]
+    },
+    {
+      "Sid": "WatchAndStopJobs",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:ListModelCustomizationJobs"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DeployInvokeAndRetireCustomModels",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:CreateCustomModelDeployment",
+        "bedrock:GetCustomModelDeployment",
+        "bedrock:DeleteCustomModelDeployment",
+        "bedrock:DeleteCustomModel",
+        "bedrock:InvokeModel"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:ACCOUNT_ID:custom-model/*",
+        "arn:aws:bedrock:us-east-1:ACCOUNT_ID:custom-model-deployment/*"
+      ]
+    },
+    {
+      "Sid": "PassCustomizationRoleToBedrockOnly",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/companyasaasprod-bedrock-customization",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "bedrock.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "UploadDatasets",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:GetObject",
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::BUCKET",
+        "arn:aws:s3:::BUCKET/customization/*"
+      ]
+    },
+    {
+      "Sid": "WatchAndStopJobsScoped1",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:GetModelCustomizationJob",
+        "bedrock:StopModelCustomizationJob"
+      ],
+      "Resource": "arn:aws:bedrock:us-east-1:ACCOUNT_ID:model-customization-job/*"
+    },
+    {
+      "Sid": "WatchAndStopJobsScoped2",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:GetCustomModel"
+      ],
+      "Resource": "arn:aws:bedrock:us-east-1:ACCOUNT_ID:custom-model/*"
+    }
+  ]
+}

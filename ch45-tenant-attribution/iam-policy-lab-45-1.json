@@ -1,0 +1,43 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "RunStatementQuery",
+      "Effect": "Allow",
+      "Action": ["athena:StartQueryExecution", "athena:GetQueryExecution", "athena:GetQueryResults"],
+      "Resource": "arn:aws:athena:us-east-1:111122223333:workgroup/finops"
+    },
+    {
+      "Sid": "ReadCatalog",
+      "Effect": "Allow",
+      "Action": ["glue:GetTable", "glue:GetPartitions", "glue:GetDatabase"],
+      "Resource": [
+        "arn:aws:glue:us-east-1:111122223333:catalog",
+        "arn:aws:glue:us-east-1:111122223333:database/companyasaasprod_finops",
+        "arn:aws:glue:us-east-1:111122223333:table/companyasaasprod_finops/*"
+      ]
+    },
+    {
+      "Sid": "ReadSourceData",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:ListBucket"],
+      "Resource": ["arn:aws:s3:::companyasaasprod-cur-111122223333", "arn:aws:s3:::companyasaasprod-cur-111122223333/*",
+                   "arn:aws:s3:::companyasaasprod-finops-111122223333", "arn:aws:s3:::companyasaasprod-finops-111122223333/*"]
+    },
+    {
+      "Sid": "WriteQueryResultsAndStatements",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:GetBucketLocation"],
+      "Resource": ["arn:aws:s3:::companyasaasprod-finops-111122223333",
+                   "arn:aws:s3:::companyasaasprod-finops-111122223333/athena-results/*",
+                   "arn:aws:s3:::companyasaasprod-finops-111122223333/tenant-statements/*"]
+    },
+    {
+      "Sid": "UseFinopsKey",
+      "Effect": "Allow",
+      "Action": ["kms:GenerateDataKey", "kms:Decrypt"],
+      "Resource": "arn:aws:kms:us-east-1:111122223333:key/1111aaaa-22bb-33cc-44dd-555555eeeeee",
+      "Condition": {"StringEquals": {"kms:ViaService": "s3.us-east-1.amazonaws.com"}}
+    }
+  ]
+}

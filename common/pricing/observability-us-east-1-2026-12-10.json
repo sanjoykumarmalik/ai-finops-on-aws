@@ -1,0 +1,130 @@
+{
+ "region": "us-east-1",
+ "price_list_index_publication_date": "2026-12-10T02:11:06Z",
+ "retrieved_utc": "2026-12-10T06:13:00Z",
+ "currency": "USD",
+ "source": {
+  "AmazonCloudWatch": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/20261208053522/us-east-1/index.json",
+  "AWSXRay": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSXRay/20261125150034/us-east-1/index.json"
+ },
+ "note": "Observability rows for Chapter 11. Global (non-USE1) usage types are billed per Region; descriptions say US East.",
+ "rows": [
+  {
+   "offer": "AWSXRay",
+   "usagetype": "USE1-XRay-TracesAccessed",
+   "unit": "traces",
+   "usd_per_unit": 5e-07,
+   "begin_range": "0",
+   "end_range": "Inf",
+   "description": "AWS X-Ray - Total Traces Accessed - US East (North Virginia)"
+  },
+  {
+   "offer": "AWSXRay",
+   "usagetype": "USE1-XRay-TracesStored",
+   "unit": "traces",
+   "usd_per_unit": 5e-06,
+   "begin_range": "0",
+   "end_range": "Inf",
+   "description": "AWS X-Ray - Total Traces Stored - US East (North Virginia)"
+  },
+  {
+   "offer": "AmazonCloudWatch",
+   "usagetype": "CW:AlarmMonitorUsage",
+   "unit": "Alarms",
+   "usd_per_unit": 0.1,
+   "begin_range": "0",
+   "end_range": "Inf",
+   "description": "$0.10 per alarm metric month (standard resolution) - US East (Northern Virginia)"
+  },
+  {
+   "offer": "AmazonCloudWatch",
+   "usagetype": "CW:GMD-Metrics",
+   "unit": "Metrics",
+   "usd_per_unit": 1e-05,
+   "begin_range": "0",
+   "end_range": "Inf",
+   "description": "$0.01 per 1,000 metrics requested using GetMetricData API - US East (Northern Virginia)"
+  },
+  {
+   "offer": "AmazonCloudWatch",
+   "usagetype": "CW:MetricMonitorUsage",
+   "unit": "Metrics",
+   "usd_per_unit": 0.3,
+   "begin_range": "0",
+   "end_range": "10000",
+   "description": "$0.30 per metric-month for the first 10,000 metrics - US East (Northern Virginia)"
+  },
+  {
+   "offer": "AmazonCloudWatch",
+   "usagetype": "CW:MetricMonitorUsage",
+   "unit": "Metrics",
+   "usd_per_unit": 0.1,
+   "begin_range": "10000",
+   "end_range": "250000",
+   "description": "$0.10 per metric-month for the next 240,000 metrics - US East (Northern Virginia)"
+  },
+  {
+   "offer": "AmazonCloudWatch",
+   "usagetype": "CW:MetricMonitorUsage",
+   "unit": "Metrics",
+   "usd_per_unit": 0.05,
+   "begin_range": "250000",
+   "end_range": "1000000",
+   "description": "$0.05 per metric-month for the next 750,000 metrics - US East (Northern Virginia)"
+  },
+  {
+   "offer": "AmazonCloudWatch",
+   "usagetype": "CW:MetricMonitorUsage",
+   "unit": "Metrics",
+   "usd_per_unit": 0.02,
+   "begin_range": "1000000",
+   "end_range": "Inf",
+   "description": "$0.02 per metric-month  for over 1,000,000 metrics - US East (Northern Virginia)"
+  },
+  {
+   "offer": "AmazonCloudWatch",
+   "usagetype": "CW:OTEL:Bytes",
+   "unit": "GigaBytes",
+   "usd_per_unit": 0.5,
+   "begin_range": "0",
+   "end_range": "Inf",
+   "description": "$0.50 per GigaByte for CW:OTEL:Bytes in US East (N. Virginia)"
+  },
+  {
+   "offer": "AmazonCloudWatch",
+   "usagetype": "USE1-DataProcessing-Bytes",
+   "unit": "GB",
+   "usd_per_unit": 0.5,
+   "begin_range": "0",
+   "end_range": "Inf",
+   "description": "$0.50 per GB custom log data ingested in Standard log class - US East (Northern Virginia)"
+  },
+  {
+   "offer": "AmazonCloudWatch",
+   "usagetype": "USE1-DataProcessingIA-Bytes",
+   "unit": "GB",
+   "usd_per_unit": 0.25,
+   "begin_range": "0",
+   "end_range": "Inf",
+   "description": "$0.25 per GB custom log data ingested in Essentials log class -US East (Northern Virginia)"
+  },
+  {
+   "offer": "AmazonCloudWatch",
+   "usagetype": "USE1-TimedStorage-ByteHrs",
+   "unit": "GB-Mo",
+   "usd_per_unit": 0.03,
+   "begin_range": "0",
+   "end_range": "Inf",
+   "description": "$0.03 per GB-mo of log storage - US East (Northern Virginia)"
+  },
+  {
+   "offer": "AmazonCloudWatch",
+   "usagetype": "USE1-XRay-Spans-Indexed",
+   "unit": "spans indexed",
+   "usd_per_unit": 7.5e-07,
+   "begin_range": "0",
+   "end_range": "Inf",
+   "description": "$0.00000075 per spans indexed for USE1-XRay-Spans-Indexed in US East (N. Virginia)"
+  }
+ ]
+}

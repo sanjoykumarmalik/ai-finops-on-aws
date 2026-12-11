@@ -1,0 +1,102 @@
+formula,chapter,definition,implemented_in
+1.1,1,Cost per successful outcome (CPSO),
+2.1,2,Provisional and final success counts,
+3.1,3,Cost per successful outcome,ch03-unit-economics/cpso_calculator.py
+3.2,3,Model cost of one attempt,ch03-unit-economics/cpso_calculator.py
+3.3,3,Expected model cost with one retry,
+3.4,3,Expected successes per submitted unit,ch03-unit-economics/cpso_calculator.py
+3.5,3,Total attributable cost per submitted unit,
+3.6,3,Break-even human-review increase for a cheaper model,ch03-unit-economics/cpso_calculator.py
+8.1,8,Reserved TPM at peak,
+12.1,12,effective rate            r_c = C_c / B_c,
+12.2,12,token coverage            k_c = L_c / B_c,
+12.3,12,"direct cost of trace t    d_t,c = tokens_t,c × r_c",
+12.4,12,residual                  R_c = C_c − L_c × r_c          (cost of billed tokens with no log),
+12.5,12,"residual share of trace t s_t,c = R_c × tokens_t,c / L_c   if k_c ≥ threshold, else 0",
+12.6,12,unattributed              U_c = C_c if L_c = 0; R_c if k_c < threshold; else 0,
+12.7,12,invariant                 Σ_t (d + s) + Σ_c U_c = Σ_c C_c = Bedrock usage cost,
+13.1,13,"unit weights        GPU 9;  vCPU 0.9;  GiB memory 0.1     (no accelerator: vCPU 9, GiB 1)",
+13.2,13,rate_r              = instance_hourly_cost × w_r / Σ_r (w_r × capacity_r),
+13.3,13,"allocated_r,pod     = requested_r          (accelerated instances: ""Resource requests"" only)",
+13.4,13,"split_cost_pod      = Σ_r allocated_r,pod × rate_r",
+13.5,13,"unused_r            = max(capacity_r − Σ_pods allocated_r, 0)",
+13.6,13,"unused_cost_pod     = Σ_r unused_r × rate_r × allocated_r,pod / Σ_pods allocated_r",
+14.1,14,OCR cost/month = Σ_tiers pages_in_tier × rate_tier,
+14.2,14,"per invoice    = 2,538 / 1,200,000 = USD 0.002115",
+15.1,15,payback of a transition (months) = per-object transition fee / per-object monthly saving,
+15.2,15,Intelligent-Tiering monitoring per object-month  USD 0.0000025,
+16.1,16,monthly value = questions × Δsuccess × value per answer,
+16.2,16,break-even Δsuccess (percentage points) = one-time cost / (questions × months × value per answer) × 100,
+17.1,17,net saving = avoided downstream cost − cost of the step − quality cost,ch17-data-quality/dq_roi.py
+17.2,17,ROI = net saving ÷ cost of the step,ch17-data-quality/dq_roi.py
+17.3,17,CPSO after = (monthly cost − Σ net savings of adopted steps) ÷ successful outcomes,ch17-data-quality/dq_roi.py
+18.1,18,"NPV = Σ (V × (cost_P − cost_o) − fixed_o − retrain_o,m) ÷ (1 + r)^m − one-time_o, for m = 1 to H",ch18-customization-decision/customization_payback.py
+18.2,18,"V\ is the monthly volume at which NPV = 0. NPV is linear in volume, so V\ has a closed form",ch18-customization-decision/customization_payback.py
+18.3,18,"FP\ is the first-pass rate at which NPV = 0, with every other input held fixed. The model finds it by bisection",ch18-customization-decision/customization_payback.py
+19.1,19,"training cost = records × average tokens per record × epochs × price per 1K tokens ÷ 1,000",ch19-bedrock-customization/bedrock_customization_cost.py
+20.1,20,"compute cost = BillableTimeInSeconds ÷ 3,600 × InstanceCount × hourly price",ch20-sagemaker-training/job_cost.py
+20.2,20,Spot saving % = (1 − BillableTimeInSeconds ÷ TrainingTimeInSeconds) × 100,ch20-sagemaker-training/job_cost.py; ch20-sagemaker-training/spot_planner.py
+20.3,20,"Interruptions arrive at a rate λ per instance per running hour, and any one instance interrupts the whole job. Each interruption costs the work done since the l",ch20-sagemaker-training/spot_planner.py
+20.5,20,"make a job Spot-safe only if annual on-demand training spend × Spot discount > engineering cost to add checkpoint and resume, test it, and support it",
+21.0,21,"training FLOPs ≈ 6 × parameters × tokens. Node-hours = FLOPs ÷ (GPUs per node × peak FLOP/s × MFU) ÷ 3,600",ch21-training-capacity/capacity_risk.py
+21.1,21,"H = (N ÷ k) × X + failures × restart time, where X ~ lognormal(0, σ)",ch21-training-capacity/capacity_risk.py
+21.2,21,expected cost(D) = block fee(D) + E[hours past the block] × k × overflow rate,ch21-training-capacity/capacity_risk.py
+21.3,21,P(H ≤ B\) = (overflow rate − block rate) ÷ overflow rate,ch21-training-capacity/capacity_risk.py
+22.1,22,"unpaired, two arms n per arm = (z₁₋α/₂ √(2p̄q̄) + z₁₋β √(p_A q_A + p_B q_B))² ÷ d²",ch22-experimentation/eval_budget.py
+22.2,22,"paired, McNemar n = (z₁₋α/₂ √p_d + z₁₋β √(p_d − d²))² ÷ d², where p_d is the share of invoices on which the two models disagree (one passes, the other fails)",ch22-experimentation/eval_budget.py
+22.3,22,run cost = n × (candidate cost + baseline cost per invoice) + new gold labels × label cost + engineering hours × rate,ch22-experimentation/eval_budget.py
+22.4,22,"evaluation cap = share × decision NPV (CompanyASaaSProd uses 2 percent of the Chapter 18 24-month NPV). If one adequately powered run costs more than the cap, the quest",ch22-experimentation/eval_budget.py
+23.1,23,"gain = Σ over live months of (CPSO before − CPSO of the version) × successful outcomes. ROI = (gain − cost) ÷ cost, where cost = training + evaluation + storage",ch23-training-roi/training_roi.py
+23.2,23,"average monthly cost of retraining every T months = K ÷ T + V × c_fail × g × T ÷ 2, which is minimized at T\ = √(2K ÷ (V × c_fail × g))",ch23-training-roi/training_roi.py
+23.3,23,retrain when Σ (since the last retrain) V × c_fail × (first pass at release − first pass this month) reaches K,ch23-training-roi/training_roi.py
+23.4,23,canary exposure per month ≤ V × canary share × Δescape × rework cost,ch23-training-roi/training_roi.py
+24.1,24,"A reservation of L input TPM costs L ÷ 1,000 × r per hour. Used fully for that hour, the same capacity would have cost L × 60 × p on demand. The reservation is ",ch24-bedrock-tiers/tier_planner.py
+24.2,24,"cost_f = H × r × (tokens_f ÷ capacity), and idle = H × r − Σ cost_f",
+25.0,25,attempt(m) = input × f_m × p_in + (output × f_m + thinking_m) × p_out,
+25.1,25,a model that saves Δc per invoice in model cost stays ahead only while,ch25-model-routing/routing_cpso.py
+25.2,25,a router that charges F per request and moves a share s of requests from a model costing c_hi to one costing c_lo pays for itself only when,ch25-model-routing/routing_cpso.py
+26.1,26,monthly value = attempts × (Δ input × p_in + Δ output × p_out),ch26-token-budgets/token_budget.py
+26.2,26,"follows. Under a quota of Q TPM, the requests per minute you can start are at most Q ÷ (input + maxTokens). The requests per minute you can sustain are at most ",ch26-token-budgets/token_budget.py
+26.3,26,sets maxTokens: take the smallest K such that the measured share of outputs longer than K is at or below the truncation rate you accept. Multiply by a headroom ,ch26-token-budgets/extraction_request.py; ch26-token-budgets/token_budget.py
+27.1,27,gives the expected cost per request of a P-token prefix,ch27-prompt-caching/cache_planner.py
+27.2,27,gives the break-even hit rate,ch27-prompt-caching/cache_planner.py
+28.1,28,"with N records, a share f still unfinished at the fallback time, and per-record costs c_batch and c_on-demand",ch28-batch-inference/batch_planner.py
+28.2,28,"for a record with a P-token cacheable prefix, D document tokens and O output tokens",ch28-batch-inference/batch_planner.py
+29.1,29,saving of global = attempts × (geographic attempt cost − global attempt cost),ch29-cross-region/region_planner.py
+29.2,29,net saving = Formula 29.1 − extra cache-write cost if global routing lowers the tenant's cache affinity,ch29-cross-region/region_planner.py
+30.1,30,"cost per request = Σ over policies of units(text) × price(policy), where units(text) = ⌈characters ÷ 1,000⌉",ch30-guardrails/guardrail_cost.py
+30.2,30,"a check pays when p × L × d is greater than its cost per request, where",ch30-guardrails/guardrail_cost.py
+31.1,31,serverless is cheaper than an always-on fleet costing F per month while monthly requests stay below,ch31-sagemaker-inference/inference_options.py
+32.1,32,attributing an IC endpoint,ch32-inference-components/tenant_hosting.py
+32.2,32,attributing an MME,ch32-inference-components/sql/32-01-mme-cost-by-tenant.sql
+33.1,33,the managed metric,ch33-gpu-utilization/gpu_util.py; ch33-gpu-utilization/sql/33-01-gpu-cost-per-unit.sql
+33.2,33,the diagnostic gates Look at the metrics in this order and stop at the first that fails,ch33-gpu-utilization/gpu_util.py
+35.2,35,when scale to zero pays,ch35-autoscaling/min_capacity.py
+36.1,36,the commitment level An extra dollar of on-demand-equivalent commitment costs (1 − d) every hour and saves a full dollar only in the hours when usage reaches it,ch36-commitments/commitments.py; ch36-commitments/sp_recommendation.py
+36.2,36,lock-in: net saving (Compute SP)   = monthly saving × term months           (as long as other eligible usage ≥ the commitment),ch36-commitments/commitments.py
+37.1,37,the break-even volume,ch37-self-host-breakeven/breakeven.py
+38.1,38,cost per answered question = Σ stage cost per month / answered questions per month,ch38-rag-anatomy/rag_anatomy.py; ch38-rag-anatomy/sql/38-01-rag-cost-by-stage.sql
+39.1,39,monthly store cost = fixed(corpus) + per_query(corpus) × queries,ch39-vector-stores/vector_stores.py
+39.2,39,S3 Vectors + Rerank 3.5 beats the managed knowledge base below a rerank share of 74.6%,ch39-vector-stores/vector_stores.py
+40.1,40,cost per question = store query + question embedding + rerank share × rerank price,ch40-retrieval-tuning/retrieval_tuning.py
+41.1,41,"one task: For a task of n model turns, turn i = 1 … n",ch41-agent-anatomy/agent_anatomy.py; ch41-agent-anatomy/agent_session_cost.py
+41.2,41,"agent or workflow, per category",ch41-agent-anatomy/agent_anatomy.py
+42.1,42,the cap that minimizes total cost,ch42-agent-controls/agent_controls.py
+42.2,42,the maximum spend per task,ch42-agent-controls/agent_controls.py; ch42-agent-controls/budget_guard.py
+43.1,43,sample size for a monitored rate. To know a rate p within ± h at 95 percent confidence,ch43-evaluation/evaluation_economics.py
+43.2,43,an imperfect judge. A judge has a sensitivity Se (it passes good answers) and a specificity Sp (it fails bad ones). Both are measured against human labels on a ,ch43-evaluation/evaluation_economics.py; ch43-evaluation/judge.py
+43.3,43,"two arms. To detect a drop of d between a canary and control (one-sided α = 0.05, power 0.8)",ch43-evaluation/evaluation_economics.py
+44.1,44,"Proportional splits the pool by each feature's direct spend. Equal splits it evenly. Two-part splits 20 percent evenly, as a readiness charge, and 80 percent by",ch44-shared-allocation/allocation.py; ch44-shared-allocation/sql/44-01-activity-allocation.sql
+44.2,44,NAT or interface endpoint,ch44-shared-allocation/allocation.py
+45.1,45,the reference attribution,ch45-tenant-attribution/tenant_attribution.py
+46.1,46,the driver forecast,ch46-forecasting/cost_forecast.py; ch46-forecasting/forecasting.py
+47.1,47,"loss per event = excess USD per hour × min(natural duration, detection latency + response time)",ch47-anomaly-detection/anomaly_economics.py
+47.2,47,expected annual loss = Σ over anomaly types  occurrences per year × loss per event,ch47-anomaly-detection/anomaly_economics.py
+48.1,48,the value of an automatic stop,ch48-budgets/spend_limits.py; ch48-budgets/sql/48-01-daily-budget-fit.sql
+49.1,49,cadence: value = Σ over regressions r  freq_r × excess_r per day × (days unnoticed without the report − lag),ch49-showback/showback.py
+50.1,50,sets the floor,ch50-chargeback/pricing.py; ch50-chargeback/sql/50-01-tenant-margin.sql
+50.2,50,prices options the same way,ch50-chargeback/pricing.py
+51.1,51,choosing the approver,ch51-governance/governance.py
+52.1,52,classifying a control,ch52-security-cost/security_costs.py
+53.1,53,value density with dependencies,ch53-playbook/playbook.py
+55.1,55,severity: projected loss = excess USD per hour × 24,ch55-anomaly-runbook/runbook.py

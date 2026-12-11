@@ -1,0 +1,608 @@
+{
+ "region": "us-east-1",
+ "retrieved_utc": "2026-12-10",
+ "currency": "USD",
+ "note": "Batch 6 (Chapters 38 to 43). OnDemand rows only.",
+ "offers": {
+  "AmazonBedrockAgentCore": {
+   "version": "20261130054844",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockAgentCore/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "USE1-BrowserTool:Consumption-based:Memory",
+     "unit": "GB-Hours",
+     "usd_per_unit": 0.00945,
+     "description": "$0.00945 per GB-Hour for BrowserTool:Consumption-based:Memory in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-BrowserTool:Consumption-based:vCPU",
+     "unit": "vCPU-Hours",
+     "usd_per_unit": 0.0895,
+     "description": "$0.0895 per vCPU-Hour for BrowserTool:Consumption-based:vCPU in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-CodeInterpreter:Consumption-based:Memory",
+     "unit": "GB-Hours",
+     "usd_per_unit": 0.00945,
+     "description": "$0.00945 per GB-Hour for CodeInterpreter:Consumption-based:Memory in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-CodeInterpreter:Consumption-based:vCPU",
+     "unit": "vCPU-Hours",
+     "usd_per_unit": 0.0895,
+     "description": "$0.0895 per vCPU-Hour for CodeInterpreter:Consumption-based:vCPU in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Evaluations:Consumption-based:BuiltIn-Input:Tier1",
+     "unit": "1M Input Tokens",
+     "usd_per_unit": 2.4,
+     "description": "$2.40 per 1M Input Token for Evaluations:Consumption-based:BuiltIn-Input:Tier1 in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Evaluations:Consumption-based:BuiltIn-Input:Tier2",
+     "unit": "1M Input Tokens",
+     "usd_per_unit": 1.8,
+     "description": "$1.80 per 1M Input Token for Evaluations:Consumption-based:BuiltIn-Input:Tier2 in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Evaluations:Consumption-based:BuiltIn-Output:Tier1",
+     "unit": "1M Output Tokens",
+     "usd_per_unit": 12.0,
+     "description": "$12.00 per 1M Output Token for Evaluations:Consumption-based:BuiltIn-Output:Tier1 in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Evaluations:Consumption-based:BuiltIn-Output:Tier2",
+     "unit": "1M Output Tokens",
+     "usd_per_unit": 9.0,
+     "description": "$9.00 per 1M Output Token for Evaluations:Consumption-based:BuiltIn-Output:Tier2 in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Evaluations:Consumption-based:CustomEvaluators:Tier1",
+     "unit": "Evaluations",
+     "usd_per_unit": 0.0015,
+     "description": "$0.0015 per Evaluation for Evaluations:Consumption-based:CustomEvaluators:Tier1 in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Gateway:Consumption-based:API-Invocations",
+     "unit": "Invocations",
+     "usd_per_unit": 5e-06,
+     "description": "$0.000005 per Invocation for Gateway:Consumption-based:API-Invocations in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Gateway:Consumption-based:Search-API",
+     "unit": "Invocations",
+     "usd_per_unit": 2.5e-05,
+     "description": "$0.000025 per Invocation for Gateway:Consumption-based:Search-API in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Gateway:Consumption-based:TargetVpc-DataProcessing-Bytes",
+     "unit": "GB",
+     "usd_per_unit": 0.006,
+     "description": "$0.006 per GB for Gateway:Consumption-based:TargetVpc-DataProcessing-Bytes in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Gateway:Consumption-based:Tool-Indexing",
+     "unit": "ToolIndex-Month",
+     "usd_per_unit": 0.0002,
+     "description": "$0.0002 per ToolIndex-Month for Gateway:Consumption-based:Tool-Indexing in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Knowledge-Base:Consumption-based:AgenticRetrieval",
+     "unit": "Queries",
+     "usd_per_unit": 0.004,
+     "description": "$0.004 per Query for Knowledge-Base:Consumption-based:AgenticRetrieval in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Knowledge-Base:Consumption-based:Retrieval",
+     "unit": "Queries",
+     "usd_per_unit": 0.001,
+     "description": "$0.001 per Query for Knowledge-Base:Consumption-based:Retrieval in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Knowledge-Base:Consumption-based:Storage",
+     "unit": "GB-Month",
+     "usd_per_unit": 5.0,
+     "description": "$5.00 per GB-Month for Knowledge-Base:Consumption-based:Storage in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Memory:Consumption-based:LTM-Storage:Built-in-memory",
+     "unit": "MemoryStored-Hour",
+     "usd_per_unit": 1.0081e-06,
+     "description": "$0.0000010081 per MemoryStored-Hour for Memory:Consumption-based:LTM-Storage:Built-in-memory in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Memory:Consumption-based:LTM-Storage:Custom-memory",
+     "unit": "MemoryStored-Hour",
+     "usd_per_unit": 3.36e-07,
+     "description": "$0.000000336 per MemoryStored-Hour for Memory:Consumption-based:LTM-Storage:Custom-memory in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Memory:Consumption-based:Long-Term-Memory-Retrieval",
+     "unit": "Memory-Retrieved",
+     "usd_per_unit": 0.0005,
+     "description": "$0.0005 per Memory-Retrieved for Memory:Consumption-based:Long-Term-Memory-Retrieval in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Memory:Consumption-based:Long-Term-Memory-Storage:Built-in-memory",
+     "unit": "MemoryStored-Month",
+     "usd_per_unit": 0.00075,
+     "description": "$0.00075 per MemoryStored-Month for Memory:Consumption-based:Long-Term-Memory-Storage:Built-in-memory in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Memory:Consumption-based:Long-Term-Memory-Storage:Custom-memory",
+     "unit": "MemoryStored-Month",
+     "usd_per_unit": 0.00025,
+     "description": "$0.00025 per MemoryStored-Month for Memory:Consumption-based:Long-Term-Memory-Storage:Custom-memory in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Memory:Consumption-based:STM-Ingest",
+     "unit": "GigaBytes",
+     "usd_per_unit": 1.0,
+     "description": "$1.00 per GigaByte for Memory:Consumption-based:STM-Ingest in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Memory:Consumption-based:STM-Read",
+     "unit": "GigaBytes",
+     "usd_per_unit": 0.2,
+     "description": "$0.20 per GigaByte for Memory:Consumption-based:STM-Read in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Memory:Consumption-based:STM-Storage",
+     "unit": "GB-Month",
+     "usd_per_unit": 0.1,
+     "description": "$0.10 per GB-Month for Memory:Consumption-based:STM-Storage in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Memory:Consumption-based:Short-Term-Memory",
+     "unit": "Events",
+     "usd_per_unit": 0.0,
+     "description": "$0.00 per Event for Memory:Consumption-based:Short-Term-Memory in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Policy:Consumption-based:Authorization-API-Invocations",
+     "unit": "Invocations",
+     "usd_per_unit": 2.5e-05,
+     "description": "$0.000025 per Invocation for Policy:Consumption-based:Authorization-API-Invocations in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Policy:Consumption-based:Generation-Input-Tokens",
+     "unit": "1M Input Tokens",
+     "usd_per_unit": 130.0,
+     "description": "$130.00 per 1M Input Token for Policy:Consumption-based:Generation-Input-Tokens in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Runtime:Committed-baseline:Memory-v2",
+     "unit": "GB-Hours",
+     "usd_per_unit": 0.0132,
+     "description": "$0.0132 per GB-Hour for Runtime:Committed-baseline:Memory-v2 in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Runtime:Committed-baseline:Memory-v2-x86",
+     "unit": "GB-Hours",
+     "usd_per_unit": 0.0156,
+     "description": "$0.0156 per GB-Hour for Runtime:Committed-baseline:Memory-v2-x86 in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Runtime:Committed-baseline:vCPU-v2",
+     "unit": "vCPU-Hours",
+     "usd_per_unit": 0.0997,
+     "description": "$0.0997 per vCPU-Hour for Runtime:Committed-baseline:vCPU-v2 in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Runtime:Committed-baseline:vCPU-v2-x86",
+     "unit": "vCPU-Hours",
+     "usd_per_unit": 0.1176,
+     "description": "$0.1176 per vCPU-Hour for Runtime:Committed-baseline:vCPU-v2-x86 in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Runtime:Consumption-based:Memory",
+     "unit": "GB-Hours",
+     "usd_per_unit": 0.00945,
+     "description": "$0.00945 per GB-Hour for Runtime:Consumption-based:Memory in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Runtime:Consumption-based:Memory-v2",
+     "unit": "GB-Hours",
+     "usd_per_unit": 0.0169,
+     "description": "$0.0169 per GB-Hour for Runtime:Consumption-based:Memory-v2 in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Runtime:Consumption-based:Memory-v2-x86",
+     "unit": "GB-Hours",
+     "usd_per_unit": 0.0199,
+     "description": "$0.0199 per GB-Hour for Runtime:Consumption-based:Memory-v2-x86 in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Runtime:Consumption-based:vCPU",
+     "unit": "vCPU-Hours",
+     "usd_per_unit": 0.0895,
+     "description": "$0.0895 per vCPU-Hour for Runtime:Consumption-based:vCPU in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Runtime:Consumption-based:vCPU-v2",
+     "unit": "vCPU-Hours",
+     "usd_per_unit": 0.1276,
+     "description": "$0.1276 per vCPU-Hour for Runtime:Consumption-based:vCPU-v2 in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Runtime:Consumption-based:vCPU-v2-x86",
+     "unit": "vCPU-Hours",
+     "usd_per_unit": 0.1505,
+     "description": "$0.1505 per vCPU-Hour for Runtime:Consumption-based:vCPU-v2-x86 in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-WebSearchTool:Consumption-based:Queries",
+     "unit": "Queries",
+     "usd_per_unit": 0.007,
+     "description": "$0.007 per Query for WebSearchTool:Consumption-based:Queries in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    }
+   ]
+  },
+  "AmazonS3": {
+   "version": "20261210021106",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "Vectors-Put-Bytes",
+     "unit": "GB",
+     "usd_per_unit": 0.2,
+     "description": "$0.20 per GB fee for bytes put to S3 Vectors",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "Vectors-Query-ProcessedBytes-Text",
+     "unit": "GB",
+     "usd_per_unit": 1.17e-07,
+     "description": "$0.000000117 per GB fee for text bytes processed by S3 Vectors Query",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "Vectors-Query-ProcessedBytes-Tier1",
+     "unit": "GB",
+     "usd_per_unit": 3.906e-06,
+     "description": "$0.000003906 per GB fee for bytes processed by S3 Vectors Query",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "Vectors-Query-ProcessedBytes-Tier2",
+     "unit": "GB",
+     "usd_per_unit": 1.953e-06,
+     "description": "$0.000001953 per GB fee for bytes processed by S3 Vectors Query Tier 2",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "Vectors-Query-ProcessedBytes-Tier3",
+     "unit": "GB",
+     "usd_per_unit": 3.91e-07,
+     "description": "$0.000000391 per GB fee for bytes processed by S3 Vectors Query Tier 3",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "Vectors-Query-Returned-Bytes",
+     "unit": "GB",
+     "usd_per_unit": 0.01,
+     "description": "$0.01 per GB fee for bytes returned by S3 Vectors Query",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "Vectors-Request-Tier1",
+     "unit": "Requests",
+     "usd_per_unit": 5.5e-05,
+     "description": "$0.055 per 1,000 Tier1 Vectors API Requests",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "Vectors-Request-Tier2",
+     "unit": "Requests",
+     "usd_per_unit": 5.5e-05,
+     "description": "$0.055 per 1,000 Tier2 Vectors API Requests",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "Vectors-Request-Tier3",
+     "unit": "Requests",
+     "usd_per_unit": 2.5e-06,
+     "description": "$0.0000025 per Request Query Vectors API Requests",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "Vectors-TimedStorage-ByteHrs",
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.06,
+     "description": "$0.06 per GB-Mo of Storage in Vectors ",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    }
+   ]
+  },
+  "AmazonES": {
+   "version": "20261209041111",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonES/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "USE1-IndexingOCU",
+     "unit": "OCU-hours",
+     "usd_per_unit": 0.24,
+     "description": "$0.24 per OCU-hours for IndexingOCU in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-SearchOCU",
+     "unit": "OCU-hours",
+     "usd_per_unit": 0.24,
+     "description": "$0.24 per OCU-hours for SearchOCU in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-StorageUsedInHotByteHour",
+     "unit": "GB-month",
+     "usd_per_unit": 0.3,
+     "description": "$0.30 per GB-month for StorageUsedInHotByteHour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-StorageUsedInS3ByteHour",
+     "unit": "GB-month",
+     "usd_per_unit": 0.024,
+     "description": "$0.024 per GB-month for StorageUsedInS3ByteHour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-StorageUsedInWarmByteHour",
+     "unit": "GB-month",
+     "usd_per_unit": 0.024,
+     "description": "$0.024 per GB-month for StorageUsedInWarmByteHour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    }
+   ]
+  },
+  "AmazonRDS": {
+   "version": "20261208221040",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "Aurora:IO-OptimizedStorageUsage",
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.225,
+     "description": "USD 0.225 per GB-month of I/O-Optimized consumed storage (Aurora PostgreSQL)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "Aurora:ServerlessV2IOOptimizedUsage",
+     "unit": "ACU-Hr",
+     "usd_per_unit": 0.16,
+     "description": "USD 0.16 per Aurora Capacity Unit hour running Aurora PostgreSQL Serverless v2 IO-Optimized",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "Aurora:ServerlessV2Usage",
+     "unit": "ACU-Hr",
+     "usd_per_unit": 0.12,
+     "description": "USD 0.12 per Aurora Capacity Unit hour running Aurora PostgreSQL Serverless v2",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "Aurora:StorageIOUsage",
+     "unit": "IOs",
+     "usd_per_unit": 2e-07,
+     "description": "$0.20 per 1 million I/O requests (Aurora PostgreSQL)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "Aurora:StorageUsage",
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.1,
+     "description": "$0.10 per GB-month of consumed storage (Aurora PostgreSQL)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    }
+   ]
+  },
+  "AmazonBedrock": {
+   "version": "20261204184017",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "USE1-TitanEmbeddingV2-Text-input-tokens",
+     "unit": "1K tokens",
+     "usd_per_unit": 2e-05,
+     "description": "$0.00002 per 1K tokens for TitanEmbeddingsV2-Text-input-tokens in US East",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-TitanEmbeddingV2-Text-input-tokens-batch",
+     "unit": "1K tokens",
+     "usd_per_unit": 1e-05,
+     "description": "$0.00001 per 1K tokens for TitanEmbeddingV2-Text-input-tokens-batch in US East",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    }
+   ]
+  },
+  "AmazonBedrockFoundationModels": {
+   "version": "20261208131252",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "USE1-MP:USE1_search_units-Units",
+     "unit": "Search Units",
+     "usd_per_unit": 0.002,
+     "description": "AWS Marketplace software usage|us-east-1|Price per 1 search unit",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": "Rerank 3.5"
+    }
+   ]
+  },
+  "AmazonStates": {
+   "version": "20261125150130",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonStates/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "USE1-StateTransition",
+     "unit": "StateTransitions",
+     "usd_per_unit": 2.5e-05,
+     "description": "$0.000025 per state transition",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadOnlySavingsPlansAdvice",
+      "Effect": "Allow",
+      "Action": [
+        "ce:GetSavingsPlansPurchaseRecommendation",
+        "ce:GetSavingsPlansUtilization",
+        "ce:GetSavingsPlansCoverage",
+        "savingsplans:DescribeSavingsPlans",
+        "savingsplans:DescribeSavingsPlansOfferingRates"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "NeverPurchaseFromTheLab",
+      "Effect": "Deny",
+      "Action": [
+        "savingsplans:CreateSavingsPlan",
+        "ec2:CreateCapacityReservation",
+        "ec2:PurchaseCapacityBlock"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

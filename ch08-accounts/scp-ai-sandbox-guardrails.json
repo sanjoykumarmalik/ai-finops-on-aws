@@ -1,0 +1,88 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyCapacityCommitmentsInSandbox",
+      "Effect": "Deny",
+      "Action": [
+        "bedrock:CreateProvisionedModelThroughput",
+        "bedrock:UpdateProvisionedModelThroughput",
+        "sagemaker:CreateTrainingPlan",
+        "ec2:PurchaseCapacityBlock",
+        "savingsplans:CreateSavingsPlan"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyBedrockOutsideApprovedRegions",
+      "Effect": "Deny",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringNotEquals": {
+          "aws:RequestedRegion": [
+            "us-east-1",
+            "us-west-2"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "DenyUnapprovedFoundationModels",
+      "Effect": "Deny",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+      ],
+      "NotResource": [
+        "arn:aws:bedrock:*::foundation-model/amazon.nova-micro-v1:0",
+        "arn:aws:bedrock:*::foundation-model/amazon.nova-lite-v1:0",
+        "arn:aws:bedrock:*::foundation-model/amazon.nova-pro-v1:0",
+        "arn:aws:bedrock:*::foundation-model/amazon.titan-embed-text-v2:0",
+        "arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:*:*:inference-profile/*",
+        "arn:aws:bedrock:*:*:application-inference-profile/*"
+      ]
+    },
+    {
+      "Sid": "DenyLargeGpuEc2InSandbox",
+      "Effect": "Deny",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws:ec2:*:*:instance/*",
+      "Condition": {
+        "StringLike": {
+          "ec2:InstanceType": [
+            "p4*",
+            "p5*",
+            "p6*",
+            "trn*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "DenyLargeGpuSageMakerInSandbox",
+      "Effect": "Deny",
+      "Action": [
+        "sagemaker:CreateEndpointConfig",
+        "sagemaker:CreateTrainingJob",
+        "sagemaker:CreateNotebookInstance",
+        "sagemaker:CreateProcessingJob"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "ForAnyValue:StringLike": {
+          "sagemaker:InstanceTypes": [
+            "ml.p4*",
+            "ml.p5*",
+            "ml.p6*",
+            "ml.trn*"
+          ]
+        }
+      }
+    }
+  ]
+}

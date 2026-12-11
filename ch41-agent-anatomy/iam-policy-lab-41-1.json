@@ -1,0 +1,67 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "RunAndStopOneAgentSession",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:InvokeAgentRuntime",
+        "bedrock-agentcore:StopRuntimeSession"
+      ],
+      "Resource": [
+        "arn:aws:bedrock-agentcore:us-east-1:111122223333:runtime/companyasaasprod_exception_agent-*",
+        "arn:aws:bedrock-agentcore:us-east-1:111122223333:runtime/companyasaasprod_exception_agent-*/runtime-endpoint/*"
+      ]
+    },
+    {
+      "Sid": "DeliverUsageLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:PutDeliverySource",
+        "logs:PutDeliveryDestination",
+        "logs:CreateDelivery",
+        "logs:GetDelivery",
+        "logs:DeleteDelivery",
+        "logs:DeleteDeliverySource",
+        "logs:DeleteDeliveryDestination"
+      ],
+      "Resource": [
+        "arn:aws:logs:us-east-1:111122223333:delivery-source:companyasaasprod-exception-agent-usage",
+        "arn:aws:logs:us-east-1:111122223333:delivery-destination:companyasaasprod-exception-agent-usage-dest",
+        "arn:aws:logs:us-east-1:111122223333:delivery:*"
+      ]
+    },
+    {
+      "Sid": "LetTheDeliveryWriteToTheLogGroup",
+      "Effect": "Allow",
+      "Action": [
+        "logs:PutResourcePolicy",
+        "logs:DescribeResourcePolicies",
+        "logs:DescribeLogGroups"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "QueryUsageAndAgentLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:StartQuery"
+      ],
+      "Resource": [
+        "arn:aws:logs:us-east-1:111122223333:log-group:/aws/vendedlogs/bedrock-agentcore/companyasaasprod-exception-agent-usage:*",
+        "arn:aws:logs:us-east-1:111122223333:log-group:/companyasaasprod/exception-agent:*"
+      ]
+    },
+    {
+      "Sid": "ReadQueryResultsScoped",
+      "Effect": "Allow",
+      "Action": [
+        "logs:GetQueryResults"
+      ],
+      "Resource": [
+        "arn:aws:logs:us-east-1:111122223333:log-group:/aws/vendedlogs/bedrock-agentcore/companyasaasprod-exception-agent-usage:*",
+        "arn:aws:logs:us-east-1:111122223333:log-group:/companyasaasprod/exception-agent:*"
+      ]
+    }
+  ]
+}

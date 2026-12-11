@@ -1,0 +1,34 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SearchCapacityOfferingsReadOnly",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeCapacityBlockOfferings",
+        "ec2:DescribeCapacityReservations",
+        "sagemaker:SearchTrainingPlanOfferings",
+        "sagemaker:ListTrainingPlans"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyCapacityPurchasesFromThisRole",
+      "Effect": "Deny",
+      "Action": [
+        "ec2:PurchaseCapacityBlock",
+        "ec2:PurchaseCapacityBlockExtension",
+        "sagemaker:CreateTrainingPlan"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "SearchCapacityOfferingsReadOnlyScoped",
+      "Effect": "Allow",
+      "Action": [
+        "sagemaker:DescribeTrainingPlan"
+      ],
+      "Resource": "arn:aws:sagemaker:us-east-1:*:training-plan/*"
+    }
+  ]
+}

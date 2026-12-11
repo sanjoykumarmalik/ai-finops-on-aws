@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["supplier", "invoice_number", "invoice_date", "currency", "total", "lines"],
+  "properties": {
+    "supplier": {"type": "string", "description": "Supplier legal name as printed"},
+    "supplier_tax_id": {"type": "string"},
+    "invoice_number": {"type": "string"},
+    "invoice_date": {"type": "string", "description": "ISO 8601 date"},
+    "due_date": {"type": "string", "description": "ISO 8601 date"},
+    "po_number": {"type": "string"},
+    "currency": {"type": "string", "description": "ISO 4217 code"},
+    "subtotal": {"type": "number"},
+    "tax": {"type": "number"},
+    "total": {"type": "number"},
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["amount"],
+        "properties": {
+          "sku": {"type": "string"},
+          "quantity": {"type": "number"},
+          "unit_price": {"type": "number"},
+          "amount": {"type": "number"},
+          "gl_hint": {"type": "string"}
+        }
+      }
+    }
+  }
+}

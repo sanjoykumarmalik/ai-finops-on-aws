@@ -1,0 +1,37 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DeployExperimentBudgetStacks",
+      "Effect": "Allow",
+      "Action": ["cloudformation:CreateStack", "cloudformation:UpdateStack", "cloudformation:DeleteStack",
+                 "cloudformation:DescribeStacks", "cloudformation:DescribeStackEvents"],
+      "Resource": "arn:aws:cloudformation:us-east-1:ACCOUNT_ID:stack/experiment-budget-*/*"
+    },
+    {
+      "Sid": "ManageExperimentBudgetsOnly",
+      "Effect": "Allow",
+      "Action": ["budgets:ViewBudget", "budgets:ModifyBudget"],
+      "Resource": "arn:aws:budgets::ACCOUNT_ID:budget/experiment-*"
+    },
+    {
+      "Sid": "RunQuery22InFinOpsWorkgroup",
+      "Effect": "Allow",
+      "Action": ["athena:StartQueryExecution", "athena:GetQueryExecution", "athena:GetQueryResults"],
+      "Resource": "arn:aws:athena:us-east-1:ACCOUNT_ID:workgroup/WORKGROUP_NAME"
+    },
+    {
+      "Sid": "ReadCurCatalogAndWriteResults",
+      "Effect": "Allow",
+      "Action": ["glue:GetDatabase", "glue:GetTable", "glue:GetPartitions", "s3:GetObject", "s3:ListBucket",
+                 "s3:GetBucketLocation", "s3:PutObject"],
+      "Resource": [
+        "arn:aws:glue:us-east-1:ACCOUNT_ID:catalog",
+        "arn:aws:glue:us-east-1:ACCOUNT_ID:database/CUR_DATABASE",
+        "arn:aws:glue:us-east-1:ACCOUNT_ID:table/CUR_DATABASE/*",
+        "arn:aws:s3:::CUR_BUCKET", "arn:aws:s3:::CUR_BUCKET/CUR_PREFIX/*",
+        "arn:aws:s3:::RESULTS_BUCKET", "arn:aws:s3:::RESULTS_BUCKET/athena-results/*"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "BucketDefaultEncryption",
+      "Effect": "Allow",
+      "Action": ["s3:PutEncryptionConfiguration", "s3:GetEncryptionConfiguration"],
+      "Resource": "arn:aws:s3:::companyasaasprod-invoices-111122223333"
+    },
+    {
+      "Sid": "InvoiceDataEvents",
+      "Effect": "Allow",
+      "Action": ["cloudtrail:PutEventSelectors", "cloudtrail:GetEventSelectors"],
+      "Resource": "arn:aws:cloudtrail:us-east-1:111122223333:trail/companyasaasprod-audit"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadSystemInferenceProfiles",
+      "Effect": "Allow",
+      "Action": ["bedrock:ListInferenceProfiles", "bedrock:GetInferenceProfile"],
+      "Resource": "arn:aws:bedrock:us-east-1:*:inference-profile/*"
+    }
+  ]
+}

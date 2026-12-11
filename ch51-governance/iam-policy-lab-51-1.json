@@ -1,0 +1,22 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CreateApprovedModelsScp",
+      "Effect": "Allow",
+      "Action": ["organizations:CreatePolicy", "organizations:TagResource"],
+      "Resource": "*",
+      "Condition": {"StringEquals": {"organizations:PolicyType": "SERVICE_CONTROL_POLICY"}}
+    },
+    {
+      "Sid": "AttachToSandboxOuOnly",
+      "Effect": "Allow",
+      "Action": ["organizations:AttachPolicy", "organizations:DetachPolicy", "organizations:UpdatePolicy",
+                 "organizations:DeletePolicy", "organizations:DescribePolicy"],
+      "Resource": [
+        "arn:aws:organizations::999988887777:policy/o-exampleorgid/service_control_policy/*",
+        "arn:aws:organizations::999988887777:ou/o-exampleorgid/ou-sbx1-sandbox1"
+      ]
+    }
+  ]
+}

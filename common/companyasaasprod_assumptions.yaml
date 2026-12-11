@@ -1,0 +1,102 @@
+# CompanyASaaSProd running-workload assumptions
+# Book: AI FinOps on AWS. Introduced in Chapter 4, used by every chapter.
+#
+# EVERY number in this file is [ILLUSTRATIVE] unless it is a price that
+# points at the pricing snapshot. Prices are never typed in here: the
+# calculators look them up by usage type in
+#   common/pricing/prices-us-east-1-2026-12-10.json
+# Replace the illustrative numbers with your own measurements (Chapter 12
+# shows how to measure them from telemetry).
+
+meta:
+  region: us-east-1
+  pricing_snapshot: common/pricing/prices-us-east-1-2026-12-10.json
+  pricing_date: "2026-12-10"
+  currency: USD
+  period: month            # all volumes are per calendar month (30 days)
+
+business:
+  outcome_name: successful_invoice_outcome
+  outcome_definition: >
+    A supplier invoice that is extracted, validated, and posted to the tenant's
+    ERP with correct header and line-item values, within the tenant's SLA,
+    and is not reversed within 30 days.
+  sla_minutes_standard: 240      # 4 business hours, Standard plan
+  sla_minutes_priority: 30       # Priority plan (CompanyB)
+
+tenants:
+  # monthly invoice volume and plan; names are fictional
+  - id: t-companyb
+    name: CompanyB
+    plan: enterprise
+    invoices_per_month: 600000
+    avg_pages: 2.1
+  - id: t-companyc
+    name: CompanyC
+    plan: growth
+    invoices_per_month: 250000
+    avg_pages: 3.4
+  - id: t-companyd
+    name: CompanyD
+    plan: starter
+    invoices_per_month: 50000
+    avg_pages: 1.6
+  - id: t-longtail
+    name: Long tail (412 tenants, aggregated)
+    plan: starter
+    invoices_per_month: 300000
+    avg_pages: 1.8
+
+extraction:
+  # token profile per extraction attempt, measured shape, illustrative values
+  input_tokens: 6000          # OCR text + schema + instructions
+  output_tokens: 800          # JSON result
+  retry_extra_input_tokens: 400   # validator error message fed back on retry
+  max_retries: 1
+
+  # quality profile per model; first_pass = share passing deterministic validation
+  # retry_pass = share of failures fixed by one retry
+  # escape_rate = share of validated invoices that are still wrong (found later)
+  candidates:
+    claude-haiku-4-5:
+      label: Claude Haiku 4.5 (in-Region, on-demand)
+      price_input:  {offer: AmazonBedrockFoundationModels, model: "Claude Haiku 4.5", usagetype: "USE1-MP:USE1_InputTokenCount-Units"}
+      price_output: {offer: AmazonBedrockFoundationModels, model: "Claude Haiku 4.5", usagetype: "USE1-MP:USE1_OutputTokenCount-Units"}
+      first_pass: 0.955
+      retry_pass: 0.50
+      escape_rate: 0.003
+      p95_latency_s: 6.5
+    nova-lite:
+      label: Amazon Nova Lite (on-demand)
+      price_input:  {offer: AmazonBedrock, model: "Nova Lite", usagetype: "USE1-NovaLite-input-tokens"}
+      price_output: {offer: AmazonBedrock, model: "Nova Lite", usagetype: "USE1-NovaLite-output-tokens"}
+      first_pass: 0.91
+      retry_pass: 0.40
+      escape_rate: 0.007
+      p95_latency_s: 4.0
+    nova-micro:
+      label: Amazon Nova Micro (on-demand)
+      price_input:  {offer: AmazonBedrock, model: "Nova Micro", usagetype: "USE1-NovaMicro-input-tokens"}
+      price_output: {offer: AmazonBedrock, model: "Nova Micro", usagetype: "USE1-NovaMicro-output-tokens"}
+      first_pass: 0.86
+      retry_pass: 0.35
+      escape_rate: 0.012
+      p95_latency_s: 2.8
+
+human_review:
+  minutes_per_invoice: 4.0
+  loaded_cost_per_hour: 45.00   # fully loaded AP-specialist cost, illustrative
+  within_sla_share: 0.97        # reviewed invoices that still meet SLA
+
+escapes:
+  rework_cost_per_escape: 30.00  # reversal, supplier call, re-post; illustrative
+
+non_model_costs_per_invoice:
+  # placeholders until verified in later chapters
+  document_processing: 0.0100    # OCR; replaced with verified Textract pricing in Ch 14
+  platform_share: 0.0040         # shared platform allocation; derived in Ch 44
+
+verified_from_later_chapters:
+  # Chapter 3 keeps the placeholders above so its worked example stays reproducible.
+  # Calculators from Chapter 14 on use these values instead.
+  document_processing: 0.002115  # Ch 14: Textract async text, 2.73M pages/month tiered (USD 2,538 / 1.2M invoices)

@@ -1,0 +1,22 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PublishDigest",
+      "Effect": "Allow",
+      "Action": "sns:Publish",
+      "Resource": "arn:aws:sns:us-east-1:111122223333:companyasaasprod-feature-owners"
+    },
+    {
+      "Sid": "MonthlyDataset",
+      "Effect": "Allow",
+      "Action": ["quicksight:CreateDataSet", "quicksight:CreateRefreshSchedule", "quicksight:DescribeDataSet",
+                 "quicksight:DeleteDataSet", "quicksight:PassDataSource"],
+      "Resource": [
+        "arn:aws:quicksight:us-east-1:111122223333:dataset/companyasaasprod-tenant-statement",
+        "arn:aws:quicksight:us-east-1:111122223333:dataset/companyasaasprod-tenant-statement/*",
+        "arn:aws:quicksight:us-east-1:111122223333:datasource/companyasaasprod-athena"
+      ]
+    }
+  ]
+}

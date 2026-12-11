@@ -1,0 +1,26 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DeployAndDeleteTheLabGuardrail",
+      "Effect": "Allow",
+      "Action": ["bedrock:CreateGuardrail", "bedrock:CreateGuardrailVersion", "bedrock:GetGuardrail",
+                 "bedrock:UpdateGuardrail", "bedrock:DeleteGuardrail", "bedrock:TagResource",
+                 "bedrock:ListTagsForResource", "bedrock:ApplyGuardrail"],
+      "Resource": "arn:aws:bedrock:us-east-1:ACCOUNT_ID:guardrail/*"
+    },
+    {
+      "Sid": "StandaloneChecks",
+      "Effect": "Allow",
+      "Action": ["bedrock:InvokeGuardrailChecks"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CloudFormationForTheLabStackOnly",
+      "Effect": "Allow",
+      "Action": ["cloudformation:CreateStack", "cloudformation:DescribeStacks", "cloudformation:DeleteStack",
+                 "cloudformation:DescribeStackEvents"],
+      "Resource": "arn:aws:cloudformation:us-east-1:ACCOUNT_ID:stack/companyasaasprod-ch30-guardrail/*"
+    }
+  ]
+}

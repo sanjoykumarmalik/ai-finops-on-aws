@@ -1,0 +1,20 @@
+# Lab 35.2 (policy P2): two reranker replicas on weekdays 07:00-19:59 US Eastern, one otherwise.
+# KEDA cron scaler; Karpenter removes the second g6.2xlarge node when its pods leave.
+# The doc-layout ScaledObject is identical with name and target changed. Status: [UNTESTED].
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: reranker-business-hours
+  namespace: assistant
+spec:
+  scaleTargetRef:
+    name: reranker
+  minReplicaCount: 1
+  maxReplicaCount: 2
+  triggers:
+    - type: cron
+      metadata:
+        timezone: America/New_York
+        start: "0 7 * * 1-5"
+        end: "0 20 * * 1-5"
+        desiredReplicas: "2"

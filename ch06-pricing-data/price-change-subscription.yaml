@@ -1,0 +1,56 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  AI FinOps on AWS, Chapter 6, Lab 6.2. Subscribe an SQS queue to the AWS Price
+  List daily aggregated price-change topic. A scheduled job (or you) reads the
+  queue, reruns snapshot_prices.py and diff_snapshots.py, and opens a review
+  when a watched usage type changes. Deploy in us-east-1 (the topic's Region).
+  Status: passes cfn-lint 1.62.0; deployment [UNTESTED].
+  Topic ARN from "Setting up price update notifications", AWS Billing User Guide.
+
+Parameters:
+  PriceTopicArn:
+    Type: String
+    Default: arn:aws:sns:us-east-1:278350005181:daily-aggregated-price-list-api
+    AllowedValues:
+      - arn:aws:sns:us-east-1:278350005181:daily-aggregated-price-list-api
+      - arn:aws:sns:us-east-1:278350005181:price-list-api
+
+Resources:
+  PriceChangeQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: companyasaasprod-price-list-changes
+      MessageRetentionPeriod: 1209600     # 14 days, the SQS maximum
+      SqsManagedSseEnabled: true
+      Tags:
+        - {Key: app, Value: companyasaasprod}
+        - {Key: feature, Value: finops}
+        - {Key: chapter, Value: ch06}
+
+  PriceChangeQueuePolicy:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      Queues: [!Ref PriceChangeQueue]
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowAwsPriceListTopic
+            Effect: Allow
+            Principal: {Service: sns.amazonaws.com}
+            Action: sqs:SendMessage
+            Resource: !GetAtt PriceChangeQueue.Arn
+            Condition:
+              ArnEquals: {"aws:SourceArn": !Ref PriceTopicArn}
+
+  PriceChangeSubscription:
+    Type: AWS::SNS::Subscription
+    Properties:
+      TopicArn: !Ref PriceTopicArn
+      Protocol: sqs
+      Endpoint: !GetAtt PriceChangeQueue.Arn
+      Region: us-east-1
+      RawMessageDelivery: true
+
+Outputs:
+  QueueUrl:
+    Value: !Ref PriceChangeQueue

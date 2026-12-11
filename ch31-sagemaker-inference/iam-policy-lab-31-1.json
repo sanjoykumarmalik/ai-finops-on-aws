@@ -1,0 +1,22 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ServerlessGlEndpointOnly",
+      "Effect": "Allow",
+      "Action": ["sagemaker:CreateModel", "sagemaker:CreateEndpointConfig", "sagemaker:CreateEndpoint",
+                 "sagemaker:DescribeEndpoint", "sagemaker:InvokeEndpoint", "sagemaker:DeleteEndpoint",
+                 "sagemaker:DeleteEndpointConfig", "sagemaker:DeleteModel", "sagemaker:AddTags"],
+      "Resource": ["arn:aws:sagemaker:us-east-1:ACCOUNT_ID:model/companyasaasprod-gl-serverless",
+                   "arn:aws:sagemaker:us-east-1:ACCOUNT_ID:endpoint-config/companyasaasprod-gl-serverless",
+                   "arn:aws:sagemaker:us-east-1:ACCOUNT_ID:endpoint/companyasaasprod-gl-serverless"]
+    },
+    {
+      "Sid": "PassOnlyTheInferenceRole",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/companyasaasprod-sagemaker-inference",
+      "Condition": {"StringEquals": {"iam:PassedToService": "sagemaker.amazonaws.com"}}
+    }
+  ]
+}

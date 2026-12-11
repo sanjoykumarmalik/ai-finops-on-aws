@@ -1,0 +1,71 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "StackLifecycle",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateStack", "cloudformation:DeleteStack", "cloudformation:DescribeStacks",
+        "cloudformation:DescribeStackEvents", "cloudformation:CreateChangeSet",
+        "cloudformation:ExecuteChangeSet", "cloudformation:DescribeChangeSet",
+        "cloudformation:GetTemplateSummary"
+      ],
+      "Resource": "arn:aws:cloudformation:us-east-1:*:stack/companyasaasprod-ch04/*"
+    },
+    {
+      "Sid": "Bucket",
+      "Effect": "Allow",
+      "Action": [
+        "s3:CreateBucket", "s3:DeleteBucket", "s3:PutBucketPolicy", "s3:DeleteBucketPolicy",
+        "s3:GetBucketPolicy", "s3:PutBucketOwnershipControls", "s3:PutBucketPublicAccessBlock",
+        "s3:PutEncryptionConfiguration", "s3:PutLifecycleConfiguration", "s3:PutBucketTagging",
+        "s3:ListBucket", "s3:DeleteObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::companyasaasprod-bedrock-invocation-logs-*",
+        "arn:aws:s3:::companyasaasprod-bedrock-invocation-logs-*/*"
+      ]
+    },
+    {
+      "Sid": "LogGroup",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:DeleteLogGroup", "logs:PutRetentionPolicy", "logs:TagResource", "logs:TagLogGroup"],
+      "Resource": "arn:aws:logs:us-east-1:*:log-group:/companyasaasprod/bedrock/invocations*"
+    },
+    {
+      "Sid": "Roles",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateRole", "iam:DeleteRole", "iam:GetRole", "iam:PutRolePolicy",
+        "iam:DeleteRolePolicy", "iam:TagRole", "iam:PassRole"
+      ],
+      "Resource": [
+        "arn:aws:iam::*:role/companyasaasprod-ch04-*",
+        "arn:aws:iam::*:role/companyasaasprod-bedrock-caller"
+      ]
+    },
+    {
+      "Sid": "ApplicationInferenceProfile",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:CreateInferenceProfile", "bedrock:DeleteInferenceProfile",
+        "bedrock:GetInferenceProfile", "bedrock:TagResource", "bedrock:ListTagsForResource"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:*:application-inference-profile/*",
+        "arn:aws:bedrock:us-east-1:*:inference-profile/us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0"
+      ]
+    },
+    {
+      "Sid": "InvocationLoggingRegionSetting",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:PutModelInvocationLoggingConfiguration",
+        "bedrock:GetModelInvocationLoggingConfiguration",
+        "bedrock:DeleteModelInvocationLoggingConfiguration"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

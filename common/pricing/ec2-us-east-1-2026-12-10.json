@@ -1,0 +1,48 @@
+{
+ "region": "us-east-1",
+ "price_list_index_publication_date": "2026-12-10T02:11:06Z",
+ "retrieved_utc": "2026-12-10T06:24:00Z",
+ "currency": "USD",
+ "source": {
+  "AmazonEC2": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/us-east-1/index.csv (offer version 20261209231659, published 2026-12-09T23:16:59Z)"
+ },
+ "note": "On-Demand, Linux, Shared tenancy, No License required, capacity status Used. Chapter 13.",
+ "rows": [
+  {
+   "instance_type": "g6.12xlarge",
+   "usagetype": "BoxUsage:g6.12xlarge",
+   "unit": "Hrs",
+   "usd_per_unit": 4.6016,
+   "gpus": 4,
+   "gpu": "NVIDIA L4",
+   "vcpu": 48,
+   "memory_gib": 192,
+   "sku": "5YNAARFWXV5SPBYU",
+   "description": "$4.6016 per On Demand Linux g6.12xlarge Instance Hour"
+  },
+  {
+   "instance_type": "g6.xlarge",
+   "usagetype": "BoxUsage:g6.xlarge",
+   "unit": "Hrs",
+   "usd_per_unit": 0.8048,
+   "gpus": 1,
+   "gpu": "NVIDIA L4",
+   "vcpu": 4,
+   "memory_gib": 16,
+   "sku": "TPKUC6XYSUQ3VFK2",
+   "description": "$0.8048 per On Demand Linux g6.xlarge Instance Hour"
+  },
+  {
+   "instance_type": "m7i.xlarge",
+   "usagetype": "BoxUsage:m7i.xlarge",
+   "unit": "Hrs",
+   "usd_per_unit": 0.2016,
+   "gpus": 0,
+   "gpu": null,
+   "vcpu": 4,
+   "memory_gib": 16,
+   "sku": "W8MD4QK5G3J3QYWR",
+   "description": "$0.2016 per On Demand Linux m7i.xlarge Instance Hour"
+  }
+ ]
+}

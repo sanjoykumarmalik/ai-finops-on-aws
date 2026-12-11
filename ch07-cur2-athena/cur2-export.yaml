@@ -1,0 +1,118 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  AI FinOps on AWS, Chapter 7, Lab 7.1. CUR 2.0 export (AWS Data Exports) to S3
+  as Parquet with the Athena integration, hourly granularity, resource IDs,
+  split cost allocation data and caller identity (IAM principal) data; plus an
+  Athena workgroup with a per-query scan limit. Deploy in us-east-1 in the
+  management (payer) account. Status: passes cfn-lint 1.62.0; deployment [UNTESTED].
+
+Parameters:
+  ExportName:
+    Type: String
+    Default: companyasaasprod-cur2-hourly
+    AllowedPattern: "^[0-9A-Za-z!\\-_.*'()]+$"
+  QueryStatement:
+    Type: String
+    Description: >
+      Output of build_query_statement.py (SELECT <all columns> FROM COST_AND_USAGE_REPORT).
+      Table configurations must match the ones used to build it.
+  BytesScannedCutoffPerQuery:
+    Type: Number
+    Default: 10737418240   # 10 GiB = USD 0.05 at USD 5 per TB
+    MinValue: 10000000
+
+Resources:
+  CurBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "companyasaasprod-cur2-${AWS::AccountId}"
+      OwnershipControls:
+        Rules: [{ObjectOwnership: BucketOwnerEnforced}]
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      LifecycleConfiguration:
+        Rules:
+          - Id: athena-results-expire
+            Status: Enabled
+            Prefix: athena-results/
+            ExpirationInDays: 30
+      Tags:
+        - {Key: app, Value: finops}
+        - {Key: cost-pool, Value: shared-platform}
+
+  CurBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref CurBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: EnableAWSDataExportsToWriteToS3
+            Effect: Allow
+            Principal: {Service: bcm-data-exports.amazonaws.com}
+            Action: s3:PutObject
+            Resource: !Sub "${CurBucket.Arn}/*"
+            Condition:
+              ArnLike: {"aws:SourceArn": !Sub "arn:aws:bcm-data-exports:us-east-1:${AWS::AccountId}:export/*"}
+              StringEquals: {"aws:SourceAccount": !Ref "AWS::AccountId"}
+
+  Cur2Export:
+    Type: AWS::BCMDataExports::Export
+    DependsOn: CurBucketPolicy
+    Properties:
+      Export:
+        Name: !Ref ExportName
+        Description: Hourly CUR 2.0 with resources, split cost and IAM principal data for AI attribution
+        DataQuery:
+          QueryStatement: !Ref QueryStatement
+          TableConfigurations:
+            COST_AND_USAGE_REPORT:
+              TIME_GRANULARITY: HOURLY
+              INCLUDE_RESOURCES: "TRUE"
+              INCLUDE_SPLIT_COST_ALLOCATION_DATA: "TRUE"
+              INCLUDE_IAM_PRINCIPAL_DATA: "TRUE"
+              INCLUDE_MANUAL_DISCOUNT_COMPATIBILITY: "FALSE"
+        DestinationConfigurations:
+          S3Destination:
+            S3Bucket: !Ref CurBucket
+            S3Prefix: cur2
+            S3Region: us-east-1
+            S3OutputConfigurations:
+              OutputType: ATHENA        # delivers crawler-cfn.yml and create-table.sql
+              Format: PARQUET
+              Compression: PARQUET
+              Overwrite: OVERWRITE_REPORT
+        RefreshCadence:
+          Frequency: SYNCHRONOUS
+      Tags:
+        - {Key: app, Value: finops}
+
+  FinOpsWorkgroup:
+    Type: AWS::Athena::WorkGroup
+    Properties:
+      Name: finops
+      Description: FinOps queries over CUR 2.0 with a per-query scan cap
+      State: ENABLED
+      WorkGroupConfiguration:
+        EnforceWorkGroupConfiguration: true
+        PublishCloudWatchMetricsEnabled: true
+        BytesScannedCutoffPerQuery: !Ref BytesScannedCutoffPerQuery
+        ResultConfiguration:
+          OutputLocation: !Sub "s3://${CurBucket}/athena-results/"
+          EncryptionConfiguration: {EncryptionOption: SSE_S3}
+      Tags:
+        - {Key: app, Value: finops}
+
+Outputs:
+  CurBucketName: {Value: !Ref CurBucket}
+  ExportArn: {Value: !GetAtt Cur2Export.ExportArn}
+  CrawlerTemplateS3Path:
+    Description: After the first delivery, deploy this AWS-provided template to create the Glue database, table and crawler.
+    Value: !Sub "s3://${CurBucket}/cur2/${ExportName}/crawler-cfn.yml"
+  Workgroup: {Value: !Ref FinOpsWorkgroup}

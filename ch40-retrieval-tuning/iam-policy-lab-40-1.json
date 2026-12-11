@@ -1,0 +1,12 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "RetrieveAndRerankOnly",
+      "Effect": "Allow",
+      "Action": ["bedrock:Retrieve", "bedrock:Rerank"],
+      "Resource": ["arn:aws:bedrock:us-east-1:ACCOUNT_ID:knowledge-base/KB_ID",
+                   "arn:aws:bedrock:us-east-1::foundation-model/cohere.rerank-v3-5:0"]
+    }
+  ]
+}

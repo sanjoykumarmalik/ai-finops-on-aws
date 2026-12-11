@@ -1,0 +1,12 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadInputWriteOutput",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:ListBucket"],
+      "Resource": ["arn:aws:s3:::BATCH_BUCKET", "arn:aws:s3:::BATCH_BUCKET/embeddings/*"],
+      "Condition": {"StringEquals": {"aws:ResourceAccount": "ACCOUNT_ID"}}
+    }
+  ]
+}

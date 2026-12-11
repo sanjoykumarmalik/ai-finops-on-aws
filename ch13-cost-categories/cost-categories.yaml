@@ -1,0 +1,61 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  AI FinOps on AWS, Chapter 13, Lab 13.1. CompanyASaaSProd cost categories for cost
+  pool and feature, with a proportional split charge rule for the shared platform.
+  Deploy in the management (payer) account, us-east-1. Status [TESTED-OFFLINE]
+  with cfn-lint and the rule evaluator in test_ch13.py; deployment UNTESTED.
+  Cost Categories have no charge.
+
+Parameters:
+  AppAccountId:
+    Type: String
+    Default: "111122223333"
+    AllowedPattern: "^[0-9]{12}$"
+    Description: companyasaasprod-prod-app account (Textract calls before the gateway migration)
+
+Resources:
+  CostPoolCategory:
+    Type: AWS::CE::CostCategory
+    Properties:
+      Name: companyasaasprod-cost-pool
+      RuleVersion: CostCategoryExpression.v1
+      DefaultValue: unallocated
+      # Rules are evaluated top-down; the first match wins. Shared costs first.
+      Rules: |
+        [
+          {"Value": "shared-platform", "Rule": {"Tags": {"Key": "cost-pool", "Values": ["shared-platform"], "MatchOptions": ["EQUALS"]}}},
+          {"Value": "direct-compute", "Rule": {"Or": [
+              {"Tags": {"Key": "cost-pool", "Values": ["direct-compute"], "MatchOptions": ["EQUALS"]}},
+              {"Dimensions": {"Key": "SERVICE_CODE", "Values": ["AmazonSageMaker"], "MatchOptions": ["EQUALS"]}}]}},
+          {"Value": "direct-model", "Rule": {"Dimensions": {"Key": "SERVICE_CODE",
+              "Values": ["AmazonBedrock", "AmazonBedrockService", "AmazonBedrockFoundationModels"], "MatchOptions": ["EQUALS"]}}},
+          {"Value": "data", "Rule": {"Or": [
+              {"Tags": {"Key": "cost-pool", "Values": ["data"], "MatchOptions": ["EQUALS"]}},
+              {"Dimensions": {"Key": "SERVICE_CODE", "Values": ["AmazonTextract", "AmazonS3"], "MatchOptions": ["EQUALS"]}}]}}
+        ]
+      # Shown only on the Cost Categories details page: not in CUR, Cost Explorer or Budgets.
+      # Query 13.2 reproduces it in SQL for the ledger.
+      SplitChargeRules: |
+        [
+          {"Source": "shared-platform", "Targets": ["direct-model", "direct-compute", "data"], "Method": "PROPORTIONAL"}
+        ]
+
+  FeatureCategory:
+    Type: AWS::CE::CostCategory
+    Properties:
+      Name: companyasaasprod-feature
+      RuleVersion: CostCategoryExpression.v1
+      DefaultValue: unallocated
+      Rules: !Sub |
+        [
+          {"Type": "INHERITED_VALUE", "InheritedValue": {"DimensionName": "TAG", "DimensionKey": "feature"}},
+          {"Value": "extraction", "Rule": {"And": [
+              {"Dimensions": {"Key": "SERVICE_CODE", "Values": ["AmazonTextract"], "MatchOptions": ["EQUALS"]}},
+              {"Dimensions": {"Key": "LINKED_ACCOUNT", "Values": ["${AppAccountId}"], "MatchOptions": ["EQUALS"]}}]}}
+        ]
+
+Outputs:
+  CostPoolCategoryArn:
+    Value: !Ref CostPoolCategory
+  FeatureCategoryArn:
+    Value: !Ref FeatureCategory

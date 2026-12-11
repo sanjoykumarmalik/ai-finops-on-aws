@@ -1,0 +1,60 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  AI FinOps on AWS, Chapter 15, Lab 15.1. CompanyASaaSProd retention schedule (policy P3):
+  raw invoices to Glacier Instant Retrieval after 30 days and expired after 7 years;
+  OCR cache expired after 30 days. Invocation-log retention is set on the Lab 4.1
+  stack (parameter RawInvocationLogS3ExpirationDays=90). Status [TESTED-OFFLINE] with cfn-lint; deployment UNTESTED.
+  Empty buckets cost nothing; S3 charges start with stored data and requests.
+
+Parameters:
+  Suffix:
+    Type: String
+    Description: Lowercase suffix for globally unique bucket names, for example the account ID
+    AllowedPattern: "^[a-z0-9-]{3,20}$"
+
+Resources:
+  RawDocuments:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub companyasaasprod-raw-documents-${Suffix}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: aws:kms}
+            BucketKeyEnabled: true
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      VersioningConfiguration: {Status: Enabled}
+      LifecycleConfiguration:
+        TransitionDefaultMinimumObjectSize: all_storage_classes_128K
+        Rules:
+          - Id: raw-invoices-glacier-ir-30d-expire-7y
+            Status: Enabled
+            Prefix: invoices/
+            Transitions:
+              - {StorageClass: GLACIER_IR, TransitionInDays: 30}
+            ExpirationInDays: 2557
+            NoncurrentVersionExpiration: {NoncurrentDays: 30}
+            AbortIncompleteMultipartUpload: {DaysAfterInitiation: 7}
+          - Id: ocr-cache-expire-30d
+            Status: Enabled
+            Prefix: ocr-cache/
+            ExpirationInDays: 30
+            NoncurrentVersionExpiration: {NoncurrentDays: 1}
+          - Id: ocr-staging-expire-2d
+            Status: Enabled
+            Prefix: ocr-staging/
+            ExpirationInDays: 2
+            NoncurrentVersionExpiration: {NoncurrentDays: 1}
+      Tags:
+        - {Key: app, Value: companyasaasprod}
+        - {Key: feature, Value: extraction}
+        - {Key: cost-pool, Value: data}
+
+Outputs:
+  RawDocumentsBucket:
+    Value: !Ref RawDocuments

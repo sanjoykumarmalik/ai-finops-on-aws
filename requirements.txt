@@ -1,0 +1,10 @@
+# Tested with these versions on 2026-12-10 (Python 3.13)
+boto3>=1.44.22
+pyyaml>=6.0
+pytest>=9.0
+duckdb>=1.1
+pandas>=2.2
+cfn-lint>=1.62.0
+opentelemetry-sdk>=1.45.0
+pypdf>=6.0
+reportlab>=4.0

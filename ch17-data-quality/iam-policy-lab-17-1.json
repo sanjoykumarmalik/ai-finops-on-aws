@@ -1,0 +1,41 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ClassifyWithNovaMicroProfile",
+      "Effect": "Allow",
+      "Action": "bedrock:InvokeModel",
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:ACCOUNT_ID:inference-profile/us.amazon.nova-micro-v1:0",
+        "arn:aws:bedrock:*::foundation-model/amazon.nova-micro-v1:0"
+      ]
+    },
+    {
+      "Sid": "RunQuery17InFinOpsWorkgroup",
+      "Effect": "Allow",
+      "Action": ["athena:StartQueryExecution", "athena:GetQueryExecution", "athena:GetQueryResults",
+                 "athena:GetWorkGroup"],
+      "Resource": "arn:aws:athena:us-east-1:ACCOUNT_ID:workgroup/WORKGROUP_NAME"
+    },
+    {
+      "Sid": "ReadLedgerCatalog",
+      "Effect": "Allow",
+      "Action": ["glue:GetDatabase", "glue:GetTable", "glue:GetPartitions"],
+      "Resource": [
+        "arn:aws:glue:us-east-1:ACCOUNT_ID:catalog",
+        "arn:aws:glue:us-east-1:ACCOUNT_ID:database/LEDGER_DATABASE",
+        "arn:aws:glue:us-east-1:ACCOUNT_ID:table/LEDGER_DATABASE/*"
+      ]
+    },
+    {
+      "Sid": "ReadLogAndOutcomeObjectsWriteResults",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:ListBucket", "s3:GetBucketLocation", "s3:PutObject"],
+      "Resource": [
+        "arn:aws:s3:::LOG_BUCKET", "arn:aws:s3:::LOG_BUCKET/LOG_PREFIX/*",
+        "arn:aws:s3:::OUTCOMES_BUCKET", "arn:aws:s3:::OUTCOMES_BUCKET/outcomes/*",
+        "arn:aws:s3:::RESULTS_BUCKET", "arn:aws:s3:::RESULTS_BUCKET/athena-results/*"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "RunWorksheetQuery",
+      "Effect": "Allow",
+      "Action": ["athena:StartQueryExecution", "athena:GetQueryExecution", "athena:GetQueryResults"],
+      "Resource": "arn:aws:athena:us-east-1:111122223333:workgroup/finops"
+    },
+    {
+      "Sid": "ReadLedgerAndOutcomes",
+      "Effect": "Allow",
+      "Action": ["glue:GetTable", "glue:GetPartitions", "glue:GetDatabase"],
+      "Resource": [
+        "arn:aws:glue:us-east-1:111122223333:catalog",
+        "arn:aws:glue:us-east-1:111122223333:database/companyasaasprod_finops",
+        "arn:aws:glue:us-east-1:111122223333:table/companyasaasprod_finops/*"
+      ]
+    },
+    {
+      "Sid": "ReadSourceAndWriteResults",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:ListBucket", "s3:PutObject", "s3:GetBucketLocation"],
+      "Resource": [
+        "arn:aws:s3:::companyasaasprod-finops-111122223333",
+        "arn:aws:s3:::companyasaasprod-finops-111122223333/*"
+      ]
+    }
+  ]
+}

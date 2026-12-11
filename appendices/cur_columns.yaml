@@ -1,0 +1,108 @@
+# Appendix B data: CUR 2.0 columns the book's queries use. Meanings follow the AWS Data Exports
+# "CUR 2.0 table dictionary" (retrieved 2026-12-10); "needs" names the table configuration that adds the column.
+# "ai_note" is this book's guidance for AI workloads.
+billing_period:
+  type: string (partition)
+  meaning: Billing month of the row, written as YYYY-MM; the Athena table partition in this book's setup (Chapter 7).
+  ai_note: Filter on it in every query; it is what keeps Athena scans, and cost, small.
+line_item_usage_account_id:
+  type: string
+  meaning: Account ID of the account that used the service.
+  ai_note: The first allocation key in CompanyASaaSProd's account structure (Chapter 8).
+line_item_line_item_type:
+  type: string
+  meaning: Kind of charge, such as Usage, Tax, Credit, Refund, Fee, SavingsPlanCoveredUsage, SavingsPlanNegation, SavingsPlanRecurringFee or DiscountedUsage.
+  ai_note: Unit costs use Usage plus Savings Plan covered usage; credits and refunds are reported on their own line (Chapter 5).
+line_item_usage_start_date:
+  type: timestamp
+  meaning: Start of the usage period the row covers; with hourly granularity, the hour.
+  ai_note: Hourly rows are what make the cost ledger (Chapter 12) and anomaly windows (Chapter 55) possible.
+line_item_product_code:
+  type: string
+  meaning: Code of the product billed, such as AmazonBedrock, AmazonBedrockService, AmazonBedrockFoundationModels or AmazonSageMaker.
+  ai_note: Bedrock usage arrives under three product codes; filter on all three or on product_product_family (Chapter 5).
+product_servicecode:
+  type: string
+  meaning: Code of the service, from the price list.
+  ai_note: Matches the service code in the Price List API, which the pricing snapshots use (Chapter 6).
+product_product_family:
+  type: string
+  meaning: Product family from the price list; for Bedrock, Amazon Bedrock across the product codes.
+  ai_note: The simplest single filter for all Bedrock usage.
+line_item_usage_type:
+  type: string
+  meaning: Usage type, with a Region prefix; for Bedrock it names the model, the token direction and the tier.
+  ai_note: The column most of the book's queries parse for model and token kind (Chapters 7, 10, 12).
+line_item_operation:
+  type: string
+  meaning: Operation that produced the usage.
+  ai_note: Separates, for example, batch from on-demand calls where the usage type does not.
+line_item_resource_id:
+  type: string
+  needs: INCLUDE_RESOURCES
+  meaning: Identifier of the resource, where the service reports one.
+  ai_note: For Bedrock, the inference profile or application inference profile ARN; for SageMaker, the endpoint or job (Chapter 7).
+line_item_iam_principal:
+  type: string
+  needs: INCLUDE_IAM_PRINCIPAL_DATA
+  meaning: ARN of the IAM principal that made the request, for services that support caller attribution.
+  ai_note: Data from 2026-04-08 onward; keeps assumed-role session names, unlike Cost Explorer (Chapter 10).
+line_item_line_item_description:
+  type: string
+  meaning: Description of the line item, such as the rate applied.
+  ai_note: Human-readable; never parse it when a structured column exists.
+line_item_usage_amount:
+  type: double
+  meaning: Quantity of usage in the row's pricing unit.
+  ai_note: For Bedrock token usage types, tokens in the unit the price list uses; check pricing_unit before dividing.
+pricing_unit:
+  type: string
+  meaning: Unit of line_item_usage_amount, such as tokens, hours or requests.
+  ai_note: Normalize units before computing a rate (Chapter 12).
+line_item_unblended_cost:
+  type: double
+  meaning: Cost of the row at the rate charged, before discounts that appear as separate line items.
+  ai_note: The book's default cost measure, matching what the bill shows.
+pricing_public_on_demand_cost:
+  type: double
+  meaning: Cost of the usage at public on-demand rates.
+  ai_note: Comparing it with line_item_unblended_cost shows commitment and discount effects (Chapter 36).
+tags:
+  type: map(string, string)
+  meaning: Tags on the row, with keys prefixed by source, such as resourceTags/, iamPrincipal/, accountTag/, costCategory/ or userAttribute/.
+  ai_note: Read with element_at(tags, 'resourceTags/tenant') in Athena (Chapter 9).
+product:
+  type: map(string, string)
+  meaning: Product attributes not held in fixed columns.
+  ai_note: For Bedrock, keys such as provider, model, inference_type and feature (Chapter 7).
+cost_category:
+  type: map(string, string)
+  meaning: Cost Category values for the row, keyed by Cost Category name.
+  ai_note: CompanyASaaSProd's shared pools (Chapters 13 and 44).
+split_line_item_parent_resource_id:
+  type: string
+  needs: INCLUDE_SPLIT_COST_ALLOCATION_DATA
+  meaning: Resource ID of the parent instance whose cost is split among containers.
+  ai_note: Joins split rows back to the GPU node (Chapter 13).
+split_line_item_split_cost:
+  type: double
+  needs: INCLUDE_SPLIT_COST_ALLOCATION_DATA
+  meaning: Share of the parent instance's cost allocated to the container or pod.
+  ai_note: What a feature's pods pay for an EKS GPU node (Chapter 13).
+split_line_item_unused_cost:
+  type: double
+  needs: INCLUDE_SPLIT_COST_ALLOCATION_DATA
+  meaning: Share of the parent instance's unused cost attributed to the container or pod.
+  ai_note: CompanyASaaSProd sends it to the platform as idle, not to features (Chapters 13 and 33).
+savings_plan_savings_plan_a_r_n:
+  type: string
+  meaning: ARN of the Savings Plan that covered the usage.
+  ai_note: Groups commitment coverage by plan (Chapter 36).
+savings_plan_used_commitment:
+  type: double
+  meaning: Amount of the plan's commitment used by the row.
+  ai_note: Utilization is used over total commitment (Chapter 36).
+savings_plan_total_commitment_to_date:
+  type: double
+  meaning: Total commitment of the plan to date for the period.
+  ai_note: The denominator of Savings Plan utilization.

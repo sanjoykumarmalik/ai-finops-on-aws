@@ -1,0 +1,419 @@
+{
+ "region": "us-east-1",
+ "retrieved_utc": "2026-12-10",
+ "currency": "USD",
+ "note": "Batch 7 (Chapters 44 to 52). OnDemand rows only.",
+ "offers": {
+  "AmazonECS": {
+   "version": "20261125150250",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "USE1-Fargate-ARM-GB-Hours",
+     "unit": "hours",
+     "usd_per_unit": 0.00356,
+     "description": "AWS Fargate - ARM - Memory - US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Fargate-ARM-vCPU-Hours:perCPU",
+     "unit": "hours",
+     "usd_per_unit": 0.03238,
+     "description": "AWS Fargate - ARM - vCPU - US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Fargate-GB-Hours",
+     "unit": "hours",
+     "usd_per_unit": 0.004445,
+     "description": "AWS Fargate - Memory  - US East (N.Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Fargate-vCPU-Hours:perCPU",
+     "unit": "hours",
+     "usd_per_unit": 0.04048,
+     "description": "AWS Fargate - vCPU - US East (N.Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    }
+   ]
+  },
+  "AWSELB": {
+   "version": "20261125185832",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSELB/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "LCUUsage",
+     "unit": "LCU-Hrs",
+     "usd_per_unit": 0.008,
+     "description": "$0.008 per used Application load balancer capacity unit-hour (or partial hour)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "LoadBalancerUsage",
+     "unit": "Hrs",
+     "usd_per_unit": 0.0225,
+     "description": "$0.0225 per Application LoadBalancer-hour (or partial hour)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    }
+   ]
+  },
+  "AmazonVPC": {
+   "version": "20261204192521",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonVPC/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "USE1-VpcEndpoint-Bytes",
+     "unit": "GB",
+     "usd_per_unit": 0.01,
+     "description": "$0.01 per GB for upto 1 PB monthly data processed by VPC Endpoints",
+     "begin_range": "0",
+     "end_range": "1048576",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-VpcEndpoint-Bytes",
+     "unit": "GB",
+     "usd_per_unit": 0.006,
+     "description": "$0.006 per GB for more than 1 PB and less than 5 PB monthly data processed by VPC Endpoints",
+     "begin_range": "1048576",
+     "end_range": "5242880",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-VpcEndpoint-Bytes",
+     "unit": "GB",
+     "usd_per_unit": 0.004,
+     "description": "$0.004 per GB for more than 5 PB monthly data processed by VPC Endpoints",
+     "begin_range": "5242880",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-VpcEndpoint-Hours",
+     "unit": "Hrs",
+     "usd_per_unit": 0.01,
+     "description": "$0.01 per VPC Endpoint Hour",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    }
+   ]
+  },
+  "AmazonEC2": {
+   "version": "20261209231659",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "NatGateway-Bytes",
+     "unit": "GB",
+     "usd_per_unit": 0.045,
+     "description": "$0.045 per GB Data Processed by NAT Gateways",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "NatGateway-Hours",
+     "unit": "Hrs",
+     "usd_per_unit": 0.045,
+     "description": "$0.045 per NAT Gateway Hour",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    }
+   ]
+  },
+  "AmazonCloudWatch": {
+   "version": "20261208053522",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "CW:AlarmMonitorUsage",
+     "unit": "Alarms",
+     "usd_per_unit": 0.1,
+     "description": "$0.10 per alarm metric month (standard resolution) - US East (Northern Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "CW:CompositeAlarmMonitorUsage",
+     "unit": "Alarms",
+     "usd_per_unit": 0.5,
+     "description": "$0.50 per composite alarm month - US East (Northern Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "CW:HighResAlarmMonitorUsage",
+     "unit": "Alarms",
+     "usd_per_unit": 0.3,
+     "description": "$0.30 per alarm metric month (high resolution) - US East (Northern Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "CW:MetricMonitorUsage",
+     "unit": "Metrics",
+     "usd_per_unit": 0.3,
+     "description": "$0.30 per metric-month for the first 10,000 metrics - US East (Northern Virginia)",
+     "begin_range": "0",
+     "end_range": "10000",
+     "model": null
+    },
+    {
+     "usagetype": "CW:MetricMonitorUsage",
+     "unit": "Metrics",
+     "usd_per_unit": 0.1,
+     "description": "$0.10 per metric-month for the next 240,000 metrics - US East (Northern Virginia)",
+     "begin_range": "10000",
+     "end_range": "250000",
+     "model": null
+    },
+    {
+     "usagetype": "CW:MetricMonitorUsage",
+     "unit": "Metrics",
+     "usd_per_unit": 0.05,
+     "description": "$0.05 per metric-month for the next 750,000 metrics - US East (Northern Virginia)",
+     "begin_range": "250000",
+     "end_range": "1000000",
+     "model": null
+    },
+    {
+     "usagetype": "CW:MetricMonitorUsage",
+     "unit": "Metrics",
+     "usd_per_unit": 0.02,
+     "description": "$0.02 per metric-month  for over 1,000,000 metrics - US East (Northern Virginia)",
+     "begin_range": "1000000",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "CW:Requests",
+     "unit": "Requests",
+     "usd_per_unit": 1e-05,
+     "description": "$0.01 per 1,000 requests",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-DataProcessing-Bytes",
+     "unit": "GB",
+     "usd_per_unit": 0.5,
+     "description": "$0.50 per GB custom log data ingested in Standard log class - US East (Northern Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-TimedStorage-ByteHrs",
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.03,
+     "description": "$0.03 per GB-mo of log storage - US East (Northern Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    }
+   ]
+  },
+  "AWSCostExplorer": {
+   "version": "20260911124538",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSCostExplorer/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "USE1-APIRequest",
+     "unit": "Request",
+     "usd_per_unit": 0.01,
+     "description": "$0.01 per API Request",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    }
+   ]
+  },
+  "AmazonQuickSight": {
+   "version": "20261031160143",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonQuickSight/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "USE1-Author-Pro-Enterprise-Month",
+     "unit": "User",
+     "usd_per_unit": 40.0,
+     "description": "$40.00 per User for QuickSight Enterprise Edition Author Pro in US East (N. Virginia) (us-east-1)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-QS-Enterprise-SPICE",
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.38,
+     "description": "QuickSight Provisioned Enterprise SPICE Capacity in us-east-1",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Reader-Enterprise-Month",
+     "unit": "User",
+     "usd_per_unit": 3.0,
+     "description": "QuickSight Enterprise Edition Reader - US East (N. Virginia) (us-east-1)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Reader-Pro-Enterprise-Month",
+     "unit": "User",
+     "usd_per_unit": 20.0,
+     "description": "QuickSight Enterprise Edition Reader Pro - US East (N. Virginia) (us-east-1)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    }
+   ]
+  },
+  "awskms": {
+   "version": "20261125150214",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/awskms/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "us-east-1-KMS-Keys",
+     "unit": "Keys",
+     "usd_per_unit": 1.0,
+     "description": "$1 per customer managed KMS key version in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "us-east-1-KMS-Requests",
+     "unit": "Requests",
+     "usd_per_unit": 3e-06,
+     "description": "$0.03 per 10000 KMS requests in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    }
+   ]
+  },
+  "AWSCloudTrail": {
+   "version": "20261125150111",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSCloudTrail/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "USE1-DataEventsRecorded",
+     "unit": "Events",
+     "usd_per_unit": 1e-06,
+     "description": "0.000001 per data event recorded in US East (N.Virginia) region",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-PaidEventsRecorded",
+     "unit": "Events",
+     "usd_per_unit": 2e-05,
+     "description": "0.00002 per paid event recorded in US East (N.Virginia) region",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    }
+   ]
+  },
+  "comprehend": {
+   "version": "20260911124625",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/comprehend/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "USE1-ContainsPiiEntities",
+     "unit": "Unit",
+     "usd_per_unit": 2e-06,
+     "description": "$0.000002 per Unit for ContainsPiiEntities:ContainsPiiEntities in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "10000000",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ContainsPiiEntities",
+     "unit": "Unit",
+     "usd_per_unit": 1e-06,
+     "description": "$0.000001 per Unit for ContainsPiiEntities:ContainsPiiEntities in US East (N. Virginia)",
+     "begin_range": "10000000",
+     "end_range": "50000000",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ContainsPiiEntities",
+     "unit": "Unit",
+     "usd_per_unit": 5e-07,
+     "description": "$0.0000005 per Unit for ContainsPiiEntities:ContainsPiiEntities in US East (N. Virginia)",
+     "begin_range": "50000000",
+     "end_range": "100000000",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ContainsPiiEntities",
+     "unit": "Unit",
+     "usd_per_unit": 1e-07,
+     "description": "$0.0000001 per Unit for ContainsPiiEntities:ContainsPiiEntities in US East (N. Virginia)",
+     "begin_range": "100000000",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-DetectPiiEntities",
+     "unit": "Unit",
+     "usd_per_unit": 0.0001,
+     "description": "USD1.0E-4 per Unit for DetectPiiEntities:DetectPiiEntities in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "10000000",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-DetectPiiEntities",
+     "unit": "Unit",
+     "usd_per_unit": 5e-05,
+     "description": "USD5.0E-5 per Unit for DetectPiiEntities:DetectPiiEntities in US East (N. Virginia)",
+     "begin_range": "10000000",
+     "end_range": "50000000",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-DetectPiiEntities",
+     "unit": "Unit",
+     "usd_per_unit": 2.5e-05,
+     "description": "USD2.5E-5 per Unit for DetectPiiEntities:DetectPiiEntities in US East (N. Virginia)",
+     "begin_range": "50000000",
+     "end_range": "100000000",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-DetectPiiEntities",
+     "unit": "Unit",
+     "usd_per_unit": 5e-06,
+     "description": "USD5E-6 per Unit for DetectPiiEntities:DetectPiiEntities in US East (N. Virginia)",
+     "begin_range": "100000000",
+     "end_range": "Inf",
+     "model": null
+    }
+   ]
+  }
+ }
+}

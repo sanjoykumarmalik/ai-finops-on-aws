@@ -1,0 +1,25 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DeployTheDashboardStack",
+      "Effect": "Allow",
+      "Action": ["cloudformation:CreateStack", "cloudformation:UpdateStack", "cloudformation:DeleteStack",
+                 "cloudformation:DescribeStacks", "cloudformation:DescribeStackEvents", "cloudformation:CreateChangeSet",
+                 "cloudformation:ExecuteChangeSet", "cloudformation:DescribeChangeSet", "cloudformation:GetTemplateSummary"],
+      "Resource": "arn:aws:cloudformation:us-east-1:ACCOUNT_ID:stack/companyasaasprod-genai-telemetry/*"
+    },
+    {
+      "Sid": "Dashboard",
+      "Effect": "Allow",
+      "Action": ["cloudwatch:PutDashboard", "cloudwatch:GetDashboard", "cloudwatch:DeleteDashboards"],
+      "Resource": "arn:aws:cloudwatch::ACCOUNT_ID:dashboard/companyasaasprod-*"
+    },
+    {
+      "Sid": "SavedQueriesNoResourceType",
+      "Effect": "Allow",
+      "Action": ["logs:PutQueryDefinition", "logs:DeleteQueryDefinition", "logs:DescribeQueryDefinitions"],
+      "Resource": "*"
+    }
+  ]
+}

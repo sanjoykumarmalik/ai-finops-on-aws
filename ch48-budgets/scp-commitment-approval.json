@@ -1,0 +1,20 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CommitmentsOnlyThroughApprovedRole",
+      "Effect": "Deny",
+      "Action": [
+        "savingsplans:CreateSavingsPlan",
+        "ec2:PurchaseCapacityBlock",
+        "ec2:PurchaseReservedInstancesOffering",
+        "sagemaker:CreateTrainingPlan",
+        "bedrock:CreateProvisionedModelThroughput"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "ArnNotLike": {"aws:PrincipalArn": "arn:aws:iam::*:role/finops-commitment-purchaser"}
+      }
+    }
+  ]
+}

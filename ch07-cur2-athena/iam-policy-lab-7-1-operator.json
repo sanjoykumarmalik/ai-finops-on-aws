@@ -1,0 +1,92 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DataExports",
+      "Effect": "Allow",
+      "Action": [
+        "bcm-data-exports:GetTable",
+        "bcm-data-exports:ListTables",
+        "bcm-data-exports:CreateExport",
+        "bcm-data-exports:ListExports"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "StackLifecycle",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateStack",
+        "cloudformation:DeleteStack",
+        "cloudformation:DescribeStacks",
+        "cloudformation:DescribeStackEvents",
+        "cloudformation:CreateChangeSet",
+        "cloudformation:ExecuteChangeSet",
+        "cloudformation:DescribeChangeSet",
+        "cloudformation:GetTemplateSummary"
+      ],
+      "Resource": [
+        "arn:aws:cloudformation:us-east-1:*:stack/companyasaasprod-ch07/*",
+        "arn:aws:cloudformation:us-east-1:*:stack/companyasaasprod-ch07-crawler/*"
+      ]
+    },
+    {
+      "Sid": "Bucket",
+      "Effect": "Allow",
+      "Action": [
+        "s3:CreateBucket",
+        "s3:DeleteBucket",
+        "s3:PutBucketPolicy",
+        "s3:GetBucketPolicy",
+        "s3:DeleteBucketPolicy",
+        "s3:PutBucketOwnershipControls",
+        "s3:PutBucketPublicAccessBlock",
+        "s3:PutEncryptionConfiguration",
+        "s3:PutLifecycleConfiguration",
+        "s3:PutBucketTagging",
+        "s3:ListBucket",
+        "s3:GetObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::companyasaasprod-cur2-*",
+        "arn:aws:s3:::companyasaasprod-cur2-*/*"
+      ]
+    },
+    {
+      "Sid": "AthenaWorkgroup",
+      "Effect": "Allow",
+      "Action": [
+        "athena:CreateWorkGroup",
+        "athena:DeleteWorkGroup",
+        "athena:GetWorkGroup",
+        "athena:TagResource",
+        "athena:StartQueryExecution",
+        "athena:GetQueryExecution",
+        "athena:GetQueryResults"
+      ],
+      "Resource": "arn:aws:athena:us-east-1:*:workgroup/finops"
+    },
+    {
+      "Sid": "DataExportsScoped1",
+      "Effect": "Allow",
+      "Action": [
+        "bcm-data-exports:GetExport",
+        "bcm-data-exports:UpdateExport",
+        "bcm-data-exports:DeleteExport",
+        "bcm-data-exports:ListExecutions",
+        "bcm-data-exports:GetExecution",
+        "bcm-data-exports:TagResource"
+      ],
+      "Resource": "arn:aws:bcm-data-exports:us-east-1:*:export/*"
+    },
+    {
+      "Sid": "DataExportsScoped2",
+      "Effect": "Allow",
+      "Action": [
+        "cur:PutReportDefinition"
+      ],
+      "Resource": "arn:aws:cur:us-east-1:*:definition/*"
+    }
+  ]
+}

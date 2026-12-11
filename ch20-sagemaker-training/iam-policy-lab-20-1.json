@@ -1,0 +1,40 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CreateTaggedTrainingJobsOnSmallInstancesOnly",
+      "Effect": "Allow",
+      "Action": ["sagemaker:CreateTrainingJob", "sagemaker:AddTags"],
+      "Resource": "arn:aws:sagemaker:us-east-1:ACCOUNT_ID:training-job/companyasaasprod-gl-*",
+      "Condition": {
+        "ForAllValues:StringEquals": {"sagemaker:InstanceTypes": ["ml.m5.xlarge", "ml.g6.xlarge"]},
+        "StringEquals": {"aws:RequestTag/app": "companyasaasprod"}
+      }
+    },
+    {
+      "Sid": "ReadAndStopJobs",
+      "Effect": "Allow",
+      "Action": ["sagemaker:DescribeTrainingJob", "sagemaker:StopTrainingJob"],
+      "Resource": "arn:aws:sagemaker:us-east-1:ACCOUNT_ID:training-job/companyasaasprod-gl-*"
+    },
+    {
+      "Sid": "ListJobs",
+      "Effect": "Allow",
+      "Action": "sagemaker:ListTrainingJobs",
+      "Resource": "*"
+    },
+    {
+      "Sid": "PassTrainingRoleToSageMakerOnly",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/companyasaasprod-sagemaker-training",
+      "Condition": {"StringEquals": {"iam:PassedToService": "sagemaker.amazonaws.com"}}
+    },
+    {
+      "Sid": "UploadData",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:GetObject", "s3:ListBucket", "s3:DeleteObject"],
+      "Resource": ["arn:aws:s3:::BUCKET", "arn:aws:s3:::BUCKET/gl-coding/*"]
+    }
+  ]
+}

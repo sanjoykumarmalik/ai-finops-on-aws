@@ -1,0 +1,51 @@
+# Chapter 25 routing assumptions. Every quality number is [ILLUSTRATIVE]: replace it with
+# measurements from Chapter 22's paired evaluation and production canary before you route.
+# Starting point is CompanyASaaSProd AFTER Chapter 17's cleaning steps: the review queue falls from 27,000
+# to about 11,700 invoices a month (non-invoices, broken text layers and lost tables removed), so
+# Claude Haiku 4.5's blended first-pass rate is about 0.9805, and near-duplicate holds take its
+# escape rate from 0.0030 to about 0.00245. The segment numbers below blend back to those values.
+# Nova Lite keeps the Chapter 3 gap to Claude Haiku 4.5 (about 4 points of first pass, about
+# twice the escapes).
+invoices_per_month: 1200000
+retry_extra_input_tokens: 400
+segments:
+  known:   {share: 0.62, note: "supplier template seen >= 20 times for this tenant, good text layer, <= 3 pages"}
+  novel:   {share: 0.38, note: "everything else"}
+models:
+  claude-haiku-4-5:
+    price: {offer: AmazonBedrockFoundationModels, model: "Claude Haiku 4.5",
+            input: "USE1-MP:USE1_InputTokenCount-Units", output: "USE1-MP:USE1_OutputTokenCount-Units"}
+    model_id: us.anthropic.claude-haiku-4-5-20251001-v1:0
+    token_factor: 1.0         # tokens relative to Claude Haiku 4.5's tokenizer
+    thinking_tokens: 0
+    quality:
+      known: {first_pass: 0.993, retry_pass: 0.50, escape_rate: 0.0013}
+      novel: {first_pass: 0.960, retry_pass: 0.50, escape_rate: 0.0043}
+  nova-lite:
+    price: {offer: AmazonBedrock, model: "Nova Lite", input: "USE1-NovaLite-input-tokens", output: "USE1-NovaLite-output-tokens"}
+    model_id: us.amazon.nova-lite-v1:0
+    token_factor: 1.0         # assumption; measure with CountTokens (Chapter 26)
+    thinking_tokens: 0
+    quality:
+      known: {first_pass: 0.983, retry_pass: 0.40, escape_rate: 0.0020}
+      novel: {first_pass: 0.880, retry_pass: 0.40, escape_rate: 0.0105}
+  claude-haiku-5-5:
+    price: {offer: AmazonBedrockFoundationModels, model: "Claude Haiku 5.5",
+            input: "USE1-MP:USE1_input_tokens_standard-Units", output: "USE1-MP:USE1_output_tokens_standard-Units"}
+    model_id: us.anthropic.claude-haiku-5-5
+    token_factor: 1.30        # AWS: the new tokenizer produces about 30% more tokens than Claude Haiku 4.5
+    thinking_tokens: 400      # adaptive thinking is on by default; illustrative, measured in Chapter 26
+    quality:                  # "parity" scenario: NOT measured. Chapter 25 computes how much worse it may be.
+      known: {first_pass: 0.993, retry_pass: 0.50, escape_rate: 0.0013}
+      novel: {first_pass: 0.960, retry_pass: 0.50, escape_rate: 0.0043}
+  claude-sonnet-5-5:
+    price: {offer: AmazonBedrockFoundationModels, model: "Claude Sonnet 5.5",
+            input: "USE1-MP:USE1_input_tokens_standard-Units", output: "USE1-MP:USE1_output_tokens_standard-Units"}
+    model_id: us.anthropic.claude-sonnet-5-5   # check with: aws bedrock list-inference-profiles
+    token_factor: 1.30        # assumed equal to Claude Haiku 5.5; measure with CountTokens
+    thinking_tokens: 600
+    quality:
+      known: {first_pass: 0.996, retry_pass: 0.60, escape_rate: 0.0009}
+      novel: {first_pass: 0.975, retry_pass: 0.60, escape_rate: 0.0024}
+# share of Claude Haiku 4.5 validator failures that a Claude Sonnet 5.5 retry fixes
+escalation_retry_pass: {known: 0.75, novel: 0.70}

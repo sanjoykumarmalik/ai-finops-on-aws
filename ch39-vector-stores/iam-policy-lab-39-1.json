@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LabVectorBucketOnly",
+      "Effect": "Allow",
+      "Action": ["s3vectors:CreateVectorBucket", "s3vectors:DeleteVectorBucket", "s3vectors:GetVectorBucket",
+                 "s3vectors:CreateIndex", "s3vectors:DeleteIndex", "s3vectors:GetIndex",
+                 "s3vectors:PutVectors", "s3vectors:QueryVectors", "s3vectors:GetVectors"],
+      "Resource": ["arn:aws:s3vectors:us-east-1:ACCOUNT_ID:bucket/companyasaasprod-policy-vectors-lab",
+                   "arn:aws:s3vectors:us-east-1:ACCOUNT_ID:bucket/companyasaasprod-policy-vectors-lab/index/*"]
+    }
+  ]
+}

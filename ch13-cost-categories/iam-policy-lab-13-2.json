@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CostManagementPreferencesNoResourceType",
+      "Effect": "Allow",
+      "Action": ["ce:GetPreferences", "ce:UpdatePreferences"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CheckTheExportIncludesSplitCostData",
+      "Effect": "Allow",
+      "Action": ["bcm-data-exports:GetExport"],
+      "Resource": "arn:aws:bcm-data-exports:us-east-1:MANAGEMENT_ACCOUNT_ID:export/*"
+    },
+    {
+      "Sid": "ActivateLabelKeysAsCostAllocationTags",
+      "Effect": "Allow",
+      "Action": ["ce:ListCostAllocationTags", "ce:UpdateCostAllocationTagsStatus"],
+      "Resource": "*"
+    }
+  ]
+}

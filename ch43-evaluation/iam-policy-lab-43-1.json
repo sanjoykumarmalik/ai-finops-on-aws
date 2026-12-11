@@ -1,0 +1,68 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "JudgeModel",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:111122223333:inference-profile/us.anthropic.claude-haiku-5-5*",
+        "arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-5-5*"
+      ]
+    },
+    {
+      "Sid": "CreateOnlineEvaluationConfigHasNoResourceType",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:CreateOnlineEvaluationConfig"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/feature": "evaluation"
+        }
+      }
+    },
+    {
+      "Sid": "TagOnCreate",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:TagResource"
+      ],
+      "Resource": "arn:aws:bedrock-agentcore:us-east-1:111122223333:online-evaluation-config/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/feature": "evaluation"
+        }
+      }
+    },
+    {
+      "Sid": "AgentOnlineEvaluation",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:GetOnlineEvaluationConfig",
+        "bedrock-agentcore:UpdateOnlineEvaluationConfig",
+        "bedrock-agentcore:DeleteOnlineEvaluationConfig"
+      ],
+      "Resource": "arn:aws:bedrock-agentcore:us-east-1:111122223333:online-evaluation-config/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/feature": "evaluation"
+        }
+      }
+    },
+    {
+      "Sid": "PassEvaluationRole",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::111122223333:role/companyasaasprod-evaluation-role",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "bedrock-agentcore.amazonaws.com"
+        }
+      }
+    }
+  ]
+}

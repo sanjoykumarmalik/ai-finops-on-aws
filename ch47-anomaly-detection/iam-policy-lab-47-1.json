@@ -1,0 +1,42 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "TokenAnomalyAlarms",
+      "Effect": "Allow",
+      "Action": [
+        "cloudwatch:PutMetricAlarm",
+        "cloudwatch:DescribeAlarms",
+        "cloudwatch:DeleteAlarms",
+        "cloudwatch:TagResource"
+      ],
+      "Resource": "arn:aws:cloudwatch:us-east-1:111122223333:alarm:bedrock-*-anomaly"
+    },
+    {
+      "Sid": "CostAnomalyDetection",
+      "Effect": "Allow",
+      "Action": [
+        "ce:CreateAnomalyMonitor",
+        "ce:CreateAnomalySubscription"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CostAnomalyDetectionScoped1",
+      "Effect": "Allow",
+      "Action": [
+        "ce:GetAnomalies",
+        "ce:DeleteAnomalyMonitor"
+      ],
+      "Resource": "arn:aws:ce::111122223333:anomalymonitor/*"
+    },
+    {
+      "Sid": "CostAnomalyDetectionScoped2",
+      "Effect": "Allow",
+      "Action": [
+        "ce:DeleteAnomalySubscription"
+      ],
+      "Resource": "arn:aws:ce::111122223333:anomalysubscription/*"
+    }
+  ]
+}

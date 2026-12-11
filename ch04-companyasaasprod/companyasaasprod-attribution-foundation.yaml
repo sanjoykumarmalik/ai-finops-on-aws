@@ -1,0 +1,186 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  AI FinOps on AWS, Chapter 4, Lab 4.1. CompanyASaaSProd attribution foundation:
+  invocation-log bucket and log group, Bedrock logging role, an application
+  inference profile for the enterprise tenant's extraction traffic, and the
+  gateway role that callers assume with session tags.
+  Status: passes cfn-lint 1.62.0; deployment [UNTESTED].
+
+Parameters:
+  ExtractionSystemProfileId:
+    Type: String
+    Default: us.anthropic.claude-haiku-4-5-20251001-v1:0
+    Description: >
+      System-defined inference profile ID to copy into the application inference
+      profile. Its ARN includes your account ID; confirm it with
+      'aws bedrock get-inference-profile --inference-profile-identifier <id>'.
+  ExtractionUnderlyingModelArn:
+    Type: String
+    Default: arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0
+  GatewayPrincipalArn:
+    Type: String
+    Description: ARN of the role used by the CompanyASaaSProd AI gateway service (it assumes CompanyASaaSProdBedrockCaller).
+  InvocationLogRetentionDays:
+    Type: Number
+    Default: 30
+    AllowedValues: [7, 14, 30, 60, 90, 180, 365]
+  RawInvocationLogS3ExpirationDays:
+    Type: Number
+    Default: 400
+    MinValue: 1
+    Description: >
+      Days to keep raw invocation logs (which include prompt and response bodies when
+      text delivery is on) under the bedrock/ prefix. Chapter 15 sets 90.
+
+Resources:
+  InvocationLogBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "companyasaasprod-bedrock-invocation-logs-${AWS::AccountId}-${AWS::Region}"
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced     # ACLs disabled, required for the bucket policy
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-raw-invocation-logs
+            Status: Enabled
+            Prefix: bedrock/
+            ExpirationInDays: !Ref RawInvocationLogS3ExpirationDays
+            AbortIncompleteMultipartUpload: {DaysAfterInitiation: 7}
+          - Id: metadata-parquet-glacier-ir-90d-expire-13m    # Chapter 15
+            Status: Enabled
+            Prefix: metadata-parquet/
+            Transitions:
+              - {StorageClass: GLACIER_IR, TransitionInDays: 90}
+            ExpirationInDays: 400        # 13 months: covers a year-over-year comparison
+      Tags:
+        - {Key: app, Value: companyasaasprod}
+        - {Key: feature, Value: platform-observability}
+        - {Key: cost-pool, Value: shared-platform}
+        - {Key: env, Value: prod}
+
+  InvocationLogBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref InvocationLogBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AmazonBedrockLogsWrite
+            Effect: Allow
+            Principal: {Service: bedrock.amazonaws.com}
+            Action: s3:PutObject
+            Resource: !Sub "${InvocationLogBucket.Arn}/bedrock/AWSLogs/${AWS::AccountId}/BedrockModelInvocationLogs/*"
+            Condition:
+              StringEquals: {"aws:SourceAccount": !Ref "AWS::AccountId"}
+              ArnLike: {"aws:SourceArn": !Sub "arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:*"}
+
+  InvocationLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /companyasaasprod/bedrock/invocations
+      RetentionInDays: !Ref InvocationLogRetentionDays
+      Tags:
+        - {Key: app, Value: companyasaasprod}
+        - {Key: feature, Value: platform-observability}
+        - {Key: cost-pool, Value: shared-platform}
+        - {Key: env, Value: prod}
+
+  BedrockLoggingRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: bedrock.amazonaws.com}
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals: {"aws:SourceAccount": !Ref "AWS::AccountId"}
+              ArnLike: {"aws:SourceArn": !Sub "arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:*"}
+      Policies:
+        - PolicyName: write-invocation-log-group
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub "${InvocationLogGroup.Arn}:log-stream:aws/bedrock/modelinvocations"
+      Tags:
+        - {Key: app, Value: companyasaasprod}
+
+  # One application inference profile per (high-volume tenant, feature, model).
+  # Chapter 10 explains why CompanyASaaSProd creates these only for enterprise tenants.
+  CompanyBExtractionProfile:
+    Type: AWS::Bedrock::ApplicationInferenceProfile
+    Properties:
+      InferenceProfileName: companyasaasprod-extraction-t-companyb-haiku45
+      Description: CompanyASaaSProd extraction for tenant t_companyb on enterprise plan
+      ModelSource:
+        CopyFrom: !Sub "arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ExtractionSystemProfileId}"
+      Tags:
+        - {Key: app, Value: companyasaasprod}
+        - {Key: feature, Value: extraction}
+        - {Key: tenant, Value: t-companyb}
+        - {Key: plan, Value: enterprise}
+        - {Key: env, Value: prod}
+
+  # The gateway assumes this role per request batch with session tags
+  # (plan, feature) that appear in CUR 2.0 as iamPrincipal/<key> (Chapter 10).
+  CompanyASaaSProdBedrockCaller:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: companyasaasprod-bedrock-caller
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {AWS: !Ref GatewayPrincipalArn}
+            Action: [sts:AssumeRole, sts:TagSession]
+            Condition:
+              StringLike:
+                "aws:RequestTag/plan": [enterprise, growth, starter]
+                "aws:RequestTag/feature": [extraction, assistant, exception-agent]
+              "ForAllValues:StringEquals":
+                "aws:TagKeys": [plan, feature]
+      Policies:
+        - PolicyName: invoke-approved-models
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: InvokeCompanyBProfile
+                Effect: Allow
+                Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
+                Resource: !GetAtt CompanyBExtractionProfile.InferenceProfileArn
+              - Sid: InvokeSharedProfile
+                Effect: Allow
+                Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
+                Resource: !Sub "arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ExtractionSystemProfileId}"
+              - Sid: UnderlyingModelViaProfile
+                Effect: Allow
+                Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
+                Resource: !Ref ExtractionUnderlyingModelArn
+      Tags:
+        - {Key: app, Value: companyasaasprod}
+        - {Key: feature, Value: shared-gateway}
+
+Outputs:
+  InvocationLogBucketName:
+    Value: !Ref InvocationLogBucket
+  InvocationLogGroupName:
+    Value: !Ref InvocationLogGroup
+  BedrockLoggingRoleArn:
+    Value: !GetAtt BedrockLoggingRole.Arn
+  CompanyBExtractionProfileArn:
+    Value: !GetAtt CompanyBExtractionProfile.InferenceProfileArn
+  CallerRoleArn:
+    Value: !GetAtt CompanyASaaSProdBedrockCaller.Arn

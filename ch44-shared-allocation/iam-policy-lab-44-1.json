@@ -1,0 +1,42 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "QueryGatewayLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:StartQuery"
+      ],
+      "Resource": "arn:aws:logs:us-east-1:111122223333:log-group:/companyasaasprod/ai-gateway:*"
+    },
+    {
+      "Sid": "WriteDrivers",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::companyasaasprod-finops-111122223333/allocation-drivers/*"
+    },
+    {
+      "Sid": "EncryptDrivers",
+      "Effect": "Allow",
+      "Action": [
+        "kms:GenerateDataKey"
+      ],
+      "Resource": "arn:aws:kms:us-east-1:111122223333:key/1111aaaa-22bb-33cc-44dd-555555eeeeee",
+      "Condition": {
+        "StringEquals": {
+          "kms:ViaService": "s3.us-east-1.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "ReadQueryResultsScoped",
+      "Effect": "Allow",
+      "Action": [
+        "logs:GetQueryResults"
+      ],
+      "Resource": "arn:aws:logs:us-east-1:111122223333:log-group:/companyasaasprod/ai-gateway:*"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "RetrieveFromTheAssistantKnowledgeBase",
+      "Effect": "Allow",
+      "Action": ["bedrock:Retrieve"],
+      "Resource": "arn:aws:bedrock:us-east-1:ACCOUNT_ID:knowledge-base/KB_ID"
+    },
+    {
+      "Sid": "RerankAndGenerate",
+      "Effect": "Allow",
+      "Action": ["bedrock:Rerank", "bedrock:InvokeModel"],
+      "Resource": ["arn:aws:bedrock:us-east-1::foundation-model/cohere.rerank-v3-5:0",
+                   "arn:aws:bedrock:*::foundation-model/amazon.nova-lite-v1:0",
+                   "arn:aws:bedrock:us-east-1:ACCOUNT_ID:inference-profile/us.amazon.nova-lite-v1:0"]
+    },
+    {
+      "Sid": "ApplyTheAssistantGuardrail",
+      "Effect": "Allow",
+      "Action": ["bedrock:ApplyGuardrail"],
+      "Resource": "arn:aws:bedrock:us-east-1:ACCOUNT_ID:guardrail/GUARDRAIL_ID"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "RequireFeatureTagOnAiResources",
+      "Effect": "Deny",
+      "Action": [
+        "bedrock:CreateInferenceProfile",
+        "bedrock:CreateProvisionedModelThroughput",
+        "bedrock:CreateModelCustomizationJob",
+        "bedrock:CreateKnowledgeBase",
+        "sagemaker:CreateEndpoint",
+        "sagemaker:CreateTrainingJob",
+        "sagemaker:CreateProcessingJob",
+        "sagemaker:CreateTransformJob",
+        "sagemaker:CreateInferenceComponent"
+      ],
+      "Resource": "*",
+      "Condition": {"Null": {"aws:RequestTag/feature": "true"}}
+    },
+    {
+      "Sid": "RequireCostPoolTagOnAiResources",
+      "Effect": "Deny",
+      "Action": [
+        "bedrock:CreateInferenceProfile",
+        "bedrock:CreateProvisionedModelThroughput",
+        "bedrock:CreateModelCustomizationJob",
+        "bedrock:CreateKnowledgeBase",
+        "sagemaker:CreateEndpoint",
+        "sagemaker:CreateTrainingJob",
+        "sagemaker:CreateProcessingJob",
+        "sagemaker:CreateTransformJob",
+        "sagemaker:CreateInferenceComponent"
+      ],
+      "Resource": "*",
+      "Condition": {"Null": {"aws:RequestTag/cost-pool": "true"}}
+    },
+    {
+      "Sid": "ProtectAttributionTags",
+      "Effect": "Deny",
+      "Action": ["bedrock:UntagResource", "sagemaker:DeleteTags"],
+      "Resource": "*",
+      "Condition": {
+        "ForAnyValue:StringEquals": {"aws:TagKeys": ["feature", "cost-pool", "tenant", "plan"]},
+        "ArnNotLike": {"aws:PrincipalArn": "arn:aws:iam::*:role/finops-tag-admin"}
+      }
+    }
+  ]
+}

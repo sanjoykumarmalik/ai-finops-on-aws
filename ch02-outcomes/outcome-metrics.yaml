@@ -1,0 +1,135 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  AI FinOps on AWS, Chapter 2, Lab 2.1. Synthetic CompanyASaaSProd outcome emitter
+  (Lambda, EMF) and an automation-rate alarm. Status: [UNTESTED] deployment;
+  template passes cfn-lint 1.62.0.
+
+Parameters:
+  Plan:
+    Type: String
+    Default: enterprise
+    AllowedValues: [enterprise, growth, starter]
+  AutomationRateThreshold:
+    Type: Number
+    Default: 0.93
+    Description: Alarm when Succeeded/Submitted falls below this for 3 of 3 periods.
+
+Resources:
+  EmitterLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/companyasaasprod-outcome-emitter
+      RetentionInDays: 7
+      Tags:
+        - {Key: app, Value: companyasaasprod}
+        - {Key: chapter, Value: ch02}
+
+  EmitterRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: write-own-log-group-only
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub "${EmitterLogGroup.Arn}:*"
+      Tags:
+        - {Key: app, Value: companyasaasprod}
+        - {Key: chapter, Value: ch02}
+
+  Emitter:
+    Type: AWS::Lambda::Function
+    DependsOn: EmitterLogGroup
+    Properties:
+      FunctionName: companyasaasprod-outcome-emitter
+      Runtime: python3.12
+      Handler: index.handler
+      Timeout: 30
+      MemorySize: 128
+      Role: !GetAtt EmitterRole.Arn
+      Environment:
+        Variables:
+          PLAN: !Ref Plan
+      Code:
+        ZipFile: |
+          # Emits N synthetic outcome records in EMF. Mirrors ch02-outcomes/outcome_emf.py.
+          import json, os, random, time, uuid
+          M = ["Submitted","Succeeded","HumanReviewed","Failed"]
+          def handler(event, context):
+              n = int(event.get("count", 50)); p_auto = float(event.get("p_auto", 0.955))
+              plan = os.environ["PLAN"]
+              for i in range(n):
+                  r = random.random()
+                  status = "Succeeded" if r < p_auto else ("HumanReviewed" if r < 0.995 else "Failed")
+                  rec = {"_aws": {"Timestamp": int(time.time()*1000), "CloudWatchMetrics": [{
+                          "Namespace": "CompanyASaaSProd/Outcomes",
+                          "Dimensions": [["Service","Plan","OutcomeType","Model"]],
+                          "Metrics": [{"Name": x, "Unit": "Count"} for x in M] +
+                                     [{"Name": "LatencyMs", "Unit": "Milliseconds"}]}]},
+                         "Service": "extraction", "Plan": plan, "OutcomeType": "invoice_posted",
+                         "Model": "claude-haiku-4-5", "LatencyMs": random.randint(1500, 9000),
+                         "tenant_id": random.choice(["t-companyb","t-companyc","t-companyd"]),
+                         "invoice_id": str(uuid.uuid4()), "status": status}
+                  for x in M: rec[x] = 0
+                  rec["Submitted"] = 1; rec[status] = 1
+                  print(json.dumps(rec))
+              return {"emitted": n}
+      Tags:
+        - {Key: app, Value: companyasaasprod}
+        - {Key: chapter, Value: ch02}
+
+  AutomationRateAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub "companyasaasprod-automation-rate-${Plan}"
+      AlarmDescription: Straight-through automation rate below threshold. Human review cost rises (Chapter 3, Formula 3.6).
+      ComparisonOperator: LessThanThreshold
+      Threshold: !Ref AutomationRateThreshold
+      EvaluationPeriods: 3
+      DatapointsToAlarm: 3
+      TreatMissingData: notBreaching
+      Metrics:
+        - Id: rate
+          Expression: "succeeded / submitted"
+          Label: AutomationRate
+          ReturnData: true
+        - Id: succeeded
+          ReturnData: false
+          MetricStat:
+            Stat: Sum
+            Period: 300
+            Metric:
+              Namespace: CompanyASaaSProd/Outcomes
+              MetricName: Succeeded
+              Dimensions:
+                - {Name: Service, Value: extraction}
+                - {Name: Plan, Value: !Ref Plan}
+                - {Name: OutcomeType, Value: invoice_posted}
+                - {Name: Model, Value: claude-haiku-4-5}
+        - Id: submitted
+          ReturnData: false
+          MetricStat:
+            Stat: Sum
+            Period: 300
+            Metric:
+              Namespace: CompanyASaaSProd/Outcomes
+              MetricName: Submitted
+              Dimensions:
+                - {Name: Service, Value: extraction}
+                - {Name: Plan, Value: !Ref Plan}
+                - {Name: OutcomeType, Value: invoice_posted}
+                - {Name: Model, Value: claude-haiku-4-5}
+
+Outputs:
+  FunctionName:
+    Value: !Ref Emitter
+  LogGroup:
+    Value: !Ref EmitterLogGroup

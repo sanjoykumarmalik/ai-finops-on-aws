@@ -1,0 +1,1038 @@
+{
+ "region": "us-east-1",
+ "price_list_index_publication_date": "2026-12-10T02:11:06Z",
+ "retrieved_utc": "2026-12-10T07:50:00Z",
+ "currency": "USD",
+ "note": "Batch 3 (Chapters 14 to 23) rows, On-Demand terms. Global usage types without a Region prefix are from the us-east-1 regional offer file.",
+ "offers": {
+  "AmazonTextract": {
+   "version": "20261118001926",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonTextract/20261118001926/us-east-1/index.json",
+   "rows": [
+    {
+     "usagetype": "USE1-AsyncExpensePagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.01,
+     "begin_range": "0",
+     "end_range": "1000000",
+     "description": "$0.01 per API Requests for AsyncExpensePagesProcessed in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-AsyncExpensePagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.008,
+     "begin_range": "1000000",
+     "end_range": "Inf",
+     "description": "$0.008 per API Requests for AsyncExpensePagesProcessed in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-AsyncFormsPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.05,
+     "begin_range": "0",
+     "end_range": "1000000",
+     "description": "AsyncPagesProcessed: 0-1M pages of AnalyzeDocument Forms, $50 USD per 1000 pages"
+    },
+    {
+     "usagetype": "USE1-AsyncFormsPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.04,
+     "begin_range": "1000000",
+     "end_range": "Inf",
+     "description": "AsyncPagesProcessed: 1M+ pages of AnalyzeDocument Forms, $40 USD per 1000 pages"
+    },
+    {
+     "usagetype": "USE1-AsyncLayoutPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.004,
+     "begin_range": "0",
+     "end_range": "1000000",
+     "description": "$0.004 per page for AsyncLayoutPagesProcessed in US East (N. Virginia); [0 to 1000000] pages tier"
+    },
+    {
+     "usagetype": "USE1-AsyncLayoutPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.003,
+     "begin_range": "1000000",
+     "end_range": "Inf",
+     "description": "$0.003 per page for AsyncLayoutPagesProcessed in US East (N. Virginia); [1000000 to Inf] pages tier"
+    },
+    {
+     "usagetype": "USE1-AsyncQueriesPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.015,
+     "begin_range": "0",
+     "end_range": "1000000",
+     "description": "$0.015 per page for AsyncQueriesPagesProcessed in US East (N. Virginia); [0 to 1000000] pages tier"
+    },
+    {
+     "usagetype": "USE1-AsyncQueriesPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.01,
+     "begin_range": "1000000",
+     "end_range": "Inf",
+     "description": "$0.01 per page for AsyncQueriesPagesProcessed in US East (N. Virginia); [1000000 to Inf] pages tier"
+    },
+    {
+     "usagetype": "USE1-AsyncTablesPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.015,
+     "begin_range": "0",
+     "end_range": "1000000",
+     "description": "AsyncPagesProcessed: 0-1M pages of AnalyzeDocument Tables, $15 USD per 1000 pages"
+    },
+    {
+     "usagetype": "USE1-AsyncTablesPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.01,
+     "begin_range": "1000000",
+     "end_range": "Inf",
+     "description": "AsyncPagesProcessed: 1M+ pages of AnalyzeDocument Tables, $10 USD per 1000 pages"
+    },
+    {
+     "usagetype": "USE1-AsyncTextPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.0015,
+     "begin_range": "0",
+     "end_range": "1000000",
+     "description": "AsyncPagesProcessed: 0 - 1M DetectDocumentText pages processed USD per month, $1.50 USD per 1000 pages"
+    },
+    {
+     "usagetype": "USE1-AsyncTextPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.0006,
+     "begin_range": "1000000",
+     "end_range": "Inf",
+     "description": "AsyncPagesProcessed: 1M+ DetectDocumentText pages processed USD per month, $0.60 USD per 1000 pages"
+    },
+    {
+     "usagetype": "USE1-SyncExpensePagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.01,
+     "begin_range": "0",
+     "end_range": "1000000",
+     "description": "$0.01 per Pages for SyncExpensePagesProcessed in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-SyncExpensePagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.008,
+     "begin_range": "1000000",
+     "end_range": "Inf",
+     "description": "$0.008 per Pages for SyncExpensePagesProcessed in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-SyncFormsPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.05,
+     "begin_range": "0",
+     "end_range": "1000000",
+     "description": "SyncPagesProcessed: 0-1M pages of AnalyzeDocument Forms, $50 USD per 1000 pages"
+    },
+    {
+     "usagetype": "USE1-SyncFormsPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.04,
+     "begin_range": "1000000",
+     "end_range": "Inf",
+     "description": "SyncPagesProcessed: 1M+ pages of AnalyzeDocument Forms, $40 USD per 1000 pages"
+    },
+    {
+     "usagetype": "USE1-SyncLayoutPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.004,
+     "begin_range": "0",
+     "end_range": "1000000",
+     "description": "$0.004 per page for SyncLayoutPagesProcessed in US East (N. Virginia); [0 to 1000000] pages tier"
+    },
+    {
+     "usagetype": "USE1-SyncLayoutPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.003,
+     "begin_range": "1000000",
+     "end_range": "Inf",
+     "description": "$0.003 per page for SyncLayoutPagesProcessed in US East (N. Virginia); [1000000 to Inf] pages tier"
+    },
+    {
+     "usagetype": "USE1-SyncQueriesPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.015,
+     "begin_range": "0",
+     "end_range": "1000000",
+     "description": "$0.015 per page for SyncQueriesPagesProcessed in US East (N. Virginia); [0 to 1000000] pages tier"
+    },
+    {
+     "usagetype": "USE1-SyncQueriesPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.01,
+     "begin_range": "1000000",
+     "end_range": "Inf",
+     "description": "$0.01 per page for SyncQueriesPagesProcessed in US East (N. Virginia); [1000000 to Inf] pages tier"
+    },
+    {
+     "usagetype": "USE1-SyncTablesPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.015,
+     "begin_range": "0",
+     "end_range": "1000000",
+     "description": "SyncPagesProcessed: 0-1M pages of AnalyzeDocument Tables, $15 USD per 1000 pages"
+    },
+    {
+     "usagetype": "USE1-SyncTablesPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.01,
+     "begin_range": "1000000",
+     "end_range": "Inf",
+     "description": "SyncPagesProcessed: 1M+ pages of AnalyzeDocument Tables, $10 USD per 1000 pages"
+    },
+    {
+     "usagetype": "USE1-SyncTextPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.0015,
+     "begin_range": "0",
+     "end_range": "1000000",
+     "description": "SyncPagesProcessed: 0 - 1M DetectDocumentText pages processed USD per month, $1.50 USD per 1000 pages"
+    },
+    {
+     "usagetype": "USE1-SyncTextPagesProcessed",
+     "model": null,
+     "unit": "Pages",
+     "usd_per_unit": 0.0006,
+     "begin_range": "1000000",
+     "end_range": "Inf",
+     "description": "SyncPagesProcessed: 1M+ DetectDocumentText pages processed USD per month, $0.60 USD per 1000 pages"
+    }
+   ]
+  },
+  "AmazonBedrock": {
+   "version": "20261204184017",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261204184017/us-east-1/index.json",
+   "rows": [
+    {
+     "usagetype": "USE1-DataAutomation-Custom-ImagesProcessed",
+     "model": null,
+     "unit": "Images Processed",
+     "usd_per_unit": 0.005,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.005 charged per image for custom output"
+    },
+    {
+     "usagetype": "USE1-DataAutomation-Custom-ImagesProcessed-AddOnFields",
+     "model": null,
+     "unit": "Fields per Image Processed",
+     "usd_per_unit": 0.0005,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.0005 per Fields per Image Processed for USE1-DataAutomation-Custom-ImagesProcessed-AddOnFields in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-DataAutomation-Custom-PagesProcessed",
+     "model": null,
+     "unit": "Pages Processed",
+     "usd_per_unit": 0.04,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.04 charged per page for custom output"
+    },
+    {
+     "usagetype": "USE1-DataAutomation-Custom-PagesProcessed-AddOnFields",
+     "model": null,
+     "unit": "Fields per Page Processed",
+     "usd_per_unit": 0.0005,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.0005 per additional field above 30 fields, charged per page for custom output"
+    },
+    {
+     "usagetype": "USE1-DataAutomation-Standard-ImagesProcessed",
+     "model": null,
+     "unit": "Images Processed",
+     "usd_per_unit": 0.003,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.003 charged per image for standard output"
+    },
+    {
+     "usagetype": "USE1-DataAutomation-Standard-PagesProcessed",
+     "model": null,
+     "unit": "Pages Processed",
+     "usd_per_unit": 0.01,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.01 charged per page for standard output"
+    },
+    {
+     "usagetype": "USE1-Llama-CustomModelImport-Storage-v1:0",
+     "model": null,
+     "unit": "Model/month",
+     "usd_per_unit": 1.95,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$1.95 per Custom Model/Month Storage for Llama architecture models in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-Nova2.0Lite-Customization-Storage",
+     "model": "Nova 2.0 Lite",
+     "unit": "Model/month",
+     "usd_per_unit": 1.95,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$1.95 per Model/month for USE1-Nova2.0Lite-Customization-Storage in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-Nova2.0Lite-Customization-Training",
+     "model": "Nova 2.0 Lite",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.00378,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.00378 per 1K tokens for USE1-Nova2.0Lite-Customization-Training in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-Nova2.0Lite-RFT-Training-Hours",
+     "model": "Nova 2.0 Lite",
+     "unit": "hours",
+     "usd_per_unit": 80.0,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$80.00 per hour for Nova2.0Lite-RFT-Training-Hours in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-Nova2.0Lite-input-tokens-custom-model",
+     "model": "Nova 2.0 Lite",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.0003,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.0003 per 1K tokens for USE1-Nova2.0Lite-input-tokens-custom-model in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-Nova2.0Lite-output-tokens-custom-model",
+     "model": "Nova 2.0 Lite",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.0025,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.0025 per 1K tokens for USE1-Nova2.0Lite-output-tokens-custom-model in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-NovaLite-Customization-Storage",
+     "model": "Nova Lite",
+     "unit": "Model/month",
+     "usd_per_unit": 1.95,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$1.95 per Model/month for Nova Lite in us-east-1(N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-NovaLite-Customization-Training",
+     "model": "Nova Lite",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.002,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.002 per 1K tokens for Nova Lite-Customization-Training in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-NovaLite-input-tokens-custom-model",
+     "model": "Nova Lite",
+     "unit": "1K tokens",
+     "usd_per_unit": 6e-05,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.00006 per 1K tokens for USE1-NovaLite-input-tokens-custom-model in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-NovaLite-output-tokens-custom-model",
+     "model": "Nova Lite",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.00024,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.00024 per 1K tokens for USE1-NovaLite-output-tokens-custom-model in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-NovaMicro-Customization-Storage",
+     "model": "Nova Micro",
+     "unit": "Model/month",
+     "usd_per_unit": 1.95,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$1.95 per Model/month for Nova Micro in us-east-1(N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-NovaMicro-Customization-Training",
+     "model": "Nova Micro",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.001,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.001 per 1K tokens for Nova Micro-Customization-Training in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-NovaMicro-input-tokens-custom-model",
+     "model": "Nova Micro",
+     "unit": "1K tokens",
+     "usd_per_unit": 3.5e-05,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.000035 per 1K tokens for USE1-NovaMicro-input-tokens-custom-model in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-NovaMicro-output-tokens-custom-model",
+     "model": "Nova Micro",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.00014,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.00014 per 1K tokens for USE1-NovaMicro-output-tokens-custom-model in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-NovaPro-Customization-Storage",
+     "model": "Nova Pro",
+     "unit": "Model/month",
+     "usd_per_unit": 1.95,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$1.95 per Model/month for Nova Pro in us-east-1(N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-NovaPro-Customization-Training",
+     "model": "Nova Pro",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.008,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.008 per 1K tokens for Nova Pro-Customization-Training in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-NovaPro-input-tokens-custom-model",
+     "model": "Nova Pro",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.0008,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.0008 per 1K tokens for USE1-NovaPro-input-tokens-custom-model in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-NovaPro-output-tokens-custom-model",
+     "model": "Nova Pro",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.0032,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.0032 per 1K tokens for USE1-NovaPro-output-tokens-custom-model in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-OSS-CustomModelImport-Storage-v1:0",
+     "model": null,
+     "unit": "Model/month",
+     "usd_per_unit": 1.95,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$1.95 per Custom Model Unit per Month for Storage for OSS architecture models in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-TitanEmbeddingV2-Text-input-tokens",
+     "model": null,
+     "unit": "1K tokens",
+     "usd_per_unit": 2e-05,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.00002 per 1K tokens for TitanEmbeddingsV2-Text-input-tokens in US East"
+    },
+    {
+     "usagetype": "USE1-TitanEmbeddingV2-Text-input-tokens-batch",
+     "model": null,
+     "unit": "1K tokens",
+     "usd_per_unit": 1e-05,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.00001 per 1K tokens for TitanEmbeddingV2-Text-input-tokens-batch in US East"
+    },
+    {
+     "usagetype": "USE1-NovaMultiModalEmbeddings-input-tokens",
+     "model": "Nova MME",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.000135,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.000135 per 1K token for NovaMultiModalEmbeddings-input-tokens in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-NovaMultiModalEmbeddings-input-tokens-batch",
+     "model": "Nova MME",
+     "unit": "1K tokens",
+     "usd_per_unit": 6.75e-05,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.0000675 per 1K token for NovaMultiModalEmbeddings-input-tokens-batch in US East (N. Virginia)"
+    }
+   ]
+  },
+  "AmazonS3": {
+   "version": "20261210021106",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/20261210021106/us-east-1/index.json",
+   "rows": [
+    {
+     "usagetype": "EarlyDelete-GIR",
+     "model": null,
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.004,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.004 per GB-Month prorated for objects deleted or overwritten before 90 days in Glacier Instant Retrieval"
+    },
+    {
+     "usagetype": "EarlyDelete-SIA",
+     "model": null,
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.0125,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.0125 per GB-Month prorated for objects deleted or overwritten before 30 days in Standard-Infrequent Access"
+    },
+    {
+     "usagetype": "Monitoring-Automation-INT",
+     "model": null,
+     "unit": "Objects",
+     "usd_per_unit": 2.5e-06,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.0025 per 1,000 Objects per month in Intelligent-Tiering"
+    },
+    {
+     "usagetype": "Requests-GIR-Tier1",
+     "model": null,
+     "unit": "Requests",
+     "usd_per_unit": 2e-05,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.02 per 1,000 PUT, COPY, POST or LIST requests to Glacier Instant Retrieval"
+    },
+    {
+     "usagetype": "Requests-INT-Tier1",
+     "model": null,
+     "unit": "Requests",
+     "usd_per_unit": 5e-06,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.005 per 1,000 PUT, COPY, POST, or LIST requests to Intelligent-Tiering"
+    },
+    {
+     "usagetype": "Requests-SIA-Tier1",
+     "model": null,
+     "unit": "Requests",
+     "usd_per_unit": 1e-05,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.01 per 1,000 PUT, COPY, POST or LIST requests to Standard-Infrequent Access"
+    },
+    {
+     "usagetype": "Requests-Tier1",
+     "model": null,
+     "unit": "Requests",
+     "usd_per_unit": 5e-06,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.005 per 1,000 PUT, COPY, POST, or LIST requests"
+    },
+    {
+     "usagetype": "Requests-Tier2",
+     "model": null,
+     "unit": "Requests",
+     "usd_per_unit": 4e-07,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.004 per 10,000 GET and all other requests"
+    },
+    {
+     "usagetype": "Retrieval-GIR",
+     "model": null,
+     "unit": "GB",
+     "usd_per_unit": 0.03,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.03 per GB - flat fee for all bytes retrieved in Glacier Instant Retrieval"
+    },
+    {
+     "usagetype": "Retrieval-SIA",
+     "model": null,
+     "unit": "GB",
+     "usd_per_unit": 0.01,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.01 per GB - flat fee for all bytes retrieved in Standard-Infrequent Access"
+    },
+    {
+     "usagetype": "TimedStorage-ByteHrs",
+     "model": null,
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.023,
+     "begin_range": "0",
+     "end_range": "51200",
+     "description": "$0.023 per GB - first 50 TB / month of storage used"
+    },
+    {
+     "usagetype": "TimedStorage-ByteHrs",
+     "model": null,
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.022,
+     "begin_range": "51200",
+     "end_range": "512000",
+     "description": "$0.022 per GB - next 450 TB / month of storage used"
+    },
+    {
+     "usagetype": "TimedStorage-ByteHrs",
+     "model": null,
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.021,
+     "begin_range": "512000",
+     "end_range": "Inf",
+     "description": "$0.021 per GB - storage used / month over 500 TB"
+    },
+    {
+     "usagetype": "TimedStorage-GIR-ByteHrs",
+     "model": null,
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.004,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.004 per GB-Month of storage used in Glacier Instant Retrieval"
+    },
+    {
+     "usagetype": "TimedStorage-GlacierByteHrs",
+     "model": null,
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.0036,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.0036 per GB / month of storage used - Amazon Glacier"
+    },
+    {
+     "usagetype": "TimedStorage-INT-AIA-ByteHrs",
+     "model": null,
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.004,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.004 per GB-Month of storage used in Intelligent-Tiering, Archive Instant Access tier"
+    },
+    {
+     "usagetype": "TimedStorage-INT-FA-ByteHrs",
+     "model": null,
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.023,
+     "begin_range": "0",
+     "end_range": "51200",
+     "description": "$0.023 per GB - first 50 TB / month of storage used in Intelligent-Tiering, Frequent Access Tier"
+    },
+    {
+     "usagetype": "TimedStorage-INT-FA-ByteHrs",
+     "model": null,
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.022,
+     "begin_range": "51200",
+     "end_range": "512000",
+     "description": "$0.022 per GB - next 450 TB / month of storage used in Intelligent-Tiering, Frequent Access Tier"
+    },
+    {
+     "usagetype": "TimedStorage-INT-FA-ByteHrs",
+     "model": null,
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.021,
+     "begin_range": "512000",
+     "end_range": "Inf",
+     "description": "$0.021 per GB - over 500 TB / month of storage used in Intelligent-Tiering, Frequent Access Tier"
+    },
+    {
+     "usagetype": "TimedStorage-INT-IA-ByteHrs",
+     "model": null,
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.0125,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.0125 per GB-Month of storage used in Intelligent-Tiering, Infrequent Access Tier"
+    },
+    {
+     "usagetype": "TimedStorage-SIA-ByteHrs",
+     "model": null,
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.0125,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.0125 per GB-Month of storage used in Standard-Infrequent Access"
+    },
+    {
+     "usagetype": "Vectors-Put-Bytes",
+     "model": null,
+     "unit": "GB",
+     "usd_per_unit": 0.2,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.20 per GB fee for bytes put to S3 Vectors"
+    },
+    {
+     "usagetype": "Vectors-TimedStorage-ByteHrs",
+     "model": null,
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.06,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.06 per GB-Mo of Storage in Vectors"
+    },
+    {
+     "usagetype": "Vectors-Request-Tier3",
+     "model": null,
+     "unit": "Requests",
+     "usd_per_unit": 2.5e-06,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.0000025 per Request Query Vectors API Requests"
+    }
+   ]
+  },
+  "AmazonS3GlacierDeepArchive": {
+   "version": "20261209191954",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3GlacierDeepArchive/20261209191954/us-east-1/index.json",
+   "rows": [
+    {
+     "usagetype": "Bulk-Retrieval-Bytes",
+     "model": null,
+     "unit": "GB",
+     "usd_per_unit": 0.0025,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.0025 per GB Bulk retrieval fee from Glacier Deep Archive in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "EarlyDelete-GDA",
+     "model": null,
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.00099,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.00099 per GB-Month prorated for objects deleted before 180 days in Glacier Deep Archive in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "Requests-Tier3",
+     "model": null,
+     "unit": "Requests",
+     "usd_per_unit": 5e-05,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.05 per 1,000 Lifecycle requests to Glacier Deep Archive in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "Standard-Retrieval-Bytes",
+     "model": null,
+     "unit": "GB",
+     "usd_per_unit": 0.02,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.02 per GB Standard retrieval fee from Glacier Deep Archive in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "TimedStorage-GDA-ByteHrs",
+     "model": null,
+     "unit": "GB-Mo",
+     "usd_per_unit": 0.00099,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.00099 per GB-Month for storage used in Glacier Deep Archive in US East (N. Virginia)"
+    }
+   ]
+  },
+  "AWSLambda": {
+   "version": "20261125205755",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/20261125205755/us-east-1/index.json",
+   "rows": [
+    {
+     "usagetype": "Lambda-GB-Second",
+     "model": null,
+     "unit": "Lambda-GB-Second",
+     "usd_per_unit": 1.66667e-05,
+     "begin_range": "0",
+     "end_range": "6000000000",
+     "description": "AWS Lambda - Total Compute - US East (Northern Virginia)-Tier-1"
+    },
+    {
+     "usagetype": "Lambda-GB-Second",
+     "model": null,
+     "unit": "Lambda-GB-Second",
+     "usd_per_unit": 1.5e-05,
+     "begin_range": "6000000000",
+     "end_range": "15000000000",
+     "description": "AWS Lambda - Total Compute - US East (Northern Virginia)-Tier-2"
+    },
+    {
+     "usagetype": "Lambda-GB-Second",
+     "model": null,
+     "unit": "Lambda-GB-Second",
+     "usd_per_unit": 1.33334e-05,
+     "begin_range": "15000000000",
+     "end_range": "Inf",
+     "description": "AWS Lambda - Total Compute - US East (Northern Virginia)-Tier-3"
+    },
+    {
+     "usagetype": "Lambda-GB-Second-ARM",
+     "model": null,
+     "unit": "Lambda-GB-Second",
+     "usd_per_unit": 1.33334e-05,
+     "begin_range": "0",
+     "end_range": "7500000000",
+     "description": "AWS Lambda - Total Compute for ARM - US East (Northern Virginia)-Tier-1"
+    },
+    {
+     "usagetype": "Lambda-GB-Second-ARM",
+     "model": null,
+     "unit": "Lambda-GB-Second",
+     "usd_per_unit": 1.20001e-05,
+     "begin_range": "7500000000",
+     "end_range": "18750000000",
+     "description": "AWS Lambda - Total Compute for ARM - US East (Northern Virginia)-Tier-2"
+    },
+    {
+     "usagetype": "Lambda-GB-Second-ARM",
+     "model": null,
+     "unit": "Lambda-GB-Second",
+     "usd_per_unit": 1.06667e-05,
+     "begin_range": "18750000000",
+     "end_range": "Inf",
+     "description": "AWS Lambda - Total Compute for ARM - US East (Northern Virginia)-Tier-3"
+    },
+    {
+     "usagetype": "Request",
+     "model": null,
+     "unit": "Requests",
+     "usd_per_unit": 2e-07,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "AWS Lambda - Total Requests - US East (Northern Virginia)"
+    }
+   ]
+  },
+  "AmazonSageMaker": {
+   "version": "20261209015736",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20261209015736/us-east-1/index.json",
+   "rows": [
+    {
+     "usagetype": "USE1-Cluster:ml.g6.12xlarge",
+     "model": null,
+     "unit": "Hrs",
+     "usd_per_unit": 5.752,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "5.752 per Hrs for Cluster:ml.g6.12xlarge in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-Cluster:ml.p5.48xlarge",
+     "model": null,
+     "unit": "Hrs",
+     "usd_per_unit": 66.048,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$66.048 per hour for Cluster ml.p5.48xlarge in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-Cluster:ml.trn1.32xlarge",
+     "model": null,
+     "unit": "Hrs",
+     "usd_per_unit": 24.73,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "24.73 per Hrs for Cluster:ml.trn1.32xlarge in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-Train:ml.c5.2xlarge",
+     "model": null,
+     "unit": "Hrs",
+     "usd_per_unit": 0.408,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.408 per Training ml.c5.2xlarge hour in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-Train:ml.g5.2xlarge",
+     "model": null,
+     "unit": "Hrs",
+     "usd_per_unit": 1.515,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$1.515 per Training ml.g5.2xlarge hour in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-Train:ml.g5.xlarge",
+     "model": null,
+     "unit": "Hrs",
+     "usd_per_unit": 1.408,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$1.408 per Training ml.g5.xlarge hour in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-Train:ml.g6.12xlarge",
+     "model": null,
+     "unit": "Hrs",
+     "usd_per_unit": 5.752,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$5.752 per Training ml.g6.12xlarge hour in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-Train:ml.g6.2xlarge",
+     "model": null,
+     "unit": "Hrs",
+     "usd_per_unit": 1.222,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$1.222 per Training ml.g6.2xlarge hour in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-Train:ml.g6.xlarge",
+     "model": null,
+     "unit": "Hrs",
+     "usd_per_unit": 1.127,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$1.127 per Training ml.g6.xlarge hour in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-Train:ml.g6e.xlarge",
+     "model": null,
+     "unit": "Hrs",
+     "usd_per_unit": 2.61,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$2.61 per Training ml.g6e.xlarge hour in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-Train:ml.m5.xlarge",
+     "model": null,
+     "unit": "Hrs",
+     "usd_per_unit": 0.23,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$0.23 per Training ml.m5.xlarge hour in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-Train:ml.p4d.24xlarge",
+     "model": null,
+     "unit": "Hrs",
+     "usd_per_unit": 25.2512883,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$25.2512883 per hour for Training ml.p4d.24xlarge in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-Train:ml.p5.48xlarge",
+     "model": null,
+     "unit": "Hrs",
+     "usd_per_unit": 63.296,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$63.296 per hour for Training ml.p5.48xlarge in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-Train:ml.p5en.48xlarge",
+     "model": null,
+     "unit": "Hrs",
+     "usd_per_unit": 72.795,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$72.795 per hour for Training ml.p5en.48xlarge in US East (N. Virginia)"
+    },
+    {
+     "usagetype": "USE1-Train:ml.trn1.32xlarge",
+     "model": null,
+     "unit": "Hrs",
+     "usd_per_unit": 24.73,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$24.73 per Training ml.trn1.32xlarge hour in US East (N. Virginia)"
+    }
+   ]
+  },
+  "AmazonBedrockFoundationModels": {
+   "version": "20261208131252",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/20261208131252/us-east-1/index.json",
+   "rows": [
+    {
+     "usagetype": "USE1-MP:USE1_InputTokenCount-Units",
+     "model": "Embed English",
+     "unit": "1M tokens",
+     "usd_per_unit": 0.1,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "AWS Marketplace software usage|us-east-1|Price per 1 million input tokens"
+    }
+   ]
+  },
+  "AmazonEC2": {
+   "version": "20261209231659",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "BoxUsage:p5.48xlarge",
+     "model": null,
+     "unit": "Hrs",
+     "usd_per_unit": 55.04,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$55.04 per On Demand Linux p5.48xlarge Instance Hour (Shared tenancy, no pre-installed software)"
+    },
+    {
+     "usagetype": "BoxUsage:p5en.48xlarge",
+     "model": null,
+     "unit": "Hrs",
+     "usd_per_unit": 63.296,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$63.296 per On Demand Linux p5en.48xlarge Instance Hour (Shared tenancy, no pre-installed software)"
+    },
+    {
+     "usagetype": "BoxUsage:p4d.24xlarge",
+     "model": null,
+     "unit": "Hrs",
+     "usd_per_unit": 21.957642,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$21.957642 per On Demand Linux p4d.24xlarge Instance Hour (Shared tenancy, no pre-installed software)"
+    },
+    {
+     "usagetype": "BoxUsage:trn1.32xlarge",
+     "model": null,
+     "unit": "Hrs",
+     "usd_per_unit": 21.5,
+     "begin_range": "0",
+     "end_range": "Inf",
+     "description": "$21.5 per On Demand Linux trn1.32xlarge Instance Hour (Shared tenancy, no pre-installed software)"
+    }
+   ]
+  }
+ }
+}

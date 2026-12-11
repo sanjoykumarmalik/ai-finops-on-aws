@@ -1,0 +1,22 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AgentModelCalls",
+      "Effect": "Allow",
+      "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:111122223333:inference-profile/us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0"
+      ],
+      "Condition": {"StringEquals": {"aws:RequestedRegion": ["us-east-1", "us-east-2", "us-west-2"]}}
+    },
+    {
+      "Sid": "ToolBackstopRateLimit",
+      "Effect": "Allow",
+      "Action": ["bedrock-agentcore:CreateGatewayRateLimit", "bedrock-agentcore:GetGatewayRateLimit",
+                 "bedrock-agentcore:DeleteGatewayRateLimit"],
+      "Resource": "arn:aws:bedrock-agentcore:us-east-1:111122223333:gateway/companyasaasprod-erp-tools-*"
+    }
+  ]
+}

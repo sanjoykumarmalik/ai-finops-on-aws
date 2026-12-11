@@ -1,0 +1,1249 @@
+{
+ "region": "us-east-1",
+ "retrieved_utc": "2026-12-10T09:24:13+00:00",
+ "currency": "USD",
+ "note": "see ch31-sagemaker-inference/snapshot_batch5.py for filters",
+ "offers": {
+  "AmazonSageMaker": {
+   "version": "20261209015736",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "USE1-Tsform:ml.m7i.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 0.242,
+     "instance_type": "ml.m7i.xlarge-BatchTransform",
+     "description": "$0.242 per BatchTransform Job ml.m7i.xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Host:ml.g5.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 1.408,
+     "instance_type": "ml.g5.xlarge-Hosting",
+     "description": "$1.408 per Hosting ml.g5.xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-AsyncInf:ml.g6.2xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 1.222,
+     "instance_type": "ml.g6.2xlarge-AsyncInf",
+     "description": "$1.222 per AsyncInf ml.g6.2xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Hst:Data-Bytes-Out",
+     "unit": "GB",
+     "usd_per_unit": 0.016,
+     "instance_type": null,
+     "description": "$0.016 per GB for Endpoint Data OUT",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-AsyncInf:ml.g6.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 1.1267,
+     "instance_type": "ml.g6.xlarge-AsyncInf",
+     "description": "$1.1267 per AsyncInf ml.g6.xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ProvisionedConcurrency:Mem-5GB",
+     "unit": "seconds",
+     "usd_per_unit": 5.83e-05,
+     "instance_type": null,
+     "description": "$0.0000583 per sec for Serverless Inference ProvisionedConcurrency:Mem-5GB in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ProvisionedConcurrency:Mem-4GB",
+     "unit": "seconds",
+     "usd_per_unit": 4.67e-05,
+     "instance_type": null,
+     "description": "$0.0000467 per sec for Serverless Inference ProvisionedConcurrency:Mem-4GB in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-AsyncInf:ml.c7i.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 0.214,
+     "instance_type": "ml.c7i.xlarge-AsyncInf",
+     "description": "$0.214 per AsyncInf hour of ml.c7i.xlarge in US East (N.Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Tsform:ml.c7i.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 0.214,
+     "instance_type": "ml.c7i.xlarge-BatchTransform",
+     "description": "$0.214 per BatchTransform Job ml.c7i.xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Host:ml.inf2.8xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 2.36,
+     "instance_type": "ml.inf2.8xlarge-Hosting",
+     "description": "$2.36 per Hosting ml.inf2.8xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ProvisionedConcurrency:Mem-6GB",
+     "unit": "seconds",
+     "usd_per_unit": 7e-05,
+     "instance_type": null,
+     "description": "$0.00007 per sec for Serverless Inference ProvisionedConcurrency:Mem-6GB in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-AsyncInf:ml.g6.4xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 1.654,
+     "instance_type": "ml.g6.4xlarge-AsyncInf",
+     "description": "$1.654 per AsyncInf ml.g6.4xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-AsyncInf:ml.g5.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 1.408,
+     "instance_type": "ml.g5.xlarge-AsyncInf",
+     "description": "$1.408 per AsyncInf ml.g5.xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Tsform:ml.g6.4xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 1.654,
+     "instance_type": "ml.g6.4xlarge-BatchTransform",
+     "description": "$1.654 per hour for BatchTransform ml.g6.4xlarge in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ProvisionedConcurrency:Usage-3GB",
+     "unit": "seconds",
+     "usd_per_unit": 1.5e-05,
+     "instance_type": null,
+     "description": "$0.000015 per sec for Serverless Inference ProvisionedConcurrency:Usage-3GB in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ProvisionedConcurrency:Usage-5GB",
+     "unit": "seconds",
+     "usd_per_unit": 2.5e-05,
+     "instance_type": null,
+     "description": "$0.000025 per sec for Serverless Inference ProvisionedConcurrency:Usage-5GB in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-AsyncInf:ml.m7i.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 0.242,
+     "instance_type": "ml.m7i.xlarge-AsyncInf",
+     "description": "$0.242 per AsyncInf hour of ml.m7i.xlarge in US East (N.Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ProvisionedConcurrency:Mem-3GB",
+     "unit": "seconds",
+     "usd_per_unit": 3.5e-05,
+     "instance_type": null,
+     "description": "$0.000035 per sec for Serverless Inference ProvisionedConcurrency:Mem-3GB in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Host:ml.g6.12xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 5.752,
+     "instance_type": "ml.g6.12xlarge-Hosting",
+     "description": "$5.752 per Hosting ml.g6.12xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ProvisionedConcurrency:Usage-2GB",
+     "unit": "seconds",
+     "usd_per_unit": 1e-05,
+     "instance_type": null,
+     "description": "$0.00001 per sec for Serverless Inference ProvisionedConcurrency:Usage-2GB in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-AsyncInf:ml.inf2.8xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 2.36,
+     "instance_type": "ml.inf2.8xlarge-AsyncInf",
+     "description": "$2.36 per AsyncInf ml.inf2.8xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ProvisionedConcurrency:Usage-4GB",
+     "unit": "seconds",
+     "usd_per_unit": 2e-05,
+     "instance_type": null,
+     "description": "$0.00002 per sec for Serverless Inference ProvisionedConcurrency:Usage-4GB in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ProvisionedConcurrency:Usage-1GB",
+     "unit": "seconds",
+     "usd_per_unit": 5e-06,
+     "instance_type": null,
+     "description": "$0.000005 per sec for Serverless Inference ProvisionedConcurrency:Usage-1GB in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ServerlessInf:Mem-4GB",
+     "unit": "seconds",
+     "usd_per_unit": 8e-05,
+     "instance_type": null,
+     "description": "$0.00008 per sec for Serverless Inference Mem-4GB in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ProvisionedConcurrency:Mem-2GB",
+     "unit": "seconds",
+     "usd_per_unit": 2.33e-05,
+     "instance_type": null,
+     "description": "$0.0000233 per sec for Serverless Inference ProvisionedConcurrency:Mem-2GB in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Tsform:ml.g5.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 1.408,
+     "instance_type": "ml.g5.xlarge-BatchTransform",
+     "description": "$1.408 per BatchTransform Job ml.g5.xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ServerlessInf:Mem-5GB",
+     "unit": "seconds",
+     "usd_per_unit": 0.0001,
+     "instance_type": null,
+     "description": "$0.0001 per sec for Serverless Inference Mem-5GB in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Host:ml.m7i.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 0.242,
+     "instance_type": "ml.m7i.xlarge-Hosting",
+     "description": "$0.242 per Hosting hour of ml.m7i.xlarge in US East (N.Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Tsform:ml.g4dn.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 0.736,
+     "instance_type": "ml.g4dn.xlarge-BatchTransform",
+     "description": "$0.736 per BatchTransform Job ml.g4dn.xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-AsyncInf:ml.inf2.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 0.99,
+     "instance_type": "ml.inf2.xlarge-AsyncInf",
+     "description": "$0.99 per AsyncInf ml.inf2.xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ServerlessInf:Mem-6GB",
+     "unit": "seconds",
+     "usd_per_unit": 0.00012,
+     "instance_type": null,
+     "description": "$0.00012 per sec for Serverless Inference Mem-6GB in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ServerlessInf:Mem-1GB",
+     "unit": "seconds",
+     "usd_per_unit": 2e-05,
+     "instance_type": null,
+     "description": "$0.00002 per sec for Serverless Inference Mem-1GB in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Host:ml.inf2.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 0.99,
+     "instance_type": "ml.inf2.xlarge-Hosting",
+     "description": "$0.99 per Hosting ml.inf2.xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-AsyncInf:ml.g4dn.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 0.736,
+     "instance_type": "ml.g4dn.xlarge-AsyncInf",
+     "description": "$0.736 per AsyncInf ml.g4dn.xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Host:ml.g6.2xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 1.222,
+     "instance_type": "ml.g6.2xlarge-Hosting",
+     "description": "$1.222 per Hosting ml.g6.2xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Host:ml.c7i.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 0.214,
+     "instance_type": "ml.c7i.xlarge-Hosting",
+     "description": "$0.214 per Hosting hour of ml.c7i.xlarge in US East (N.Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Tsform:ml.g6.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 1.1267,
+     "instance_type": "ml.g6.xlarge-BatchTransform",
+     "description": "$1.1267 per hour for BatchTransform ml.g6.xlarge in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ServerlessInf:Mem-3GB",
+     "unit": "seconds",
+     "usd_per_unit": 6e-05,
+     "instance_type": null,
+     "description": "$0.00006 per sec for Serverless Inference Mem-3GB in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-AsyncInf:ml.g6e.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 2.6054,
+     "instance_type": "ml.g6e.xlarge-AsyncInf",
+     "description": "$2.6054 per AsyncInf ml.g6e.xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Host:ml.g6.4xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 1.654,
+     "instance_type": "ml.g6.4xlarge-Hosting",
+     "description": "$1.654 per Hosting ml.g6.4xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Host:ml.g4dn.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 0.736,
+     "instance_type": "ml.g4dn.xlarge-Hosting",
+     "description": "$0.736 for Endpoint ml.g4dn.xlarge",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Host:ml.g6e.2xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 2.8026,
+     "instance_type": "ml.g6e.2xlarge-Hosting",
+     "description": "$2.8026 per Hosting ml.g6e.2xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-AsyncInf:ml.g6e.2xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 2.8026,
+     "instance_type": "ml.g6e.2xlarge-AsyncInf",
+     "description": "$2.8026 per AsyncInf ml.g6e.2xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Tsform:ml.g6.2xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 1.222,
+     "instance_type": "ml.g6.2xlarge-BatchTransform",
+     "description": "$1.222 per hour for BatchTransform ml.g6.2xlarge in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Tsform:ml.g6.12xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 5.752,
+     "instance_type": "ml.g6.12xlarge-BatchTransform",
+     "description": "$5.752 per hour for BatchTransform ml.g6.12xlarge in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Host:ml.g6.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 1.1267,
+     "instance_type": "ml.g6.xlarge-Hosting",
+     "description": "$1.1267 per Hosting ml.g6.xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Tsform:ml.g6e.2xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 2.8026,
+     "instance_type": "ml.g6e.2xlarge-batchtransform",
+     "description": "$2.8026 per hour for BatchTransform ml.g6e.2xlarge in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ServerlessInf:Mem-2GB",
+     "unit": "seconds",
+     "usd_per_unit": 4e-05,
+     "instance_type": null,
+     "description": "$0.00004 per sec for Serverless Inference Mem-2GB in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Hst:Data-Bytes-In",
+     "unit": "GB",
+     "usd_per_unit": 0.016,
+     "instance_type": null,
+     "description": "$0.016 per GB for Endpoint Data IN",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ProvisionedConcurrency:Mem-1GB",
+     "unit": "seconds",
+     "usd_per_unit": 1.17e-05,
+     "instance_type": null,
+     "description": "$0.0000117 per sec for Serverless Inference ProvisionedConcurrency:Mem-1GB in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Host:ml.g6e.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 2.6054,
+     "instance_type": "ml.g6e.xlarge-Hosting",
+     "description": "$2.6054 per Hosting ml.g6e.xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-ProvisionedConcurrency:Usage-6GB",
+     "unit": "seconds",
+     "usd_per_unit": 3e-05,
+     "instance_type": null,
+     "description": "$0.00003 per sec for Serverless Inference ProvisionedConcurrency:Usage-6GB in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-Tsform:ml.g6e.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 2.6054,
+     "instance_type": "ml.g6e.xlarge-batchtransform",
+     "description": "$2.6054 per hour for BatchTransform ml.g6e.xlarge in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "USE1-AsyncInf:ml.g6.12xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 5.752,
+     "instance_type": "ml.g6.12xlarge-AsyncInf",
+     "description": "$5.752 per AsyncInf ml.g6.12xlarge hour in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    }
+   ]
+  },
+  "AmazonEC2": {
+   "version": "20261209231659",
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/us-east-1/index.csv",
+   "rows": [
+    {
+     "usagetype": "BoxUsage:g6.12xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 4.6016,
+     "instance_type": "g6.12xlarge",
+     "gpu": "4",
+     "vcpu": "48",
+     "memory": "192 GiB",
+     "description": "$4.6016 per On Demand Linux g6.12xlarge Instance Hour",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "BoxUsage:g5.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 1.006,
+     "instance_type": "g5.xlarge",
+     "gpu": "1",
+     "vcpu": "4",
+     "memory": "16 GiB",
+     "description": "$1.006 per On Demand Linux g5.xlarge Instance Hour",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "BoxUsage:c7i.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 0.1785,
+     "instance_type": "c7i.xlarge",
+     "gpu": null,
+     "vcpu": "4",
+     "memory": "8 GiB",
+     "description": "$0.1785 per On Demand Linux c7i.xlarge Instance Hour",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "BoxUsage:g6e.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 1.861,
+     "instance_type": "g6e.xlarge",
+     "gpu": "1",
+     "vcpu": "4",
+     "memory": "32 GiB",
+     "description": "$1.861 per On Demand Linux g6e.xlarge Instance Hour",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "BoxUsage:inf2.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 0.7582,
+     "instance_type": "inf2.xlarge",
+     "gpu": "1",
+     "vcpu": "4",
+     "memory": "16 GiB",
+     "description": "$0.7582 per On Demand Linux inf2.xlarge Instance Hour",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "BoxUsage:g6.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 0.8048,
+     "instance_type": "g6.xlarge",
+     "gpu": "1",
+     "vcpu": "4",
+     "memory": "16 GiB",
+     "description": "$0.8048 per On Demand Linux g6.xlarge Instance Hour",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "BoxUsage:inf2.8xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 1.96786,
+     "instance_type": "inf2.8xlarge",
+     "gpu": "1",
+     "vcpu": "32",
+     "memory": "128 GiB",
+     "description": "$1.96786 per On Demand Linux inf2.8xlarge Instance Hour",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "BoxUsage:m7i.xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 0.2016,
+     "instance_type": "m7i.xlarge",
+     "gpu": null,
+     "vcpu": "4",
+     "memory": "16 GiB",
+     "description": "$0.2016 per On Demand Linux m7i.xlarge Instance Hour",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    },
+    {
+     "usagetype": "BoxUsage:g6.2xlarge",
+     "unit": "Hrs",
+     "usd_per_unit": 0.9776,
+     "instance_type": "g6.2xlarge",
+     "gpu": "1",
+     "vcpu": "8",
+     "memory": "32 GiB",
+     "description": "$0.9776 per On Demand Linux g6.2xlarge Instance Hour",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": null
+    }
+   ]
+  },
+  "AmazonBedrock": {
+   "version": "20261204184017",
+   "rows": [
+    {
+     "usagetype": "USE1-gpt-oss-120b-input-tokens",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.00015,
+     "description": "$0.00015 per 1K input tokens for gpt-oss-120b in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": "120b"
+    },
+    {
+     "usagetype": "USE1-gpt-oss-120b-input-tokens-batch",
+     "unit": "1K tokens",
+     "usd_per_unit": 7.5e-05,
+     "description": "$0.000075 per 1K input tokens for gpt-oss-120b in US East (N. Virginia) for Batch",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": "120b"
+    },
+    {
+     "usagetype": "USE1-gpt-oss-120b-input-tokens-flex",
+     "unit": "1K tokens",
+     "usd_per_unit": 7.5e-05,
+     "description": "$0.000075 per 1K input tokens flex for gpt-oss-120b in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": "120b"
+    },
+    {
+     "usagetype": "USE1-gpt-oss-120b-input-tokens-priority",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.0002625,
+     "description": "$0.0002625 per 1K input tokens priority for gpt-oss-120b in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": "120b"
+    },
+    {
+     "usagetype": "USE1-gpt-oss-120b-output-tokens",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.0006,
+     "description": "$0.0006 per 1K output tokens for gpt-oss-120b in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": "120b"
+    },
+    {
+     "usagetype": "USE1-gpt-oss-120b-output-tokens-batch",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.0003,
+     "description": "$0.0003 per 1K output tokens for gpt-oss-120b in US East (N. Virginia) for Batch",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": "120b"
+    },
+    {
+     "usagetype": "USE1-gpt-oss-120b-output-tokens-flex",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.0003,
+     "description": "$0.0003 per 1K output tokens flex for gpt-oss-120b in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": "120b"
+    },
+    {
+     "usagetype": "USE1-gpt-oss-120b-output-tokens-priority",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.00105,
+     "description": "$0.00105 per 1K output tokens priority for gpt-oss-120b in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": "120b"
+    },
+    {
+     "usagetype": "USE1-gpt-oss-20b-input-tokens",
+     "unit": "1K tokens",
+     "usd_per_unit": 7e-05,
+     "description": "$0.00007 per 1K input tokens for gpt-oss-20b in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": "20b"
+    },
+    {
+     "usagetype": "USE1-gpt-oss-20b-input-tokens-batch",
+     "unit": "1K tokens",
+     "usd_per_unit": 3.5e-05,
+     "description": "$0.000035 per 1K input tokens for gpt-oss-20b in US East (N. Virginia) for Batch",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": "20b"
+    },
+    {
+     "usagetype": "USE1-gpt-oss-20b-input-tokens-flex",
+     "unit": "1K tokens",
+     "usd_per_unit": 3.5e-05,
+     "description": "$0.000035 per 1K input tokens flex for gpt-oss-20b in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": "20b"
+    },
+    {
+     "usagetype": "USE1-gpt-oss-20b-input-tokens-priority",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.0001225,
+     "description": "$0.0001225 per 1K input tokens priority for gpt-oss-20b in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": "20b"
+    },
+    {
+     "usagetype": "USE1-gpt-oss-20b-output-tokens",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.0003,
+     "description": "$0.0003 per 1K output tokens for gpt-oss-20b in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": "20b"
+    },
+    {
+     "usagetype": "USE1-gpt-oss-20b-output-tokens-batch",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.00015,
+     "description": "$0.00015 per 1K output tokens for gpt-oss-20b in US East (N. Virginia) for Batch",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": "20b"
+    },
+    {
+     "usagetype": "USE1-gpt-oss-20b-output-tokens-flex",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.00015,
+     "description": "$0.00015 per 1K output tokens flex for gpt-oss-20b in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": "20b"
+    },
+    {
+     "usagetype": "USE1-gpt-oss-20b-output-tokens-priority",
+     "unit": "1K tokens",
+     "usd_per_unit": 0.000525,
+     "description": "$0.000525 per 1K output tokens priority for gpt-oss-20b in US East (N. Virginia)",
+     "begin_range": "0",
+     "end_range": "Inf",
+     "model": "20b"
+    }
+   ],
+   "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.csv (gpt-oss rows only)"
+  }
+ },
+ "savings_plans": {
+  "AWSMachineLearningSavingsPlans": {
+   "version": "20261123212705",
+   "source": "https://pricing.us-east-1.amazonaws.com/savingsPlan/v1.0/aws/AWSMachineLearningSavingsPlans/20261123212705/us-east-1/index.json",
+   "plans": {
+    "1 year Partial Upfront SageMaker Savings Plan": {
+     "USE1-Tsform:ml.m7i.xlarge": 0.169272,
+     "USE1-Host:ml.g5.xlarge": 1.0563,
+     "USE1-AsyncInf:ml.g6.2xlarge": 0.94705,
+     "USE1-AsyncInf:ml.g6.xlarge": 0.873208,
+     "USE1-AsyncInf:ml.c7i.xlarge": 0.14742,
+     "USE1-Tsform:ml.c7i.xlarge": 0.14742,
+     "USE1-Host:ml.inf2.8xlarge": 1.771068,
+     "USE1-AsyncInf:ml.g6.4xlarge": 1.28185,
+     "USE1-AsyncInf:ml.g5.xlarge": 1.0563,
+     "USE1-Tsform:ml.g6.4xlarge": 1.28185,
+     "USE1-AsyncInf:ml.m7i.xlarge": 0.169272,
+     "USE1-Host:ml.g6.12xlarge": 4.4578,
+     "USE1-AsyncInf:ml.inf2.8xlarge": 1.771068,
+     "USE1-Tsform:ml.g5.xlarge": 1.0563,
+     "USE1-Host:ml.m7i.xlarge": 0.169272,
+     "USE1-Tsform:ml.g4dn.xlarge": 0.5082,
+     "USE1-AsyncInf:ml.inf2.xlarge": 0.739245,
+     "USE1-Host:ml.inf2.xlarge": 0.739245,
+     "USE1-AsyncInf:ml.g4dn.xlarge": 0.5082,
+     "USE1-Host:ml.g6.2xlarge": 0.94705,
+     "USE1-Host:ml.c7i.xlarge": 0.14742,
+     "USE1-Tsform:ml.g6.xlarge": 0.873208,
+     "USE1-AsyncInf:ml.g6e.xlarge": 1.875888,
+     "USE1-Host:ml.g6.4xlarge": 1.28185,
+     "USE1-Host:ml.g4dn.xlarge": 0.5082,
+     "USE1-Host:ml.g6e.2xlarge": 2.017875,
+     "USE1-AsyncInf:ml.g6e.2xlarge": 2.017875,
+     "USE1-Tsform:ml.g6.2xlarge": 0.94705,
+     "USE1-Tsform:ml.g6.12xlarge": 4.4578,
+     "USE1-Host:ml.g6.xlarge": 0.873208,
+     "USE1-Tsform:ml.g6e.2xlarge": 2.017875,
+     "USE1-Host:ml.g6e.xlarge": 1.875888,
+     "USE1-Tsform:ml.g6e.xlarge": 1.875888,
+     "USE1-AsyncInf:ml.g6.12xlarge": 4.4578
+    },
+    "1 year All Upfront SageMaker Savings Plan": {
+     "USE1-Tsform:ml.m7i.xlarge": 0.165888,
+     "USE1-Host:ml.g5.xlarge": 1.035174,
+     "USE1-AsyncInf:ml.g6.2xlarge": 0.9281125,
+     "USE1-AsyncInf:ml.g6.xlarge": 0.85575,
+     "USE1-AsyncInf:ml.c7i.xlarge": 0.144468,
+     "USE1-Tsform:ml.c7i.xlarge": 0.144468,
+     "USE1-Host:ml.inf2.8xlarge": 1.735656,
+     "USE1-AsyncInf:ml.g6.4xlarge": 1.2562125,
+     "USE1-AsyncInf:ml.g5.xlarge": 1.035174,
+     "USE1-Tsform:ml.g6.4xlarge": 1.256213,
+     "USE1-AsyncInf:ml.m7i.xlarge": 0.165888,
+     "USE1-Host:ml.g6.12xlarge": 4.36865,
+     "USE1-AsyncInf:ml.inf2.8xlarge": 1.735656,
+     "USE1-Tsform:ml.g5.xlarge": 1.035174,
+     "USE1-Host:ml.m7i.xlarge": 0.165888,
+     "USE1-Tsform:ml.g4dn.xlarge": 0.4984,
+     "USE1-AsyncInf:ml.inf2.xlarge": 0.724464,
+     "USE1-Host:ml.inf2.xlarge": 0.724464,
+     "USE1-AsyncInf:ml.g4dn.xlarge": 0.4984,
+     "USE1-Host:ml.g6.2xlarge": 0.9281125,
+     "USE1-Host:ml.c7i.xlarge": 0.144468,
+     "USE1-Tsform:ml.g6.xlarge": 0.85575,
+     "USE1-AsyncInf:ml.g6e.xlarge": 1.838368,
+     "USE1-Host:ml.g6.4xlarge": 1.2562125,
+     "USE1-Host:ml.g4dn.xlarge": 0.4984,
+     "USE1-Host:ml.g6e.2xlarge": 1.9775125,
+     "USE1-AsyncInf:ml.g6e.2xlarge": 1.9775125,
+     "USE1-Tsform:ml.g6.2xlarge": 0.928113,
+     "USE1-Tsform:ml.g6.12xlarge": 4.36865,
+     "USE1-Host:ml.g6.xlarge": 0.85575,
+     "USE1-Tsform:ml.g6e.2xlarge": 1.977513,
+     "USE1-Host:ml.g6e.xlarge": 1.838368,
+     "USE1-Tsform:ml.g6e.xlarge": 1.838368,
+     "USE1-AsyncInf:ml.g6.12xlarge": 4.36865
+    },
+    "3 year All Upfront SageMaker Savings Plan": {
+     "USE1-Tsform:ml.m7i.xlarge": 0.111324,
+     "USE1-Host:ml.g5.xlarge": 0.690116,
+     "USE1-AsyncInf:ml.g6.2xlarge": 0.6362,
+     "USE1-AsyncInf:ml.g6.xlarge": 0.5866,
+     "USE1-AsyncInf:ml.c7i.xlarge": 0.09384,
+     "USE1-Tsform:ml.c7i.xlarge": 0.09384,
+     "USE1-Host:ml.inf2.8xlarge": 1.1571,
+     "USE1-AsyncInf:ml.g6.4xlarge": 0.8611125,
+     "USE1-AsyncInf:ml.g5.xlarge": 0.690116,
+     "USE1-Tsform:ml.g6.4xlarge": 0.861113,
+     "USE1-AsyncInf:ml.m7i.xlarge": 0.111324,
+     "USE1-Host:ml.g6.12xlarge": 2.9946375,
+     "USE1-AsyncInf:ml.inf2.8xlarge": 1.1571,
+     "USE1-Tsform:ml.g5.xlarge": 0.690116,
+     "USE1-Host:ml.m7i.xlarge": 0.111324,
+     "USE1-Tsform:ml.g4dn.xlarge": 0.3458,
+     "USE1-AsyncInf:ml.inf2.xlarge": 0.482976,
+     "USE1-Host:ml.inf2.xlarge": 0.482976,
+     "USE1-AsyncInf:ml.g4dn.xlarge": 0.3458,
+     "USE1-Host:ml.g6.2xlarge": 0.6362,
+     "USE1-Host:ml.c7i.xlarge": 0.09384,
+     "USE1-Tsform:ml.g6.xlarge": 0.5866,
+     "USE1-AsyncInf:ml.g6e.xlarge": 1.225574,
+     "USE1-Host:ml.g6.4xlarge": 0.8611125,
+     "USE1-Host:ml.g4dn.xlarge": 0.3458,
+     "USE1-Host:ml.g6e.2xlarge": 1.3183375,
+     "USE1-AsyncInf:ml.g6e.2xlarge": 1.3183375,
+     "USE1-Tsform:ml.g6.2xlarge": 0.6362,
+     "USE1-Tsform:ml.g6.12xlarge": 2.994638,
+     "USE1-Host:ml.g6.xlarge": 0.5866,
+     "USE1-Tsform:ml.g6e.2xlarge": 1.318338,
+     "USE1-Host:ml.g6e.xlarge": 1.225574,
+     "USE1-Tsform:ml.g6e.xlarge": 1.225574,
+     "USE1-AsyncInf:ml.g6.12xlarge": 2.9946375
+    },
+    "3 year Partial Upfront SageMaker Savings Plan": {
+     "USE1-Tsform:ml.m7i.xlarge": 0.113604,
+     "USE1-Host:ml.g5.xlarge": 0.7042,
+     "USE1-AsyncInf:ml.g6.2xlarge": 0.6491875,
+     "USE1-AsyncInf:ml.g6.xlarge": 0.59857,
+     "USE1-AsyncInf:ml.c7i.xlarge": 0.09576,
+     "USE1-Tsform:ml.c7i.xlarge": 0.09576,
+     "USE1-Host:ml.inf2.8xlarge": 1.180716,
+     "USE1-AsyncInf:ml.g6.4xlarge": 0.8786875,
+     "USE1-AsyncInf:ml.g5.xlarge": 0.7042,
+     "USE1-Tsform:ml.g6.4xlarge": 0.878688,
+     "USE1-AsyncInf:ml.m7i.xlarge": 0.113604,
+     "USE1-Host:ml.g6.12xlarge": 3.05575,
+     "USE1-AsyncInf:ml.inf2.8xlarge": 1.180716,
+     "USE1-Tsform:ml.g5.xlarge": 0.7042,
+     "USE1-Host:ml.m7i.xlarge": 0.113604,
+     "USE1-Tsform:ml.g4dn.xlarge": 0.3528,
+     "USE1-AsyncInf:ml.inf2.xlarge": 0.49283,
+     "USE1-Host:ml.inf2.xlarge": 0.49283,
+     "USE1-AsyncInf:ml.g4dn.xlarge": 0.3528,
+     "USE1-Host:ml.g6.2xlarge": 0.6491875,
+     "USE1-Host:ml.c7i.xlarge": 0.09576,
+     "USE1-Tsform:ml.g6.xlarge": 0.59857,
+     "USE1-AsyncInf:ml.g6e.xlarge": 1.250592,
+     "USE1-Host:ml.g6.4xlarge": 0.8786875,
+     "USE1-Host:ml.g4dn.xlarge": 0.3528,
+     "USE1-Host:ml.g6e.2xlarge": 1.34525,
+     "USE1-AsyncInf:ml.g6e.2xlarge": 1.34525,
+     "USE1-Tsform:ml.g6.2xlarge": 0.649188,
+     "USE1-Tsform:ml.g6.12xlarge": 3.05575,
+     "USE1-Host:ml.g6.xlarge": 0.59857,
+     "USE1-Tsform:ml.g6e.2xlarge": 1.34525,
+     "USE1-Host:ml.g6e.xlarge": 1.250592,
+     "USE1-Tsform:ml.g6e.xlarge": 1.250592,
+     "USE1-AsyncInf:ml.g6.12xlarge": 3.05575
+    },
+    "1 year No Upfront SageMaker Savings Plan": {
+     "USE1-Tsform:ml.m7i.xlarge": 0.177732,
+     "USE1-Host:ml.g5.xlarge": 1.109122,
+     "USE1-AsyncInf:ml.g6.2xlarge": 0.9944,
+     "USE1-AsyncInf:ml.g6.xlarge": 0.916874,
+     "USE1-AsyncInf:ml.c7i.xlarge": 0.154788,
+     "USE1-Tsform:ml.c7i.xlarge": 0.154788,
+     "USE1-Host:ml.inf2.8xlarge": 1.859628,
+     "USE1-AsyncInf:ml.g6.4xlarge": 1.3459375,
+     "USE1-AsyncInf:ml.g5.xlarge": 1.109122,
+     "USE1-Tsform:ml.g6.4xlarge": 1.345938,
+     "USE1-AsyncInf:ml.m7i.xlarge": 0.177732,
+     "USE1-Host:ml.g6.12xlarge": 4.6806875,
+     "USE1-AsyncInf:ml.inf2.8xlarge": 1.859628,
+     "USE1-Tsform:ml.g5.xlarge": 1.109122,
+     "USE1-Host:ml.m7i.xlarge": 0.177732,
+     "USE1-Tsform:ml.g4dn.xlarge": 0.5334,
+     "USE1-AsyncInf:ml.inf2.xlarge": 0.776204,
+     "USE1-Host:ml.inf2.xlarge": 0.776204,
+     "USE1-AsyncInf:ml.g4dn.xlarge": 0.5334,
+     "USE1-Host:ml.g6.2xlarge": 0.9944,
+     "USE1-Host:ml.c7i.xlarge": 0.154788,
+     "USE1-Tsform:ml.g6.xlarge": 0.916874,
+     "USE1-AsyncInf:ml.g6e.xlarge": 1.969688,
+     "USE1-Host:ml.g6.4xlarge": 1.3459375,
+     "USE1-Host:ml.g4dn.xlarge": 0.5334,
+     "USE1-Host:ml.g6e.2xlarge": 2.1187625,
+     "USE1-AsyncInf:ml.g6e.2xlarge": 2.1187625,
+     "USE1-Tsform:ml.g6.2xlarge": 0.9944,
+     "USE1-Tsform:ml.g6.12xlarge": 4.680688,
+     "USE1-Host:ml.g6.xlarge": 0.916874,
+     "USE1-Tsform:ml.g6e.2xlarge": 2.118763,
+     "USE1-Host:ml.g6e.xlarge": 1.969688,
+     "USE1-Tsform:ml.g6e.xlarge": 1.969688,
+     "USE1-AsyncInf:ml.g6.12xlarge": 4.6806875
+    },
+    "3 year No Upfront SageMaker Savings Plan": {
+     "USE1-Tsform:ml.m7i.xlarge": 0.122688,
+     "USE1-Host:ml.g5.xlarge": 0.760536,
+     "USE1-AsyncInf:ml.g6.2xlarge": 0.701125,
+     "USE1-AsyncInf:ml.g6.xlarge": 0.64645,
+     "USE1-AsyncInf:ml.c7i.xlarge": 0.103416,
+     "USE1-Tsform:ml.c7i.xlarge": 0.103416,
+     "USE1-Host:ml.inf2.8xlarge": 1.275168,
+     "USE1-AsyncInf:ml.g6.4xlarge": 0.9489875,
+     "USE1-AsyncInf:ml.g5.xlarge": 0.760536,
+     "USE1-Tsform:ml.g6.4xlarge": 0.948988,
+     "USE1-AsyncInf:ml.m7i.xlarge": 0.122688,
+     "USE1-Host:ml.g6.12xlarge": 3.3002125,
+     "USE1-AsyncInf:ml.inf2.8xlarge": 1.275168,
+     "USE1-Tsform:ml.g5.xlarge": 0.760536,
+     "USE1-Host:ml.m7i.xlarge": 0.122688,
+     "USE1-Tsform:ml.g4dn.xlarge": 0.3822,
+     "USE1-AsyncInf:ml.inf2.xlarge": 0.532259,
+     "USE1-Host:ml.inf2.xlarge": 0.532259,
+     "USE1-AsyncInf:ml.g4dn.xlarge": 0.3822,
+     "USE1-Host:ml.g6.2xlarge": 0.701125,
+     "USE1-Host:ml.c7i.xlarge": 0.103416,
+     "USE1-Tsform:ml.g6.xlarge": 0.64645,
+     "USE1-AsyncInf:ml.g6e.xlarge": 1.350636,
+     "USE1-Host:ml.g6.4xlarge": 0.9489875,
+     "USE1-Host:ml.g4dn.xlarge": 0.3822,
+     "USE1-Host:ml.g6e.2xlarge": 1.4528625,
+     "USE1-AsyncInf:ml.g6e.2xlarge": 1.4528625,
+     "USE1-Tsform:ml.g6.2xlarge": 0.701125,
+     "USE1-Tsform:ml.g6.12xlarge": 3.300213,
+     "USE1-Host:ml.g6.xlarge": 0.64645,
+     "USE1-Tsform:ml.g6e.2xlarge": 1.452863,
+     "USE1-Host:ml.g6e.xlarge": 1.350636,
+     "USE1-Tsform:ml.g6e.xlarge": 1.350636,
+     "USE1-AsyncInf:ml.g6.12xlarge": 3.3002125
+    }
+   }
+  },
+  "AWSComputeSavingsPlan": {
+   "version": "20261209234244",
+   "source": "https://pricing.us-east-1.amazonaws.com/savingsPlan/v1.0/aws/AWSComputeSavingsPlan/20261209234244/us-east-1/index.json",
+   "plans": {
+    "3 year Partial Upfront Compute Savings Plan": {
+     "BoxUsage:g6.12xlarge": 2.4446,
+     "BoxUsage:g5.xlarge": 0.503,
+     "BoxUsage:c7i.xlarge": 0.0798,
+     "BoxUsage:g6e.xlarge": 0.89328,
+     "BoxUsage:inf2.xlarge": 0.3791,
+     "BoxUsage:g6.xlarge": 0.42755,
+     "BoxUsage:inf2.8xlarge": 0.98393,
+     "BoxUsage:m7i.xlarge": 0.09467,
+     "BoxUsage:g6.2xlarge": 0.51935
+    },
+    "1 year All Upfront Compute Savings Plan": {
+     "BoxUsage:g6.12xlarge": 3.49492,
+     "BoxUsage:g5.xlarge": 0.73941,
+     "BoxUsage:c7i.xlarge": 0.12039,
+     "BoxUsage:g6e.xlarge": 1.31312,
+     "BoxUsage:inf2.xlarge": 0.55728,
+     "BoxUsage:g6.xlarge": 0.61125,
+     "BoxUsage:inf2.8xlarge": 1.44638,
+     "BoxUsage:m7i.xlarge": 0.13824,
+     "BoxUsage:g6.2xlarge": 0.74249
+    },
+    "1 year No Upfront Compute Savings Plan": {
+     "BoxUsage:g6.12xlarge": 3.74455,
+     "BoxUsage:g5.xlarge": 0.79223,
+     "BoxUsage:c7i.xlarge": 0.12899,
+     "BoxUsage:g6e.xlarge": 1.40692,
+     "BoxUsage:inf2.xlarge": 0.59708,
+     "BoxUsage:g6.xlarge": 0.65491,
+     "BoxUsage:inf2.8xlarge": 1.54969,
+     "BoxUsage:m7i.xlarge": 0.14811,
+     "BoxUsage:g6.2xlarge": 0.79552
+    },
+    "1 year Partial Upfront Compute Savings Plan": {
+     "BoxUsage:g6.12xlarge": 3.56624,
+     "BoxUsage:g5.xlarge": 0.7545,
+     "BoxUsage:c7i.xlarge": 0.12285,
+     "BoxUsage:g6e.xlarge": 1.33992,
+     "BoxUsage:inf2.xlarge": 0.56865,
+     "BoxUsage:g6.xlarge": 0.62372,
+     "BoxUsage:inf2.8xlarge": 1.47589,
+     "BoxUsage:m7i.xlarge": 0.14106,
+     "BoxUsage:g6.2xlarge": 0.75764
+    },
+    "3 year All Upfront Compute Savings Plan": {
+     "BoxUsage:g6.12xlarge": 2.39571,
+     "BoxUsage:g5.xlarge": 0.49294,
+     "BoxUsage:c7i.xlarge": 0.0782,
+     "BoxUsage:g6e.xlarge": 0.87541,
+     "BoxUsage:inf2.xlarge": 0.37152,
+     "BoxUsage:g6.xlarge": 0.419,
+     "BoxUsage:inf2.8xlarge": 0.96425,
+     "BoxUsage:m7i.xlarge": 0.09277,
+     "BoxUsage:g6.2xlarge": 0.50896
+    },
+    "3 year No Upfront Compute Savings Plan": {
+     "BoxUsage:g6.12xlarge": 2.64017,
+     "BoxUsage:g5.xlarge": 0.54324,
+     "BoxUsage:c7i.xlarge": 0.08618,
+     "BoxUsage:g6e.xlarge": 0.96474,
+     "BoxUsage:inf2.xlarge": 0.40943,
+     "BoxUsage:g6.xlarge": 0.46175,
+     "BoxUsage:inf2.8xlarge": 1.06264,
+     "BoxUsage:m7i.xlarge": 0.10224,
+     "BoxUsage:g6.2xlarge": 0.5609
+    },
+    "1 year No Upfront c7i EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:c7i.xlarge": 0.11808
+    },
+    "1 year All Upfront c7i EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:c7i.xlarge": 0.11021
+    },
+    "3 year No Upfront c7i EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:c7i.xlarge": 0.07859
+    },
+    "3 year Partial Upfront c7i EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:c7i.xlarge": 0.07277
+    },
+    "1 year Partial Upfront c7i EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:c7i.xlarge": 0.11246
+    },
+    "3 year All Upfront c7i EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:c7i.xlarge": 0.0684
+    },
+    "1 year All Upfront g5 EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:g5.xlarge": 0.59153
+    },
+    "1 year Partial Upfront g6e EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:g6e.xlarge": 1.1166
+    },
+    "3 year Partial Upfront inf2 EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:inf2.xlarge": 0.30328,
+     "BoxUsage:inf2.8xlarge": 0.78714
+    },
+    "3 year Partial Upfront g6 EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:g6.12xlarge": 1.95568,
+     "BoxUsage:g6.xlarge": 0.34204,
+     "BoxUsage:g6.2xlarge": 0.41548
+    },
+    "3 year All Upfront inf2 EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:inf2.xlarge": 0.28508,
+     "BoxUsage:inf2.8xlarge": 0.73992
+    },
+    "1 year All Upfront g6e EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:g6e.xlarge": 1.09427
+    },
+    "3 year No Upfront m7i EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:m7i.xlarge": 0.09145
+    },
+    "3 year Partial Upfront m7i EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:m7i.xlarge": 0.08467
+    },
+    "1 year No Upfront g6 EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:g6.12xlarge": 2.99564,
+     "BoxUsage:g6.xlarge": 0.52392,
+     "BoxUsage:g6.2xlarge": 0.63642
+    },
+    "3 year No Upfront g5 EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:g5.xlarge": 0.43459
+    },
+    "3 year Partial Upfront g6e EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:g6e.xlarge": 0.7444
+    },
+    "1 year All Upfront m7i EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:m7i.xlarge": 0.12447
+    },
+    "3 year All Upfront g5 EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:g5.xlarge": 0.37826
+    },
+    "1 year No Upfront g6e EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:g6e.xlarge": 1.17243
+    },
+    "1 year Partial Upfront inf2 EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:inf2.xlarge": 0.45492,
+     "BoxUsage:inf2.8xlarge": 1.18072
+    },
+    "1 year No Upfront g5 EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:g5.xlarge": 0.63378
+    },
+    "1 year Partial Upfront m7i EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:m7i.xlarge": 0.12701
+    },
+    "1 year All Upfront inf2 EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:inf2.xlarge": 0.44582,
+     "BoxUsage:inf2.8xlarge": 1.1571
+    },
+    "3 year Partial Upfront g5 EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:g5.xlarge": 0.4024
+    },
+    "1 year Partial Upfront g6 EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:g6.12xlarge": 2.85299,
+     "BoxUsage:g6.xlarge": 0.49898,
+     "BoxUsage:g6.2xlarge": 0.60611
+    },
+    "1 year Partial Upfront g5 EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:g5.xlarge": 0.6036
+    },
+    "3 year All Upfront g6e EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:g6e.xlarge": 0.69974
+    },
+    "3 year No Upfront inf2 EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:inf2.xlarge": 0.32754,
+     "BoxUsage:inf2.8xlarge": 0.85012
+    },
+    "3 year All Upfront g6 EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:g6.12xlarge": 1.83834,
+     "BoxUsage:g6.xlarge": 0.32152,
+     "BoxUsage:g6.2xlarge": 0.39055
+    },
+    "1 year All Upfront g6 EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:g6.12xlarge": 2.79593,
+     "BoxUsage:g6.xlarge": 0.489,
+     "BoxUsage:g6.2xlarge": 0.59399
+    },
+    "3 year All Upfront m7i EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:m7i.xlarge": 0.07959
+    },
+    "1 year No Upfront m7i EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:m7i.xlarge": 0.13336
+    },
+    "1 year No Upfront inf2 EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:inf2.xlarge": 0.47767,
+     "BoxUsage:inf2.8xlarge": 1.23975
+    },
+    "3 year No Upfront g6 EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:g6.12xlarge": 2.11213,
+     "BoxUsage:g6.xlarge": 0.3694,
+     "BoxUsage:g6.2xlarge": 0.44872
+    },
+    "3 year No Upfront g6e EC2 Instance Savings Plan in us-east-1": {
+     "BoxUsage:g6e.xlarge": 0.80395
+    }
+   }
+  }
+ }
+}

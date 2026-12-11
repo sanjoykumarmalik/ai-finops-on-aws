@@ -1,0 +1,45 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "InvokeOneModelForLab",
+      "Effect": "Allow",
+      "Action": ["bedrock:InvokeModel"],
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:ACCOUNT_ID:inference-profile/us.amazon.nova-lite-v1:0",
+        "arn:aws:bedrock:*::foundation-model/amazon.nova-lite-v1:0"
+      ]
+    },
+    {
+      "Sid": "DeployDashboardAndQueries",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateStack", "cloudformation:UpdateStack", "cloudformation:DeleteStack",
+        "cloudformation:DescribeStacks", "cloudformation:DescribeStackEvents", "cloudformation:CreateChangeSet",
+        "cloudformation:ExecuteChangeSet", "cloudformation:DescribeChangeSet"
+      ],
+      "Resource": "arn:aws:cloudformation:us-east-1:ACCOUNT_ID:stack/companyasaasprod-genai-telemetry/*"
+    },
+    {
+      "Sid": "DashboardResources",
+      "Effect": "Allow",
+      "Action": ["cloudwatch:PutDashboard", "cloudwatch:DeleteDashboards", "cloudwatch:GetDashboard"],
+      "Resource": "arn:aws:cloudwatch::ACCOUNT_ID:dashboard/companyasaasprod-genai-cost-telemetry"
+    },
+    {
+      "Sid": "SavedQueries",
+      "Effect": "Allow",
+      "Action": ["logs:PutQueryDefinition", "logs:DeleteQueryDefinition", "logs:DescribeQueryDefinitions"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RunQueries",
+      "Effect": "Allow",
+      "Action": ["logs:StartQuery", "logs:GetQueryResults"],
+      "Resource": [
+        "arn:aws:logs:us-east-1:ACCOUNT_ID:log-group:/companyasaasprod/ai-gateway:*",
+        "arn:aws:logs:us-east-1:ACCOUNT_ID:log-group:/companyasaasprod/bedrock/invocations:*"
+      ]
+    }
+  ]
+}

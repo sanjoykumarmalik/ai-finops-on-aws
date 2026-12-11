@@ -1,0 +1,16 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CostAllocationTags",
+      "Effect": "Allow",
+      "Action": [
+        "ce:ListCostAllocationTags",
+        "ce:UpdateCostAllocationTagsStatus",
+        "ce:StartCostAllocationTagBackfill",
+        "ce:ListCostAllocationTagBackfillHistory"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

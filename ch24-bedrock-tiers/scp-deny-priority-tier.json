@@ -1,0 +1,15 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PriorityTierOnlyForTheAssistantRole",
+      "Effect": "Deny",
+      "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {"bedrock:ServiceTier": ["priority", "reserved"]},
+        "ArnNotLike": {"aws:PrincipalArn": "arn:aws:iam::*:role/companyasaasprod-assistant-*"}
+      }
+    }
+  ]
+}

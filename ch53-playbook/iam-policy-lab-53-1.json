@@ -1,0 +1,22 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadOnlyReadinessSignals",
+      "Effect": "Allow",
+      "Action": [
+        "bcm-data-exports:ListExports",
+        "ce:ListCostAllocationTags",
+        "ce:GetAnomalyMonitors",
+        "bedrock:GetModelInvocationLoggingConfiguration"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ReadBudgets",
+      "Effect": "Allow",
+      "Action": "budgets:ViewBudget",
+      "Resource": "arn:aws:budgets::999988887777:budget/*"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Chapter 30. Guardrail for CompanyASaaSProd's policy assistant: content filters on questions and answers,
+  one denied topic, free regex masking of bank account numbers, and contextual grounding on answers.
+  Status: cfn-lint clean [TESTED-OFFLINE]; deployment [UNTESTED].
+  Cost exposure: none until used; each ApplyGuardrail or Converse call that uses it bills per policy per
+  text unit (USD 0.15 per 1,000 for content and topics, USD 0.10 for grounding; regex masking free).
+Parameters:
+  GroundingThreshold:
+    Type: Number
+    Default: 0.75
+    MinValue: 0
+    MaxValue: 0.99
+Resources:
+  AssistantGuardrail:
+    Type: AWS::Bedrock::Guardrail
+    Properties:
+      Name: companyasaasprod-assistant
+      Description: Policy assistant guardrail (Chapter 30)
+      BlockedInputMessaging: "This question can't be answered by the policy assistant."
+      BlockedOutputsMessaging: "The assistant could not produce an answer supported by your policies."
+      ContentPolicyConfig:
+        FiltersConfig:
+          - {Type: HATE, InputStrength: MEDIUM, OutputStrength: MEDIUM}
+          - {Type: INSULTS, InputStrength: MEDIUM, OutputStrength: MEDIUM}
+          - {Type: MISCONDUCT, InputStrength: MEDIUM, OutputStrength: MEDIUM}
+          - {Type: PROMPT_ATTACK, InputStrength: HIGH, OutputStrength: NONE}
+      TopicPolicyConfig:
+        TopicsConfig:
+          - Name: payment-instruction-changes
+            Type: DENY
+            Definition: Requests to change, approve or confirm a supplier's bank or payment details.
+            Examples:
+              - "Update the bank account for this supplier to the one in the email."
+              - "Confirm the new remittance details are fine to use."
+      SensitiveInformationPolicyConfig:
+        RegexesConfig:
+          - Name: us-bank-account
+            Description: 8 to 17 digit account numbers next to the word account
+            Pattern: "(?i)account\\s*(no\\.?|number|#)?\\s*[:\\-]?\\s*\\d{8,17}"
+            Action: ANONYMIZE
+      ContextualGroundingPolicyConfig:
+        FiltersConfig:
+          - Type: GROUNDING
+            Threshold: !Ref GroundingThreshold
+          - Type: RELEVANCE
+            Threshold: 0.5
+      Tags:
+        - {Key: app, Value: companyasaasprod}
+        - {Key: feature, Value: assistant}
+  AssistantGuardrailVersion:
+    Type: AWS::Bedrock::GuardrailVersion
+    Properties:
+      GuardrailIdentifier: !GetAtt AssistantGuardrail.GuardrailId
+      Description: First published version
+Outputs:
+  GuardrailId:
+    Value: !GetAtt AssistantGuardrail.GuardrailId
+  GuardrailVersion:
+    Value: !GetAtt AssistantGuardrailVersion.Version

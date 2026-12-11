@@ -1,0 +1,570 @@
+{
+  "region": "us-east-1",
+  "retrieved_utc": "2026-12-10T05:35:20Z",
+  "price_list_index_publication_date": "2026-12-10T02:11:06Z",
+  "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/index.json",
+  "currency": "USD",
+  "offers": {
+    "AmazonBedrock": {
+      "version_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261204184017/us-east-1/index.json",
+      "rows": [
+        {
+          "model_or_service": "Amazon Bedrock",
+          "usagetype": "USE1-Guardrail-ContentPolicyUnitsConsumed",
+          "unit": "TextUnit",
+          "usd_per_unit": 0.00015,
+          "begin_range": "0",
+          "description": "$0.15 per 1K text units for ContentPolicyUnitsConsumed in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Amazon Bedrock",
+          "usagetype": "USE1-Guardrail-ContextualGroundingPolicyUnitsConsumed",
+          "unit": "TextUnit",
+          "usd_per_unit": 0.0001,
+          "begin_range": "0",
+          "description": "$0.1 per 1K text units for ContextualGroundingPolicyUnitsConsumed in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Amazon Bedrock",
+          "usagetype": "USE1-Guardrail-SensitiveInformationPolicyPaidUnitsConsumed",
+          "unit": "TextUnit",
+          "usd_per_unit": 0.0001,
+          "begin_range": "0",
+          "description": "$0.1 per 1K text units for SensitiveInformationPolicyPaidUnitsConsumed in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Amazon Bedrock",
+          "usagetype": "USE1-TitanEmbeddingV2-Text-input-tokens",
+          "unit": "1K tokens",
+          "usd_per_unit": 2e-05,
+          "begin_range": "0",
+          "description": "$0.00002 per 1K tokens for TitanEmbeddingsV2-Text-input-tokens in US East"
+        },
+        {
+          "model_or_service": "Nova 2.0 Lite",
+          "usagetype": "USE1-Nova2.0Lite-input-tokens",
+          "unit": "1K tokens",
+          "usd_per_unit": 0.00033,
+          "begin_range": "0",
+          "description": "$0.00033 per 1K tokens for USE1-Nova2.0Lite-input-tokens in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Nova 2.0 Lite",
+          "usagetype": "USE1-Nova2.0Lite-input-tokens-batch",
+          "unit": "1K tokens",
+          "usd_per_unit": 0.000165,
+          "begin_range": "0",
+          "description": "$0.000165 per 1K tokens for USE1-Nova2.0Lite-input-tokens-batch in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Nova 2.0 Lite",
+          "usagetype": "USE1-Nova2.0Lite-input-tokens-flex",
+          "unit": "1K tokens",
+          "usd_per_unit": 0.000165,
+          "begin_range": "0",
+          "description": "$0.000165 per 1K tokens for USE1-Nova2.0Lite-input-tokens-flex in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Nova 2.0 Lite",
+          "usagetype": "USE1-Nova2.0Lite-input-tokens-priority",
+          "unit": "1K tokens",
+          "usd_per_unit": 0.0005775,
+          "begin_range": "0",
+          "description": "$0.0005775 per 1K tokens for USE1-Nova2.0Lite-input-tokens-priority in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Nova 2.0 Lite",
+          "usagetype": "USE1-Nova2.0Lite-output-tokens",
+          "unit": "1K tokens",
+          "usd_per_unit": 0.00275,
+          "begin_range": "0",
+          "description": "$0.00275 per 1K tokens for USE1-Nova2.0Lite-output-tokens in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Nova 2.0 Lite",
+          "usagetype": "USE1-Nova2.0Lite-output-tokens-batch",
+          "unit": "1K tokens",
+          "usd_per_unit": 0.001375,
+          "begin_range": "0",
+          "description": "$0.001375 per 1K tokens for USE1-Nova2.0Lite-output-tokens-batch in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Nova 2.0 Lite",
+          "usagetype": "USE1-Nova2.0Lite-output-tokens-flex",
+          "unit": "1K tokens",
+          "usd_per_unit": 0.001375,
+          "begin_range": "0",
+          "description": "$0.001375 per 1K tokens for USE1-Nova2.0Lite-output-tokens-flex in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Nova 2.0 Lite",
+          "usagetype": "USE1-Nova2.0Lite-output-tokens-priority",
+          "unit": "1K tokens",
+          "usd_per_unit": 0.0048125,
+          "begin_range": "0",
+          "description": "$0.0048125 per 1K tokens for USE1-Nova2.0Lite-output-tokens-priority in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Nova Lite",
+          "usagetype": "USE1-NovaLite-input-tokens",
+          "unit": "1K tokens",
+          "usd_per_unit": 6e-05,
+          "begin_range": "0",
+          "description": "$0.00006 per 1K tokens for Nova Lite-input-tokens in us-east-1 (N. Virginia)"
+        },
+        {
+          "model_or_service": "Nova Lite",
+          "usagetype": "USE1-NovaLite-input-tokens-batch",
+          "unit": "1K tokens",
+          "usd_per_unit": 3e-05,
+          "begin_range": "0",
+          "description": "$0.00003 per 1K tokens for Nova Lite-input-tokens in us-east-1 (N. Virginia)"
+        },
+        {
+          "model_or_service": "Nova Lite",
+          "usagetype": "USE1-NovaLite-output-tokens",
+          "unit": "1K tokens",
+          "usd_per_unit": 0.00024,
+          "begin_range": "0",
+          "description": "$0.00024 per 1K tokens for Nova Lite-output-tokens in us-east-1 (N. Virginia)"
+        },
+        {
+          "model_or_service": "Nova Lite",
+          "usagetype": "USE1-NovaLite-output-tokens-batch",
+          "unit": "1K tokens",
+          "usd_per_unit": 0.00012,
+          "begin_range": "0",
+          "description": "$0.00012 per 1K tokens for Nova Lite-output-tokens in us-east-1 (N. Virginia)"
+        },
+        {
+          "model_or_service": "Nova Micro",
+          "usagetype": "USE1-NovaMicro-input-tokens",
+          "unit": "1K tokens",
+          "usd_per_unit": 3.5e-05,
+          "begin_range": "0",
+          "description": "$ 0.000035 per 1K tokens for Nova Micro-input-tokens in us-east-1 (N. Virginia)"
+        },
+        {
+          "model_or_service": "Nova Micro",
+          "usagetype": "USE1-NovaMicro-input-tokens-batch",
+          "unit": "1K tokens",
+          "usd_per_unit": 1.75e-05,
+          "begin_range": "0",
+          "description": "$ 0.0000175 per 1K tokens for Nova Micro-input-tokens in us-east-1 (N. Virginia)"
+        },
+        {
+          "model_or_service": "Nova Micro",
+          "usagetype": "USE1-NovaMicro-output-tokens",
+          "unit": "1K tokens",
+          "usd_per_unit": 0.00014,
+          "begin_range": "0",
+          "description": "$ 0.00014 per 1K tokens for Nova Micro-output-tokens in us-east-1 (N. Virginia)"
+        },
+        {
+          "model_or_service": "Nova Micro",
+          "usagetype": "USE1-NovaMicro-output-tokens-batch",
+          "unit": "1K tokens",
+          "usd_per_unit": 7e-05,
+          "begin_range": "0",
+          "description": "$ 0.00007per 1K tokens for Nova Micro-output-tokens in us-east-1 (N. Virginia)"
+        },
+        {
+          "model_or_service": "Nova Pro",
+          "usagetype": "USE1-NovaPro-input-tokens",
+          "unit": "1K tokens",
+          "usd_per_unit": 0.0008,
+          "begin_range": "0",
+          "description": "$ 0.0008 per 1K tokens for Nova Pro-input-tokens in us-east-1 (N. Virginia)"
+        },
+        {
+          "model_or_service": "Nova Pro",
+          "usagetype": "USE1-NovaPro-input-tokens-batch",
+          "unit": "1K tokens",
+          "usd_per_unit": 0.0004,
+          "begin_range": "0",
+          "description": "$ 0.0004 per 1K tokens for Nova Pro-input-tokens in us-east-1 (N. Virginia)"
+        },
+        {
+          "model_or_service": "Nova Pro",
+          "usagetype": "USE1-NovaPro-output-tokens",
+          "unit": "1K tokens",
+          "usd_per_unit": 0.0032,
+          "begin_range": "0",
+          "description": "$ 0.0032 per 1K tokens for Nova Pro-output-tokens in us-east-1 (N. Virginia)"
+        },
+        {
+          "model_or_service": "Nova Pro",
+          "usagetype": "USE1-NovaPro-output-tokens-batch",
+          "unit": "1K tokens",
+          "usd_per_unit": 0.0016,
+          "begin_range": "0",
+          "description": "$ 0.0016 per 1K tokens for Nova Pro-output-tokens in us-east-1 (N. Virginia)"
+        }
+      ]
+    },
+    "AmazonBedrockFoundationModels": {
+      "version_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/20261208131252/us-east-1/index.json",
+      "rows": [
+        {
+          "model_or_service": "Claude Haiku 4.5",
+          "usagetype": "USE1-MP:USE1_CacheReadInputTokenCount-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 0.11,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Cache Read Input Tokens Regional"
+        },
+        {
+          "model_or_service": "Claude Haiku 4.5",
+          "usagetype": "USE1-MP:USE1_CacheReadInputTokenCount_Global-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 0.1,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Cache Read Input Tokens Global"
+        },
+        {
+          "model_or_service": "Claude Haiku 4.5",
+          "usagetype": "USE1-MP:USE1_CacheWriteInputTokenCount-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 1.375,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Cache Write Input Tokens Regional"
+        },
+        {
+          "model_or_service": "Claude Haiku 4.5",
+          "usagetype": "USE1-MP:USE1_CacheWriteInputTokenCount_Global-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 1.25,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Cache Write Input Tokens Global"
+        },
+        {
+          "model_or_service": "Claude Haiku 4.5",
+          "usagetype": "USE1-MP:USE1_InputTokenCount-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 1.1,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Input Tokens Regional"
+        },
+        {
+          "model_or_service": "Claude Haiku 4.5",
+          "usagetype": "USE1-MP:USE1_InputTokenCount_Batch-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 0.55,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Batch Input Tokens Regional"
+        },
+        {
+          "model_or_service": "Claude Haiku 4.5",
+          "usagetype": "USE1-MP:USE1_InputTokenCount_Global-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 1.0,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Input Tokens Global"
+        },
+        {
+          "model_or_service": "Claude Haiku 4.5",
+          "usagetype": "USE1-MP:USE1_InputTokenCount_Global_Batch-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 0.5,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Batch Input Tokens Global"
+        },
+        {
+          "model_or_service": "Claude Haiku 4.5",
+          "usagetype": "USE1-MP:USE1_OutputTokenCount-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 5.5,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Response Tokens Regional"
+        },
+        {
+          "model_or_service": "Claude Haiku 4.5",
+          "usagetype": "USE1-MP:USE1_OutputTokenCount_Batch-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 2.75,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Batch Response Tokens Regional"
+        },
+        {
+          "model_or_service": "Claude Haiku 4.5",
+          "usagetype": "USE1-MP:USE1_OutputTokenCount_Global-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 5.0,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Response Tokens Global"
+        },
+        {
+          "model_or_service": "Claude Haiku 4.5",
+          "usagetype": "USE1-MP:USE1_OutputTokenCount_Global_Batch-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 2.5,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Batch Response Tokens Global"
+        },
+        {
+          "model_or_service": "Claude Sonnet 4.5",
+          "usagetype": "USE1-MP:USE1_CacheReadInputTokenCount-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 0.33,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Cache Read Input Tokens Regional"
+        },
+        {
+          "model_or_service": "Claude Sonnet 4.5",
+          "usagetype": "USE1-MP:USE1_CacheReadInputTokenCount_Global-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 0.3,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Cache Read Input Tokens Global"
+        },
+        {
+          "model_or_service": "Claude Sonnet 4.5",
+          "usagetype": "USE1-MP:USE1_CacheWriteInputTokenCount-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 4.125,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Cache Write Input Tokens Regional"
+        },
+        {
+          "model_or_service": "Claude Sonnet 4.5",
+          "usagetype": "USE1-MP:USE1_CacheWriteInputTokenCount_Global-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 3.75,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Cache Write Input Tokens Global"
+        },
+        {
+          "model_or_service": "Claude Sonnet 4.5",
+          "usagetype": "USE1-MP:USE1_InputTokenCount-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 3.3,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Input Tokens Regional"
+        },
+        {
+          "model_or_service": "Claude Sonnet 4.5",
+          "usagetype": "USE1-MP:USE1_InputTokenCount_Batch-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 1.65,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Batch Input Tokens Regional"
+        },
+        {
+          "model_or_service": "Claude Sonnet 4.5",
+          "usagetype": "USE1-MP:USE1_InputTokenCount_Global-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 3.0,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Input Tokens Global"
+        },
+        {
+          "model_or_service": "Claude Sonnet 4.5",
+          "usagetype": "USE1-MP:USE1_InputTokenCount_Global_Batch-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 1.5,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Batch Input Tokens Global"
+        },
+        {
+          "model_or_service": "Claude Sonnet 4.5",
+          "usagetype": "USE1-MP:USE1_OutputTokenCount-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 16.5,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Response Tokens Regional"
+        },
+        {
+          "model_or_service": "Claude Sonnet 4.5",
+          "usagetype": "USE1-MP:USE1_OutputTokenCount_Batch-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 8.25,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Batch Response Tokens Regional"
+        },
+        {
+          "model_or_service": "Claude Sonnet 4.5",
+          "usagetype": "USE1-MP:USE1_OutputTokenCount_Global-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 15.0,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Response Tokens Global"
+        },
+        {
+          "model_or_service": "Claude Sonnet 4.5",
+          "usagetype": "USE1-MP:USE1_OutputTokenCount_Global_Batch-Units",
+          "unit": "1M tokens",
+          "usd_per_unit": 7.5,
+          "begin_range": "0",
+          "description": "AWS Marketplace software usage|us-east-1|Million Batch Response Tokens Global"
+        }
+      ]
+    },
+    "AmazonSageMaker": {
+      "version_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonSageMaker/20261209015736/us-east-1/index.json",
+      "rows": [
+        {
+          "model_or_service": "Amazon SageMaker",
+          "usagetype": "USE1-AsyncInf:ml.g5.2xlarge",
+          "unit": "Hrs",
+          "usd_per_unit": 1.515,
+          "begin_range": "0",
+          "description": "$1.515 per AsyncInf ml.g5.2xlarge hour in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Amazon SageMaker",
+          "usagetype": "USE1-AsyncInf:ml.g5.xlarge",
+          "unit": "Hrs",
+          "usd_per_unit": 1.408,
+          "begin_range": "0",
+          "description": "$1.408 per AsyncInf ml.g5.xlarge hour in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Amazon SageMaker",
+          "usagetype": "USE1-AsyncInf:ml.g6.xlarge",
+          "unit": "Hrs",
+          "usd_per_unit": 1.1267,
+          "begin_range": "0",
+          "description": "$1.1267 per AsyncInf ml.g6.xlarge hour in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Amazon SageMaker",
+          "usagetype": "USE1-AsyncInf:ml.m5.large",
+          "unit": "Hrs",
+          "usd_per_unit": 0.115,
+          "begin_range": "0",
+          "description": "$0.115 per AsyncInf ml.m5.large hour in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Amazon SageMaker",
+          "usagetype": "USE1-Host:ml.g5.2xlarge",
+          "unit": "Hrs",
+          "usd_per_unit": 1.515,
+          "begin_range": "0",
+          "description": "$1.515 per Hosting ml.g5.2xlarge hour in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Amazon SageMaker",
+          "usagetype": "USE1-Host:ml.g5.xlarge",
+          "unit": "Hrs",
+          "usd_per_unit": 1.408,
+          "begin_range": "0",
+          "description": "$1.408 per Hosting ml.g5.xlarge hour in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Amazon SageMaker",
+          "usagetype": "USE1-Host:ml.g6.xlarge",
+          "unit": "Hrs",
+          "usd_per_unit": 1.1267,
+          "begin_range": "0",
+          "description": "$1.1267 per Hosting ml.g6.xlarge hour in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Amazon SageMaker",
+          "usagetype": "USE1-Host:ml.m5.large",
+          "unit": "Hrs",
+          "usd_per_unit": 0.115,
+          "begin_range": "0",
+          "description": "$0.115 per Hosting ml.m5.large hour in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Amazon SageMaker",
+          "usagetype": "USE1-Train:ml.g5.2xlarge",
+          "unit": "Hrs",
+          "usd_per_unit": 1.515,
+          "begin_range": "0",
+          "description": "$1.515 per Training ml.g5.2xlarge hour in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Amazon SageMaker",
+          "usagetype": "USE1-Train:ml.g5.xlarge",
+          "unit": "Hrs",
+          "usd_per_unit": 1.408,
+          "begin_range": "0",
+          "description": "$1.408 per Training ml.g5.xlarge hour in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Amazon SageMaker",
+          "usagetype": "USE1-Train:ml.g6.xlarge",
+          "unit": "Hrs",
+          "usd_per_unit": 1.127,
+          "begin_range": "0",
+          "description": "$1.127 per Training ml.g6.xlarge hour in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Amazon SageMaker",
+          "usagetype": "USE1-Train:ml.m5.large",
+          "unit": "Hrs",
+          "usd_per_unit": 0.115,
+          "begin_range": "0",
+          "description": "$0.115 per Training ml.m5.large hour in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Amazon SageMaker",
+          "usagetype": "USE1-Tsform:ml.g5.2xlarge",
+          "unit": "Hrs",
+          "usd_per_unit": 1.515,
+          "begin_range": "0",
+          "description": "$1.515 per BatchTransform Job ml.g5.2xlarge hour in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Amazon SageMaker",
+          "usagetype": "USE1-Tsform:ml.g5.xlarge",
+          "unit": "Hrs",
+          "usd_per_unit": 1.408,
+          "begin_range": "0",
+          "description": "$1.408 per BatchTransform Job ml.g5.xlarge hour in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Amazon SageMaker",
+          "usagetype": "USE1-Tsform:ml.g6.xlarge",
+          "unit": "Hrs",
+          "usd_per_unit": 1.1267,
+          "begin_range": "0",
+          "description": "$1.1267 per hour for BatchTransform ml.g6.xlarge in US East (N. Virginia)"
+        },
+        {
+          "model_or_service": "Amazon SageMaker",
+          "usagetype": "USE1-Tsform:ml.m5.large",
+          "unit": "Hrs",
+          "usd_per_unit": 0.115,
+          "begin_range": "0",
+          "description": "$0.115 per BatchTransform Job ml.m5.large hour in US East (N. Virginia)"
+        }
+      ]
+    },
+    "AmazonAthena": {
+      "version_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonAthena/20261201160306/us-east-1/index.json",
+      "rows": [
+        {
+          "model_or_service": "Amazon Athena",
+          "usagetype": "USE1-DataScannedInTB",
+          "unit": "Terabytes",
+          "usd_per_unit": 5.0,
+          "begin_range": "0",
+          "description": "5.00 USD per Terabytes for DataScannedInTB in US East (N. Virginia)"
+        }
+      ]
+    },
+    "AmazonCloudWatch": {
+      "version_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/20261208053522/us-east-1/index.json",
+      "rows": [
+        {
+          "model_or_service": "AmazonCloudWatch",
+          "usagetype": "USE1-DataProcessing-Bytes",
+          "unit": "GB",
+          "usd_per_unit": 0.5,
+          "begin_range": "0",
+          "description": "$0.50 per GB custom log data ingested in Standard log class - US East (Northern Virginia)"
+        },
+        {
+          "model_or_service": "AmazonCloudWatch",
+          "usagetype": "USE1-TimedStorage-ByteHrs",
+          "unit": "GB-Mo",
+          "usd_per_unit": 0.03,
+          "begin_range": "0",
+          "description": "$0.03 per GB-mo of log storage - US East (Northern Virginia)"
+        }
+      ]
+    }
+  }
+}

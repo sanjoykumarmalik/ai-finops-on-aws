@@ -1,0 +1,40 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "Step2ReadBedrockQuotas",
+      "Effect": "Allow",
+      "Action": [
+        "servicequotas:ListServiceQuotas"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "Step3CreateSandboxScp",
+      "Effect": "Allow",
+      "Action": [
+        "organizations:CreatePolicy"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "organizations:PolicyType": "SERVICE_CONTROL_POLICY"
+        }
+      }
+    },
+    {
+      "Sid": "Step3ManageSandboxScp",
+      "Effect": "Allow",
+      "Action": [
+        "organizations:AttachPolicy",
+        "organizations:DetachPolicy",
+        "organizations:DescribePolicy",
+        "organizations:DeletePolicy"
+      ],
+      "Resource": [
+        "arn:aws:organizations::MANAGEMENT_ACCOUNT_ID:policy/o-*/service_control_policy/p-*",
+        "arn:aws:organizations::MANAGEMENT_ACCOUNT_ID:ou/o-*/ou-*"
+      ]
+    }
+  ]
+}
