@@ -119,6 +119,35 @@ python3 ch03-unit-economics/cpso_calculator.py
 | `appendices/` | A to C | Builds the three appendices: IAM policy reference checked against a Service Authorization Reference snapshot, CUR 2.0 column reference, and glossary. |
 | `back-matter/` | Back matter | Builds the acronym list and the section-level index from the manuscript (`build_back_matter.py`, `acronyms.yaml`, `index_terms.yaml`). |
 
+## Open Knowledge Initiative
+
+*AI FinOps on AWS* is an open knowledge initiative. Its goal is to help engineers, architects, and technology leaders understand, measure, and optimize the cost of running AI workloads on AWS without losing sight of the value they deliver.
+
+### Open Access
+
+This book is free for everyone.
+
+- No registration, subscription, or membership is required.
+- There is no paywall of any kind.
+- It is open to technology professionals anywhere in the world.
+- Readers are encouraged to share what they learn and engage with the community.
+
+### Content Development Philosophy
+
+The book follows a human-led, AI-assisted approach to knowledge engineering. It draws on enterprise architecture principles, technology leadership experience, structured research, and scenario-based learning grounded in real practice.
+
+Generative AI speeds up the work of synthesizing knowledge, exploring concepts, drafting content, and refining the writing. Human judgment stays in charge of the substance: the curriculum design, the learning objectives, the critical evaluation of ideas, and whether they hold up in an enterprise setting.
+
+The initiative is curated and maintained by **Sanjoy Kumar Malik**.
+
+### Continuous Improvement
+
+This book is a living knowledge repository. It is kept current with a commitment to technical accuracy, enterprise relevance, and practical value. AWS services, pricing models, and AI workload economics change often, so the guidance here is revisited as they evolve.
+
+The material is meant for professional development and education. Readers should evaluate the concepts, frameworks, and recommendations critically, apply their own professional judgment, and adapt them to their own organizational and business contexts. Pricing and service details should always be confirmed against current AWS documentation before they inform financial decisions.
+
+Feedback makes the book better. Suggestions, constructive criticism, and alternative perspectives are all welcome, and they help improve its quality, depth, and practical relevance.
+
 ## Safety
 
 - Labs that create AWS resources list their **cost exposure** and **cleanup** in the book. Run cleanup.
