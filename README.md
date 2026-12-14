@@ -1,10 +1,8 @@
-<p align="center"><img src="book/images/cover.jpg" width="320" alt="AI FinOps on AWS by Sanjoy Kumar Malik"></p>
+# AI FinOps on AWS
 
-# AI FinOps on AWS: Companion Repository
+* A Practical Guide to Measuring, Forecasting, and Optimizing AI Costs*. 
 
-Code, templates, queries and data for *AI FinOps on AWS: A Practical Guide to
-Measuring, Forecasting, and Optimizing AI Costs*. Organized by chapter; directory names never change
-between editions or batches.
+<p align="center"><img src="book/images/cover.jpg" width="1600" height="2560" alt="AI FinOps on AWS by Sanjoy Kumar Malik"></p>
 
 **Read the book:** the full text is in [book/](book/README.md), one Markdown file per chapter, with a linked table of contents.
 
