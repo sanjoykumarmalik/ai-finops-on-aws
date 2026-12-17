@@ -126,7 +126,11 @@ python3 ch03-unit-economics/cpso_calculator.py
 
 ## Open Knowledge Initiative
 
-*AI FinOps on AWS* is an open knowledge initiative. Its goal is to help engineers, architects, and technology leaders understand, measure, and optimize the cost of running AI workloads on AWS without losing sight of the value they deliver.
+*AI FinOps on AWS* is an open knowledge initiative designed to help engineers, architects, and technology leaders understand, measure, forecast, and optimize the cost of running AI workloads on AWS.
+
+Its goal is to equip practitioners with practical frameworks, architectural patterns, and cost optimization strategies to balance financial efficiency, model quality, performance, reliability, and business value throughout the AI lifecycle.
+
+This book is freely accessible to the global technology community. Readers are encouraged to explore the material, apply the concepts, share the repository, and contribute to its continuous improvement. Attribution to the original repository is appreciated.
 
 ### Open Access
 
@@ -139,7 +143,7 @@ This book is free for everyone.
 
 ### Content Development Philosophy
 
-The book follows a human-led, AI-assisted approach to knowledge engineering. It draws on enterprise architecture principles, technology leadership experience, structured research, and scenario-based learning grounded in real practice.
+The book follows a human-led, AI-generated approach to knowledge development. It draws on enterprise architecture principles, technology leadership experience, structured research, and scenario-based learning grounded in real practice.
 
 Generative AI speeds up the work of synthesizing knowledge, exploring concepts, drafting content, and refining the writing. Human judgment stays in charge of the substance: the curriculum design, the learning objectives, the critical evaluation of ideas, and whether they hold up in an enterprise setting.
 
@@ -159,11 +163,3 @@ Feedback makes the book better. Suggestions, constructive criticism, and alterna
 - IAM policies are least-privilege for the lab; replace `ACCOUNT_ID` and other placeholders.
 - Never put customer data in sample files or in Bedrock request metadata.
 - Lab 4.1 changes the account-level Bedrock invocation logging setting for the Region. Check the existing configuration first.
-
-## Copyright
-
-Copyright © 2026 Sanjoy Kumar Malik. All rights reserved.
-
-You may read this book and run the code for your own learning.
-No part of it may be republished or redistributed without the
-author's written permission.
