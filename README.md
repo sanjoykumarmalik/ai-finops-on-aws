@@ -8,16 +8,6 @@
 
 **Repository:** https://github.com/sanjoykumarmalik/ai-finops-on-aws
 
-## Disclaimer
-
-Everything here (code, scripts, templates, queries, labs and figures) is provided
-"as is", without warranty of any kind. The author accept no liability
-for any damages, AWS or other charges, financial loss, data loss or security
-incidents from running or relying on it. You run it at your own risk in AWS
-accounts you own or are authorized to use, and you are responsible for reviewing
-it first, for all costs it incurs and for cleaning up what it creates. See the
-book's copyright page for the full notice.
-
 ## Status labels
 
 Every file states one of these in its header:
@@ -123,6 +113,30 @@ python3 ch03-unit-economics/cpso_calculator.py
 | `ch55-anomaly-runbook/` | 55 | Severity (Formula 55.1), eight anomaly playbooks, dry-run containment actions (Lab 55.1), Logs Insights top principals, and the what-changed SQL (Query 55.1). |
 | `appendices/` | A to C | Builds the three appendices: IAM policy reference checked against a Service Authorization Reference snapshot, CUR 2.0 column reference, and glossary. |
 | `back-matter/` | Back matter | Builds the acronym list and the section-level index from the manuscript (`build_back_matter.py`, `acronyms.yaml`, `index_terms.yaml`). |
+
+## Disclaimer
+
+All materials in this repository, including code snippets, scripts, infrastructure templates, IAM policies, SQL queries, pricing datasets, cost calculators, financial models, diagrams, labs, and implementation examples, are provided “as is,” without warranty of any kind, express or implied, for educational and informational purposes only.
+
+This book has been developed using generative AI under human direction. The materials may contain inaccuracies, omissions, outdated information, or AI-generated errors. No guarantee is made regarding their accuracy, completeness, reliability, suitability, or fitness for any particular purpose.
+
+AWS pricing, service capabilities, quotas, billing models, discount structures, and regional availability are subject to change. Pricing snapshots and measured values reflect their respective sources, dates, and assumptions. Cost estimates, forecasts, calculations, and projected savings are context-dependent and should not be interpreted as guaranteed financial outcomes.
+
+Actual costs and savings may vary significantly depending on workload characteristics, usage patterns, deployment configurations, geographic regions, contractual arrangements, pricing commitments, and operational practices. Readers are responsible for independently verifying current pricing and service capabilities using official AWS documentation and pricing resources.
+
+Running the examples, scripts, queries, infrastructure templates, and labs provided in this repository may incur AWS and third-party service charges. Budget alerts, monitoring mechanisms, and cost controls do not guarantee that spending will remain within predefined limits.
+
+You are responsible for using only AWS accounts and environments you own or are authorized to use, independently reviewing and securing all implementations, protecting credentials and sensitive information, configuring appropriate access permissions and spending controls, monitoring resource consumption, and removing resources that are no longer required.
+
+All cost optimization recommendations require independent assessment, validation, and testing before production deployment. Readers should evaluate their potential impact on model quality, accuracy, performance, reliability, availability, security, compliance, and business outcomes.
+
+To the maximum extent permitted by applicable law, the curator, maintainer, and contributors accept no liability for any damages, unexpected AWS or third-party charges, financial losses, inaccurate forecasts, unrealized savings, data loss, security incidents, service disruptions, performance degradation, or other consequences arising from the use of or reliance on these materials.
+
+This book is an independent educational publication and is not affiliated with, endorsed by, or sponsored by Amazon Web Services (AWS). All trademarks, service names, and product names belong to their respective owners.
+
+The materials do not constitute financial, investment, accounting, tax, legal, regulatory, or compliance advice. Consult qualified professionals and responsible organizational stakeholders wherever appropriate.
+
+Use these materials at your own risk and exercise independent professional judgment.
 
 ## Open Knowledge Initiative
 
